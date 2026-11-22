@@ -8532,7 +8532,7 @@ function fx(){var m=document.querySelector('.pvmon[data-pvm]'),w=document.getEle
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.pvmon[data-pvw] button');if(!t)return;e.stopImmediatePropagation();e.preventDefault();var i=inp();if(!i)return;var d=cur();d.setDate(d.getDate()+(t.classList.contains('pvpv')?-1:1));var p=function(n){return String(n).padStart(2,'0')};i.value=p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2);i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(fx,30)},true);
 fx();setInterval(fx,250)})();
 </script><style id="wlOpsCss">#rosterPanel.rlocked #wlOpsBtn{opacity:.45;pointer-events:none;filter:grayscale(1)}#wlOpsBox{position:fixed;inset:0;z-index:2147483000;background:rgba(15,10,30,.55);backdrop-filter:blur(6px);display:none;place-items:center}#wlOpsBox.on{display:grid}#wlOpsBox .c{background:#fff;color:#0f172a;border-radius:8px;width:min(520px,94vw);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);font:14px Inter,system-ui,sans-serif}#wlOpsBox h3{margin:0 0 6px;letter-spacing:.08em;font-size:15px}#wlOpsBox p{margin:0 0 10px;color:#64748b;font-size:12.5px}#wlOpsBox textarea{width:100%;height:150px;box-sizing:border-box;border:2px solid #cbd3e3;border-radius:4px;padding:10px;font:12px monospace;resize:vertical}#wlOpsBox .r{display:flex;gap:10px;margin-top:12px;align-items:center}#wlOpsBox button{all:unset;cursor:pointer;padding:10px 16px;border-radius:4px;font-weight:800;font-size:12px;letter-spacing:.08em}#wlOpsBox .go{background:#7C3AED;color:#fff}#wlOpsBox .no{background:#eef1f8;color:#0f172a}#wlOpsBox .m{color:#b91c1c;font-size:12px}</style>
-<div id="wlOpsBox" data-rpv="4"><div class="c"><h3 class="rp-h">RIDE-ALONG PAIRS</h3><div id="wlOpsPair"></div><div class="r"><button class="go" id="wlOpsGo">CONFIRM PAIRS AND USE</button><button class="no" id="wlOpsNo">CANCEL</button></div></div></div>
+<div id="wlOpsBox" data-rpv="4"><div class="c"><h3 class="rp-h">RIDE-ALONG PAIRS</h3><div id="wlOpsPair"></div><div class="r"><button class="go" id="wlOpsGo">CONFIRM PAIRS</button><button class="no" id="wlOpsNo">CANCEL</button></div></div></div>
 <style id="rpCss">#wlOpsBox#wlOpsBox#wlOpsBox .rp-th{display:none}
 #wlOpsBox#wlOpsBox#wlOpsBox .c{width:min(660px,94vw)!important;border-radius:6px!important}
 #wlOpsBox#wlOpsBox#wlOpsBox #wlOpsPair{counter-reset:rp}
@@ -8552,6 +8552,16 @@ fx();setInterval(fx,250)})();
 #wlOpsBox#wlOpsBox#wlOpsBox .rp-sel{flex:1}
 #wlOpsBox#wlOpsBox#wlOpsBox .rp-vn{min-width:72px;box-sizing:border-box;text-align:center;display:inline-block}
 #wlOpsBox#wlOpsBox#wlOpsBox[data-rpv="4"] .rp-vn{background:#FFD400!important;color:#111!important}
+#wlOpsBox#wlOpsBox#wlOpsBox .rp-sel{order:0}
+#wlOpsBox#wlOpsBox#wlOpsBox .rp-lk{order:1}
+#wlOpsBox#wlOpsBox#wlOpsBox .rp-d{order:2}
+#wlOpsBox#wlOpsBox#wlOpsBox .rp-d:before{order:5;margin:0 0 0 4px}
+#wlOpsBox#wlOpsBox#wlOpsBox .rp-vn{margin-left:auto}
+#wlOpsBox#wlOpsBox#wlOpsBox .r{justify-content:flex-end}
+#wlOpsBox#wlOpsBox#wlOpsBox .c{max-height:calc(100vh - 32px);display:flex!important;flex-direction:column;box-sizing:border-box}
+#wlOpsBox#wlOpsBox#wlOpsBox #wlOpsPair{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
+#wlOpsBox#wlOpsBox#wlOpsBox .r{flex:none;padding-top:12px;margin-top:0;border-top:1px solid #e5e9f2}
+#wlOpsBox#wlOpsBox#wlOpsBox[data-rpv="4"] .rp-d{padding:0 0 0 12px}
 </style><script id="wlOpsJs">(function(){var $=function(i){return document.getElementById(i)},B=$('wlOpsBox'),T=$('wlOpsTxt'),M=$('wlOpsMsg'),G=$('wlOpsGo'),P=$('wlOpsPair'),cur=null,last='',tm=null;
 function parse(t){t=(t||'').trim();var o=null;if(t.indexOf('WLVANS')===0){try{o=JSON.parse(t.slice(6))}catch(e){}}
  if(!o){var rows=[],ra=[],st='',dt='';t.split(/\r?\n/).forEach(function(l){var m;
