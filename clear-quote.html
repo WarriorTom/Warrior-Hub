@@ -2053,19 +2053,26 @@ $('siteBtns').addEventListener('click',function(e){var b=e.target.closest('butto
 $('hist').addEventListener('click',function(e){var b=e.target.closest('.sb-row');if(b)setDate(b.dataset.d)});
 $('dPrev').onclick=function(){shiftDate(-1)};$('dNext').onclick=function(){shiftDate(1)};$('dToday').onclick=function(){setDate(today())};$('dLab').onclick=function(){var i=$('date');try{i.showPicker()}catch(e){i.focus();i.click()}};$('dLab').onkeydown=function(e){if(e.key==='Enter')$('dLab').click()};
 
-/* shared live store (Firestore collection 'clearquote') */
+/* shared live store (Firestore collection 'clearquote'): every tick is merged per van so nobody overwrites anybody */
 var FB=null,fbSeen={};
 function fbId(k){return k.replace(/^wh_cq_/,'')}
-function fbPut(k,v){if(!FB||!/^wh_cq_(list|day)_/.test(k))return;var j=JSON.stringify(v);fbSeen[k]=j;
-  FB.fs.setDoc(FB.fs.doc(FB.db,'clearquote',fbId(k)),{id:fbId(k),key:k,json:j,by:(window.WL_USER||''),at:Date.now()}).catch(function(e){console.error(e);toast('Could not save to the shared store')})}
-if(!window.WL_DEMO&&window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
-  f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){var redraw=false,have={};
+function fbErr(e){console.error(e);syncPill('Not shared - saving in this browser only');toast('Could not save to the shared store')}
+function syncPill(t){var p=document.querySelector('.wp-sync .pill');if(p)p.textContent=t}
+function fbPut(k,v){if(!FB||!/^wh_cq_(list|day)_/.test(k))return;var ref=FB.fs.doc(FB.db,'clearquote',fbId(k)),j=JSON.stringify(v);
+  if(k.indexOf('wh_cq_day_')===0){var old={};try{old=JSON.parse(fbSeen[k]||'{}')}catch(e){}var ch={};
+    Object.keys(v).forEach(function(r){if(JSON.stringify(v[r])!==JSON.stringify(old[r]))ch[r]=v[r]});
+    fbSeen[k]=j;if(!Object.keys(ch).length)return;
+    FB.fs.setDoc(ref,{id:fbId(k),key:k,marks:ch,at:Date.now()},{merge:true}).catch(fbErr)}
+  else{fbSeen[k]=j;FB.fs.setDoc(ref,{id:fbId(k),key:k,json:j,at:Date.now()}).catch(fbErr)}}
+function fbJson(o){return o.marks?JSON.stringify(o.marks):o.json}
+if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
+  f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
-      var cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
-      if(cur!==o.json){try{localStorage.setItem(o.key,o.json)}catch(e){}fbSeen[o.key]=o.json;if(o.key===kList()||o.key===kDay())redraw=true}});
-    if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day)_/.test(k)&&!have[k])fbPut(k,JSON.parse(localStorage.getItem(k)))}}catch(e){}}
+      var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
+      if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true}});
+    if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=k.indexOf('wh_cq_day_')===0?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
     var a=document.activeElement;if(redraw&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){load();draw()}else paintCtl();
-  },function(){FB=null})}).catch(function(){})}
+  },function(e){FB=null;console.error(e);syncPill('Not shared - saving in this browser only')})}).catch(function(){syncPill('Not shared - saving in this browser only')})}
 load();draw();
 window.__cq={render:render,state:state,draw:draw};
 })();
