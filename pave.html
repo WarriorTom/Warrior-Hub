@@ -2440,7 +2440,9 @@ const S={v:{},ym:ymNow(),q:'',fst:'all',ftype:'all',fgr:'all',sort:'worst',view:
 try{const j=JSON.parse(lsGet(KEY)||'null');if(j&&typeof j==='object'){Object.values(j).forEach(v=>{v.img='';v.shots=null});S.v=j;try{localStorage.setItem(KEY,JSON.stringify(j))}catch(e){}}}catch(e){}
 {const mg=t=>t==='Amazon'?'Armada':String(t).toLowerCase()==='seso'?'Seso':t;CFG.types=(CFG.types||[]).map(mg);CFG.types=[...new Set(CFG.types)];if(!lsGet('wl_pave_seso')){lsSet('wl_pave_seso','1');if(!CFG.types.some(t=>String(t).toLowerCase()==='seso'))CFG.types.push('Seso')}Object.values(S.v).forEach(v=>{v.type=mg(v.type)})}
 const PH={};const slimI=i=>{if(!i||!i.dmg)return i;const{_ph,...o}=i;o.dmg=i.dmg.map(d=>{const{img,...r}=d;return r});return o},slimV=v=>Object.assign({},v,{img:'',shots:null,insp:(v.insp||[]).map(slimI)});
-const saveLocal=()=>{try{const o={};Object.keys(S.v).forEach(k=>{o[k]=slimV(S.v[k])});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){toast('Browser storage is full - clear space or remove old photos')}};
+const saveLocal=()=>{const build=n=>{const o={};Object.keys(S.v).forEach(k=>{const v=slimV(S.v[k]);if(n!=null)v.insp=(v.insp||[]).slice(-n);o[k]=v});return JSON.stringify(o)};
+  for(const n of [null,6,2,0]){try{localStorage.setItem(KEY,build(n));return}catch(e){}}
+  try{localStorage.removeItem(KEY)}catch(e){}};
 const demo=()=>!!window.WL_DEMO;
 async function fb(){return await window.wlFirebase()}
 async function cloudSet(v){if(demo())return true;try{const{fs,db}=await fb();await fs.setDoc(fs.doc(db,COL,v.id),{reg:v.reg,type:v.type||'',vin:v.vin||'',model:v.model||'',img:'',shots:null,insp:slimV(v).insp,typeLock:!!v.typeLock,at:v.at||0,by:window.WL_USER||''});return true}catch(e){console.error(e);return false}}
