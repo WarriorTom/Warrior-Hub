@@ -2069,6 +2069,8 @@ if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
   f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
       var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
+      if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
+        if(ex){try{localStorage.setItem(o.key,JSON.stringify(mg))}catch(e){}fbSeen[o.key]=j;fbPut(o.key,mg);cur=JSON.stringify(mg);j=cur;redraw=true}}catch(e){}}
       if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true}});
     if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=k.indexOf('wh_cq_day_')===0?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
     var a=document.activeElement;if(redraw&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){load();draw()}else paintCtl();
