@@ -1756,11 +1756,12 @@ fx();new MutationObserver(fx).observe(document.body,{childList:true,subtree:true
 #cqAdd #addBtn{all:unset;cursor:pointer;background:#1E2023;color:#fff;padding:0 16px;height:36px;line-height:36px;border-radius:4px;font:700 12px Inter,sans-serif;letter-spacing:.06em}
 
 #cqApp{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;--c-line:#c3c8d3}
+#cqApp tr.unused td.reg,#cqApp tr.unused td.vn{opacity:.45;text-decoration:line-through}#cqApp tr.unused td.by input{opacity:.5}
 #cqApp .cq-search{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;margin-bottom:12px;background:#1E2023;color:#fff;border-radius:4px}
 #cqApp .cq-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:600 14px Inter,sans-serif}
 #cqApp .cq-search input::placeholder{color:#9aa0ab}
 #cqApp .cq-search:focus-within{outline:2px solid var(--accent)}
-#cqApp th{letter-spacing:0!important;font-size:10px!important}#cqApp th.vn,#cqApp td.vn{text-align:center;padding-left:4px;font-weight:800;color:#1E2023}
+#cqApp th{letter-spacing:0!important;font-size:9.5px!important;padding-left:1px!important;padding-right:1px!important}#cqApp th:nth-child(2){padding-left:8px!important}#cqApp th.vn,#cqApp td.vn{text-align:center;padding-left:4px;font-weight:800;color:#1E2023}
 #cqApp th.vn{color:#fff}#cqApp td.vn{font-size:14px;color:#4b5160}
 #cqApp th:first-child{text-align:center;padding-left:4px}
 #cqApp th:nth-child(2){text-align:left;padding-left:8px}#cqApp td.reg{padding-left:8px}
@@ -1808,7 +1809,8 @@ var COLS=[
  {k:'v2',l:'VOR',r:'VOR',c:'#475569',bg:'#e3e6ec'},
  {k:'nd',l:'New damage',r:'NEW DMG',c:'#dc2626',bg:'#fbdcdc'},
  {k:'nn',l:'No new damage',r:'NO DMG',c:'#16a34a',bg:'#dcf5e5'},
- {k:'mc',l:'Manual checks',r:'MANUAL',c:'#b45309',bg:'#f7e9c9'}
+ {k:'mc',l:'Manual checks',r:'MANUAL',c:'#b45309',bg:'#f7e9c9'},
+ {k:'nu',l:'Not used',r:'UNUSED',c:'#6b7280',bg:'#e5e7eb'}
 ];
 
 var $=function(i){return document.getElementById(i)};
@@ -1839,8 +1841,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 
 function counts(){
-  var n=state.vans.length,c={cq:0,an:0,vor:0,nd:0,nn:0,mc:0,dm:0};
+  var n=0,c={cq:0,an:0,vor:0,nd:0,nn:0,mc:0,dm:0,nu:0};
   state.vans.forEach(function(r){var m=state.marks[r]||{};
+    if(m.nu){c.nu++;return}n++;
     if(m.cq)c.cq++;if(m.an)c.an++;if(m.v1||m.v2)c.vor++;if(m.nd)c.nd++;if(m.nn)c.nn++;if(m.mc)c.mc++;if(m.dmg&&m.dmg.trim())c.dm++});
   c.n=n;c.out=n-c.cq;return c;
 }
@@ -1853,29 +1856,30 @@ var KP=[
  {id:'nd',l:'New damage',c:'#dc2626',v:function(c){return c.nd}},
  {id:'nn',l:'No new damage',c:'#16a34a',v:function(c){return c.nn}},
  {id:'mc',l:'Manual checks',c:'#b45309',v:function(c){return c.mc}},
- {id:'dm',l:'Damage',c:'#be185d',v:function(c){return c.dm}}
+ {id:'dm',l:'Damage',c:'#be185d',v:function(c){return c.dm}},
+ {id:'nu',l:'Not used',c:'#6b7280',v:function(c){return c.nu}}
 ];
 function match(r,id){var m=state.marks[r]||{};
-  if(id==='out')return !m.cq;if(id==='cq')return !!m.cq;if(id==='vor')return !!(m.v1||m.v2);if(id==='dm')return !!(m.dmg&&m.dmg.trim());return !!m[id]}
+  if(id==='nu')return !!m.nu;if(m.nu)return false;if(id==='out')return !m.cq;if(id==='cq')return !!m.cq;if(id==='vor')return !!(m.v1||m.v2);if(id==='dm')return !!(m.dmg&&m.dmg.trim());return !!m[id]}
 
 var KI={all:'<path d="M3 17l2-6h14l2 6M5 17v3M19 17v3M3 17h18"/>',cq:'<path d="M5 12.5l4.5 4.5L19 7"/>',out:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',an:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',vor:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',nd:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',nn:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',mc:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',dm:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/>'};
 function drawKpis(){
-  var c=counts(),rows=[{id:'all',l:'All vans',n:c.n}].concat(KP.map(function(k){return {id:k.id,l:k.l,n:k.v(c)}}));
+  var c=counts(),rows=[{id:'all',l:'All vans',n:c.n+c.nu}].concat(KP.map(function(k){return {id:k.id,l:k.l,n:k.v(c)}}));
   $('stats').innerHTML=rows.map(function(r){var on=r.id==='all'?(!kfilter&&filter==='all'):kfilter===r.id;
     return '<div class="sb-row'+(on?' on':'')+'" data-f="'+r.id+'" role="button" tabindex="0"><span class="sb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+KI[r.id]+'</svg></span><span class="sb-lb">'+r.l+'</span><b class="sb-n">'+r.n+'</b></div>'}).join('');
 }
 function drawHead(){
-  $('cg').innerHTML='<col style="width:5%"><col style="width:12.5%">'+COLS.map(function(){return '<col style="width:7%">'}).join('')+'<col style="width:16.75%"><col style="width:16.75%">'+(edit?'<col style="width:130px">':'');
+  $('cg').innerHTML='<col style="width:5%"><col style="width:12%">'+COLS.map(function(){return '<col style="width:6.3%">'}).join('')+'<col style="width:16.3%"><col style="width:16.3%">'+(edit?'<col style="width:130px">':'');
   $('th').innerHTML='<tr><th class="vn">Van #</th><th>Reg</th>'+COLS.map(function(c){return '<th>'+c.l+'</th>'}).join('')+'<th>Damage</th><th>Damaged by</th>'+(edit?'<th>Edit</th>':'')+'</tr>';
 }
 function drawRows(){
   var q=$('q').value.trim().toUpperCase(),rows=[];
   state.vans.forEach(function(r){
     var m=state.marks[r]||{};
-    if(filter==='out'&&m.cq)return;
+    if(filter==='out'&&(m.cq||m.nu))return;
     if(kfilter&&!match(r,kfilter))return;
     if(q&&r.toUpperCase().indexOf(q)<0&&String(vno(r)).indexOf(q)<0&&String(m.by||'').toUpperCase().indexOf(q)<0)return;
-    rows.push('<tr data-r="'+esc(r)+'" class="'+((m.v1||m.v2)?'flag ':'')+(m.cq?'done':'')+'"><td class="vn">'+esc(vno(r))+'</td><td class="reg">'+esc(r)+'</td>'+
+    rows.push('<tr data-r="'+esc(r)+'" class="'+((m.v1||m.v2)?'flag ':'')+(m.cq?'done ':'')+(m.nu?'unused':'')+'"><td class="vn">'+esc(vno(r))+'</td><td class="reg">'+esc(r)+'</td>'+
       COLS.map(function(c){return '<td><button class="cb" role="checkbox" aria-checked="'+(m[c.k]?'true':'false')+'" aria-label="'+esc(r)+' '+c.l+'" data-k="'+c.k+'" style="--c:'+c.c+'">'+TICK+'</button></td>'}).join('')+
       '<td class="by"><input type="text" data-f="dmg" value="'+esc(m.dmg||'')+'" placeholder="Enter damage" aria-label="Damage '+esc(r)+'"></td><td class="by"><input type="text" data-f="by" value="'+esc(m.by||'')+'" placeholder="Driver name" aria-label="Damaged by '+esc(r)+'"></td>'+
       (edit?'<td class="tools"><button class="mini" data-fl="1">'+(state.flags[r]?'Unflag':'Flag')+'</button> <button class="mini" data-rm="1">Remove</button></td>':'')+'</tr>');
@@ -1917,7 +1921,7 @@ function textReport(){
   L.push('*CLEAR QUOTE REPORT - '+site()+'*');L.push(niceDate());L.push('');
   L.push('CQ done: '+c.cq+'/'+c.n+(c.n?' ('+Math.round(c.cq/c.n*100)+'%)':''));
   L.push('Outstanding: '+c.out+' | Analysing: '+c.an+' | VOR: '+c.vor);
-  L.push('New damage: '+c.nd+' | No new damage: '+c.nn+' | Manual checks: '+c.mc+' | Damage: '+c.dm);
+  L.push('New damage: '+c.nd+' | No new damage: '+c.nn+' | Manual checks: '+c.mc+' | Damage: '+c.dm+(c.nu?' | Not used: '+c.nu:''));
   var o=listBy('out');if(o.length){L.push('');L.push('*Still to check ('+o.length+')*');L.push(o.join(', '))}
   var v=listBy('vor');if(v.length){L.push('');L.push('*VOR ('+v.length+')*');L.push(v.join(', '))}
   var nd=listBy('nd');L.push('');
@@ -1995,7 +1999,7 @@ function render(){
   spaced(c,'FLEET — '+N+' VANS',51,y,'800 22px '+F,'#1E2023',2.2);
   var ty=y+22,tw2=W-102;
   var heads=['REG'].concat(COLS.map(function(k){return k.r})).concat(['DAMAGE','DAMAGED BY']);
-  var cx0=[75,300,420,540,640,760,900,1040,1215,1440],hh=56;
+  var cx0=[75,290,385,480,575,670,765,860,955,1170,1420],hh=56;
   rr(0,c,51,ty,tw2,hh+N*64+10,18,'#fafafa','#e6e6ea');
   heads.forEach(function(h,i){var al=i===0?'left':'center';spaced(c,h,cx0[i]+(i===0?0:(i===heads.length-1?0:0)),ty+36,'700 16px '+F,'#6b7280',2,al==='left'?'left':'center')});
   /* header text centering: cx0 values for tick columns are centers */
@@ -2006,7 +2010,7 @@ function render(){
     c.fillStyle='#ececef';c.fillRect(52,ry+63,tw2-2,1);
     txt(c,r,cx0[0],ry+42,'800 28px '+F,m.cq?'#0b7a4b':'#1E2023');
     COLS.forEach(function(k,j){var cx=cx0[j+1];if(m[k.k])tickBox(c,cx,ry+32,k.c,k.bg);else dot(c,cx,ry+32)});
-    [[m.dmg||'',cx0[8],210,'#9d174d'],[m.by||'',cx0[9],200,'#1E2023']].forEach(function(a){var t0=a[0];if(!t0)return;c.font='700 21px '+F;var t=t0;while(c.measureText(t).width>a[2]&&t.length>3)t=t.slice(0,-2);if(t!==t0)t+='…';txt(c,t,a[1],ry+40,'700 21px '+F,a[3],'center')});
+    [[m.dmg||'',cx0[9],210,'#9d174d'],[m.by||'',cx0[10],200,'#1E2023']].forEach(function(a){var t0=a[0];if(!t0)return;c.font='700 21px '+F;var t=t0;while(c.measureText(t).width>a[2]&&t.length>3)t=t.slice(0,-2);if(t!==t0)t+='…';txt(c,t,a[1],ry+40,'700 21px '+F,a[3],'center')});
   });
   y=ty+hh+N*64+10+60;
   /* new damage */
