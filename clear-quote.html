@@ -2064,7 +2064,7 @@ function fbPut(k,v){if(!FB||!/^wh_cq_(list|day)_/.test(k))return;var ref=FB.fs.d
     fbSeen[k]=j;if(!Object.keys(ch).length)return;
     FB.fs.setDoc(ref,{id:fbId(k),key:k,marks:ch,at:Date.now()},{merge:true}).catch(fbErr)}
   else{fbSeen[k]=j;FB.fs.setDoc(ref,{id:fbId(k),key:k,json:j,at:Date.now()}).catch(fbErr)}}
-function fbJson(o){return o.marks?JSON.stringify(o.marks):o.json}
+function fbJson(o){if(!o.marks)return o.json;var b={};try{b=o.json?JSON.parse(o.json):{}}catch(e){}return JSON.stringify(Object.assign(b,o.marks))}
 if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
   f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
