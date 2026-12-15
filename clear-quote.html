@@ -2207,7 +2207,7 @@ $('dPrev').onclick=function(){shiftDate(-1)};$('dNext').onclick=function(){shift
 
 
 /* ---------- AUDIT view: reg, date, driver, damage + Captured / Deducted ticks (per site, shared live) ---------- */
-var auditOn=false,AU={};
+var auditOn=false,AU={};var AUHOLD=0;
 function kAudit(){return 'wh_cq_audit_'+site()}
 function auLoad(){AU=lsGet(kAudit())||{};if(typeof AU!=='object'||Array.isArray(AU))AU={}}
 function auSave(){lsSet(kAudit(),AU)}
@@ -2287,6 +2287,7 @@ $('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-
   if(e.target.closest('.rm')){wlAsk('Delete this audit entry'+(r.reg?' ('+r.reg+')':'')+'?',{title:'Delete entry',ok:'Delete'}).then(function(y){if(!y)return;auLoad();if(AU[r.id]){AU[r.id].del=1;AU[r.id].upd=Date.now();auSave()}drawAudit()})}});
 $('auTb').addEventListener('change',function(e){var i=e.target.closest('input[data-f]'),tr=e.target.closest('tr[data-id]');if(!i||!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
   var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;if(f==='reg')i.value=v;r.upd=Date.now();auSave()});
+['input','click','keydown','focusin','change'].forEach(function(n){$('cqAudit').addEventListener(n,function(){AUHOLD=Date.now()},true)});
 $('auTb').addEventListener('click',function(e){var i=e.target.closest('input[type=date]');if(i&&!i.disabled&&i.showPicker){try{i.showPicker()}catch(x){}}});
 $('auTb').addEventListener('input',function(e){var i=e.target.closest('input[data-f]'),tr=e.target.closest('tr[data-id]');if(!i||!tr||i.disabled)return;if(i.type==='date'&&!i.value)return;auLoad();var r=AU[tr.dataset.id];if(!r||r.del)return;r[i.dataset.f]=i.dataset.f==='reg'?i.value.toUpperCase():i.value;r.upd=Date.now();auSave()});
 
@@ -2303,8 +2304,9 @@ function fbPut(k,v){if(!FB||!/^wh_cq_(list|day|audit)_/.test(k))return;var ref=F
   else{fbSeen[k]=j;FB.fs.setDoc(ref,{id:fbId(k),key:k,json:j,at:Date.now()}).catch(fbErr)}}
 function fbJson(o){if(!o.marks)return o.json;var b={};try{b=o.json?JSON.parse(o.json):{}}catch(e){}return JSON.stringify(Object.assign(b,o.marks))}
 if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
-  f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,auRedraw=false,have={};
+  var held=null,heldT=0;function onSnap(s){syncPill('Shared · live');var redraw=false,auRedraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
+      if(!first&&o.key.indexOf('wh_cq_audit_')===0&&auditOn&&Date.now()-AUHOLD<30000){held=s;return}
       var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
       if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;if(o.key.indexOf('wh_cq_audit_')===0){Object.keys(lc).forEach(function(r){if(o.marks[r]&&((lc[r]&&lc[r].upd)||0)>(o.marks[r].upd||0)){mg[r]=lc[r];ex=true}})}Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
         if(ex){try{localStorage.setItem(o.key,JSON.stringify(mg))}catch(e){}fbSeen[o.key]=j;fbPut(o.key,mg);cur=JSON.stringify(mg);j=cur;redraw=true}}catch(e){}}
@@ -2313,7 +2315,9 @@ if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
     if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day|audit)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=(k.indexOf('wh_cq_day_')===0||k.indexOf('wh_cq_audit_')===0)?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
     var a=document.activeElement;if(redraw&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){load();draw()}else paintCtl();
     if(auRedraw&&auditOn){var a2=document.activeElement;if(!(a2&&/INPUT/.test(a2.tagName)&&$('cqAudit').contains(a2)))drawAudit()}
-  },function(e){FB=null;console.error(e);syncPill('Not shared - saving in this browser only')})}).catch(function(){syncPill('Not shared - saving in this browser only')})}
+    if(held&&!heldT){heldT=setTimeout(function(){heldT=0;var h=held;held=null;if(h)onSnap(h)},30500)}
+  }
+  f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),onSnap,function(e){FB=null;console.error(e);syncPill('Not shared - saving in this browser only')})}).catch(function(){syncPill('Not shared - saving in this browser only')})}
 load();draw();
 window.__cq={render:render,state:state,draw:draw};
 })();
