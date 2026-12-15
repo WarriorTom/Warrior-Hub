@@ -482,7 +482,7 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
 :root:root:root:root:root:root #wlRail #wlDemo.demoon svg,:root:root:root:root:root:root #wlRail #wlDemo.demoon span{display:none!important}
 :root:root:root:root:root:root #wlRail #wlDemo.demoon::before{content:"DEMO";font:800 11px Inter,system-ui,sans-serif;letter-spacing:.14em;color:#fff}
 </style>
-<style id="popborder">:root:root .ov .box,:root:root .cal-box,:root:root .tp-box,:root:root .wave-modal-panel{border:2px solid var(--accent)!important}:root:root .wlc{border:2px solid var(--accent)!important;border-top:5px solid var(--accent)!important}:root:root .wlc.dg{border-color:var(--accent)!important;border-top-color:#DC2626!important}</style><style>#wlRail .rit:not(.on){opacity:.32!important;filter:grayscale(1);pointer-events:none!important;cursor:not-allowed}#wlRail .rlg{pointer-events:none;opacity:.5}</style></head>
+<style id="popborder">:root:root .ov .box,:root:root .cal-box,:root:root .tp-box,:root:root .wave-modal-panel{border:2px solid var(--accent)!important}:root:root .wlc{border:2px solid var(--accent)!important;border-top:5px solid var(--accent)!important}:root:root .wlc.dg{border-color:var(--accent)!important;border-top-color:#DC2626!important}</style><style>#wlRail .rit.soon:not(.on){opacity:.32!important;filter:grayscale(1);pointer-events:none!important;cursor:not-allowed}#wlRail .rlg{pointer-events:none;opacity:.5}</style></head>
 <body>
 <div class="topline"></div>
 <nav class="wl-rail" id="wlRail" aria-label="Pages"></nav>
@@ -503,9 +503,9 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
       <button class="wp-btn wp-new" id="auditBtn" type="button" data-dsb="1"><span class="bic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg></span><span class="blb">AUDIT</span></button>
     </div>
   </div>
-  <div class="sb-h">Status</div>
+  <div class="sb-h" id="hStat">Status</div>
   <div class="sb-card" id="stats"></div>
-  <div class="sb-h">Saved days</div>
+  <div class="sb-h" id="hDays">Saved days</div>
   <div class="sb-card" id="hist"></div>
   <div class="wp-sync"><span class="pill">Saved in this browser</span></div>
 </aside>
@@ -521,7 +521,8 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
     <div style="display:none!important" id="prevp"><img id="prev" alt=""></div>
   </section>
 <section class="rpanel" id="cqAudit" style="display:none" aria-label="Audit">
-  <div class="au-bar"><div class="au-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="aq" placeholder="Search reg, driver or damage" autocomplete="off" aria-label="Search audit"></div><button type="button" id="auAdd">+ ADD ENTRY</button></div>
+  <div class="au-view" id="auView" style="display:none"><b id="auVT"></b><span class="sp"></span><button type="button" id="auBack">BACK TO LIVE AUDIT</button><button type="button" id="auDelSnap" class="d">DELETE SAVED AUDIT</button></div>
+  <div class="au-bar"><div class="au-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="aq" placeholder="Search reg, driver or damage" autocomplete="off" aria-label="Search audit"></div><button type="button" id="auSave">SAVE AUDIT</button><button type="button" id="auAdd">+ ADD ENTRY</button></div>
   <div class="au-sum" id="auSum" style="display:none"></div>
   <div class="au-tw"><table id="auTbl"><colgroup><col style="width:136px"><col style="width:126px"><col style="width:18.4%"><col><col style="width:84px"><col style="width:84px"><col style="width:70px"></colgroup>
     <thead><tr><th>Reg</th><th>Date</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th>Delete</th></tr>
@@ -541,6 +542,14 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
 #cqAudit .au-s input::placeholder{color:#9aa0ab}
 #cqAudit #auAdd{all:unset;box-sizing:border-box;cursor:pointer;height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:4px;background:var(--accent);color:#fff;font:800 12px Inter,sans-serif;letter-spacing:.08em;white-space:nowrap}
 #cqAudit #auAdd:hover{filter:brightness(1.08)}#cqAudit #auAdd:focus-visible{outline:2px solid #1E2023;outline-offset:2px}
+#cqAudit #auSave{all:unset;box-sizing:border-box;cursor:pointer;height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:4px;background:#1E2023;color:#fff;font:800 12px Inter,sans-serif;letter-spacing:.08em;white-space:nowrap}
+#cqAudit #auSave:hover{background:#2a2d33}#cqAudit #auSave:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#cqAudit .au-view{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0 14px;height:44px;border-radius:4px;background:#1E2023;color:#fff;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#cqAudit .au-view .sp{flex:1}
+#cqAudit .au-view button{all:unset;cursor:pointer;height:30px;padding:0 12px;display:inline-flex;align-items:center;border-radius:4px;background:var(--accent);color:#fff;font:800 11px Inter,sans-serif;letter-spacing:.08em}
+#cqAudit .au-view button.d{background:#494a4f}#cqAudit .au-view button:hover{filter:brightness(1.1)}
+#cqAudit input:disabled{background:#f3f4f7;color:#1E2023;-webkit-text-fill-color:#1E2023;opacity:1;cursor:default}
+#cqAudit .cb:disabled{cursor:default}#cqAudit .cb:disabled:hover{border-color:#b4bac6}#cqAudit .cb[aria-checked=true]:disabled:hover{border-color:var(--c)}
 #cqAudit .au-sum{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b5160;margin:0 2px 10px}
 #cqAudit .au-tw{background:#DCDFE5;border-radius:4px;border:3px solid #1E2023;overflow:hidden}
 #cqAudit table{table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;background:transparent}
@@ -569,7 +578,7 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
 #cqAudit td:first-child{padding-left:16px!important}#cqAudit td:last-child{padding-right:16px!important}#cqAudit th:first-child{padding-left:16px!important}#cqAudit td{padding-top:9px!important;padding-bottom:9px!important;height:52px!important}
 #cqAudit tbody tr:last-child td{border-bottom:0}#cqAudit .au-lg{margin-top:12px}
 #cqAudit tr.both td{background:#dff3e6}
-#cqAudit .au-e{padding:36px;text-align:center;color:#4b5160;font-weight:600}
+#cqAudit .au-e{text-transform:uppercase;letter-spacing:.06em;padding:36px;text-align:center;color:#4b5160;font-weight:600}
 #cqAudit .au-lg{color:#4b5160;font-size:12px;margin:10px 2px 0}
 </style>
 
@@ -633,13 +642,14 @@ function build(){
  P.forEach(function(p){h+='<a class="rit'+(p[3]?' soon':'')+(act===p[0]?' on':'')+'" href="'+p[2]+'" title="'+p[1]+'"><span class="rti">'+sv(p[0],24)+'</span><span>'+p[1]+'</span><em class="rtip">'+p[1]+'</em></a>'});
  h+='<div class="rgrow"></div><div class="rut"><button type="button" class="rgh" id="wlMute"></button><button type="button" class="rgh" id="wlTheme"></button><button type="button" class="rgh" id="wlDemo"></button></div>';
  nav.innerHTML=h;
- nav.querySelectorAll('.rit.soon').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()},true)});
+ nav.querySelectorAll('.rit').forEach(function(a){a.addEventListener('click',function(e){if(a.classList.contains('soon'))e.preventDefault()},true)});
  window.wlRailInit();['wlTheme','wlDemo'].forEach(function(id){document.getElementById(id).classList.add('rgh')});
  var mb=document.getElementById('wlMute');
  function pm(){var on=true;try{on=localStorage.getItem('wl_sound')!=='off'}catch(e){}mb.classList.toggle('muted',!on);mb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(on?'<path d="M11 5L6 9H2v6h4l5 4zM19 5a9 9 0 0 1 0 14M15.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/>')+'</svg><span>'+(on?'Mute':'Unmute')+'</span>'}
  mb.onclick=function(){var on=true;try{on=localStorage.getItem('wl_sound')!=='off';localStorage.setItem('wl_sound',on?'off':'on')}catch(e){}pm()};pm();
   try{window.dispatchEvent(new Event('resize'))}catch(e){}}
-build();var gd=document.createElement('div');gd.style.cssText='position:absolute;width:0;height:0;overflow:hidden';gd.innerHTML='<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="wlSunG" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F97316"/></linearGradient><linearGradient id="wlMoonG" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#8FA3E8"/></linearGradient></defs></svg>';document.body.appendChild(gd);
+window.wlUnlockRail=function(){P.forEach(function(p){p[3]=0});nav.querySelectorAll('.rit.soon').forEach(function(a){a.classList.remove('soon')})};
+build();if(window.wlFirebase)window.wlFirebase().then(function(f){if(f&&f.auth&&f.auth.currentUser)window.wlUnlockRail()}).catch(function(){});var gd=document.createElement('div');gd.style.cssText='position:absolute;width:0;height:0;overflow:hidden';gd.innerHTML='<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="wlSunG" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F97316"/></linearGradient><linearGradient id="wlMoonG" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#8FA3E8"/></linearGradient></defs></svg>';document.body.appendChild(gd);
 new MutationObserver(function(){/* theme toggle icon refresh handled by wlRailInit click */}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();</script>
 <style>/*side-slate*/:root:root:root:not([data-theme="dark"]) .wp-side,:root:root:root:not([data-theme="dark"]) .side{background:linear-gradient(180deg,#F4F5F6 0%,#E6EAEB 40%,#A4A9B1 100%)!important;border-right-color:#CDD0D5!important}</style>
@@ -1938,7 +1948,7 @@ function drawRows(){
   });
   $('tb').innerHTML=rows.length?rows.join(''):'<tr><td colspan="'+(COLS.length+4)+'" class="empty">'+(state.vans.length?'No vans match this view.':'Add this site\'s vans above.')+'</td></tr>';
 }
-function draw(){drawKpis();drawHead();drawRows();$('cqAdd').style.display=state.vans.length?'none':'block';paintCtl();$('fAll').classList.toggle('on',filter==='all'&&!kfilter);$('fOut').classList.toggle('on',filter==='out');$('fEdit').classList.toggle('on',edit);}
+function draw(){drawKpis();drawHead();drawRows();$('cqAdd').style.display=state.vans.length?'none':'block';paintCtl();$('fAll').classList.toggle('on',filter==='all'&&!kfilter);$('fOut').classList.toggle('on',filter==='out');$('fEdit').classList.toggle('on',edit);if(auditOn)auSide();}
 
 $('stats').addEventListener('click',function(e){var b=e.target.closest('.sb-row');if(!b)return;var k=b.dataset.f;kfilter=(k==='all'||kfilter===k)?null:k;filter='all';draw()});
 $('tb').addEventListener('click',function(e){
@@ -2100,7 +2110,7 @@ function renderAudit(){
   txt(c,'Damage Audit Report',272,96,'800 40px '+F,'#fff');
   txt(c,'Warrior Logistics · captured and deducted damage',272,133,'600 20px '+F,'#fff');
   txt(c,site(),1548,100,'800 50px '+F,'#fff','right');
-  var now=new Date();txt(c,now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(',',''),1548,139,'700 20px '+F,'#fff','right');
+  var now=new Date();var hd=(AUV&&SN[AUV])?new Date(SN[AUV].at):now;txt(c,hd.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(',',''),1548,139,'700 20px '+F,'#fff','right');
   var pct=n?Math.round(cap/n*100):0,pcs=pct+'%';
   txt(c,pcs,45,322,'800 190px '+F,'#fff');c.font='800 190px '+F;var pw=c.measureText(pcs).width;
   txt(c,cap+' of '+n+' captured',45+pw+34,268,'800 46px '+F,'#fff');
@@ -2148,7 +2158,7 @@ $('exp').onclick=function(){$('png').click()};$('expc').onclick=function(){$('cp
 
 var SITES=['DLS4','DEH1','DXG2','DXS1','JDG1','JDL1','JDM1','JDS1'];
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function setSite(x){$('site').value=x;try{localStorage.setItem('wh_cq_site',x)}catch(e){}load();draw();drawAudit()}
+function setSite(x){$('site').value=x;try{localStorage.setItem('wh_cq_site',x)}catch(e){}AUV=null;load();draw();drawAudit()}
 function setDate(v){$('date').value=v;load();draw()}
 function shiftDate(n){var d=new Date($('date').value+'T12:00:00');d.setDate(d.getDate()+n);setDate(ymd(d))}
 function paintCtl(){
@@ -2165,10 +2175,10 @@ function paintCtl(){
   days.sort(function(a,b){return a.d<b.d?1:-1});
   var n=state.vans.length;
   $('hist').innerHTML=days.slice(0,30).map(function(x){var dt=new Date(x.d+'T12:00:00');
-    return '<div class="sb-row'+(x.d===cd?' on':'')+'" data-d="'+x.d+'" role="button" tabindex="0"><span class="sb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="sb-lb">'+dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span><b class="sb-n">'+x.cq+(n?'/'+n:'')+'</b></div>'}).join('');
+    return '<div class="sb-row'+(x.d===cd?' on':'')+'" data-d="'+x.d+'" role="button" tabindex="0"><span class="sb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="sb-lb">'+dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span><b class="sb-n">'+x.cq+(n?'/'+n:'')+'</b></div>'}).join('');if(auditOn)auSide();
 }
 $('siteBtns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSite(b.dataset.s)});
-$('hist').addEventListener('click',function(e){var b=e.target.closest('.sb-row');if(b)setDate(b.dataset.d)});
+$('hist').addEventListener('click',function(e){var b=e.target.closest('.sb-row');if(auditOn){if(b&&b.dataset.sn)auOpen(b.dataset.sn);return}if(b)setDate(b.dataset.d)});
 $('dPrev').onclick=function(){shiftDate(-1)};$('dNext').onclick=function(){shiftDate(1)};$('dToday').onclick=function(){setDate(today())};$('dLab').onclick=function(){var i=$('date');try{i.showPicker()}catch(e){i.focus();i.click()}};$('dLab').onkeydown=function(e){if(e.key==='Enter')$('dLab').click()};
 
 
@@ -2180,6 +2190,7 @@ function auSave(){lsSet(kAudit(),AU)}
 var AF={reg:'',date:'',driver:'',dmg:'',cap:'',ded:''};
 function auList(){auLoad();var q=($('aq').value||'').trim().toUpperCase();
   var all=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
+  if(AUV){snLoad();var sv=SN[AUV];if(sv&&!sv.del)all=(sv.rows||[]).slice();else AUV=null}
   var list=all.filter(function(r){
     if(q&&[r.reg,r.driver,r.dmg].join(' ').toUpperCase().indexOf(q)<0)return false;
     if(AF.reg&&String(r.reg||'').toUpperCase().replace(/\s/g,'').indexOf(AF.reg.toUpperCase().replace(/\s/g,''))<0)return false;
@@ -2192,29 +2203,53 @@ function auList(){auLoad();var q=($('aq').value||'').trim().toUpperCase();
   list.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
   return {all:all,list:list,filtered:!!(q||AF.reg||AF.date||AF.driver||AF.dmg||AF.cap!==''||AF.ded!=='')}}
 function auNewId(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var auDrawing=false;
 function drawAudit(){
-  if(!auditOn)return;auLoad();
-  var R=auList(),all=R.all,list=R.list;
-  var cap=all.filter(function(r){return r.cap}).length,ded=all.filter(function(r){return r.ded}).length;
-  $('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+cap+' captured · '+ded+' deducted'+(R.filtered?' · showing '+list.length:'');
-  document.querySelectorAll('#cqAudit [data-af]').forEach(function(i){i.classList.toggle('on',i.value!=='')});
-  var dl='<datalist id="auRegs">'+state.vans.map(function(v){return '<option value="'+esc(v)+'">'}).join('')+'</datalist>';
+  if(!auditOn||auDrawing)return;auDrawing=true;try{drawAudit2()}finally{auDrawing=false}}
+function drawAudit2(){
+  auLoad();
+  var R=auList(),all=R.all,list=R.list,ro=!!AUV,d=ro?' disabled':'';
+  var sv=ro&&SN[AUV];
+  $('auView').style.display=ro?'flex':'none';$('auAdd').style.display=$('auSave').style.display=ro?'none':'';
+  if(sv)$('auVT').textContent='Saved audit · '+sv.name+' · '+(sv.rows||[]).length+' entr'+((sv.rows||[]).length===1?'y':'ies');
   $('auTb').innerHTML=(list.length?list.map(function(r){
     return '<tr data-id="'+esc(r.id)+'" class="'+(r.cap&&r.ded?'both':'')+'">'+
-    '<td><input type="text" class="r" data-f="reg" list="auRegs" value="'+esc(r.reg||'')+'" placeholder="Reg" aria-label="Reg"></td>'+
-    '<td><input type="date" data-f="date" value="'+esc(r.date||'')+'" aria-label="Date"></td>'+
-    '<td><input type="text" data-f="driver" value="'+esc(r.driver||'')+'" placeholder="Driver" aria-label="Driver"></td>'+
-    '<td><input type="text" data-f="dmg" value="'+esc(r.dmg||'')+'" placeholder="Damage" aria-label="Damage"></td>'+
-    '<td><button class="cb" role="checkbox" aria-checked="'+(r.cap?'true':'false')+'" data-k="cap" aria-label="Captured" style="--c:#16a34a">'+TICK+'</button></td>'+
-    '<td><button class="cb" role="checkbox" aria-checked="'+(r.ded?'true':'false')+'" data-k="ded" aria-label="Deducted" style="--c:#dc2626">'+TICK+'</button></td>'+
-    '<td><button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button></td></tr>'}).join(''):'<tr><td colspan="7" class="au-e">'+(all.length?'No entries match your filters.':'No audit entries yet. Press + ADD ENTRY.')+'</td></tr>')+'';
-  var o=document.getElementById('auRegs');if(o)o.remove();$('cqAudit').insertAdjacentHTML('beforeend',dl);
+    '<td><input type="text" class="r" data-f="reg" value="'+esc(r.reg||'')+'" placeholder="Reg" aria-label="Reg"'+d+'></td>'+
+    '<td><input type="date" data-f="date" value="'+esc(r.date||'')+'" aria-label="Date"'+d+'></td>'+
+    '<td><input type="text" data-f="driver" value="'+esc(r.driver||'')+'" placeholder="Driver" aria-label="Driver"'+d+'></td>'+
+    '<td><input type="text" data-f="dmg" value="'+esc(r.dmg||'')+'" placeholder="Damage" aria-label="Damage"'+d+'></td>'+
+    '<td><button class="cb" role="checkbox" aria-checked="'+(r.cap?'true':'false')+'" data-k="cap" aria-label="Captured" style="--c:#16a34a"'+d+'>'+TICK+'</button></td>'+
+    '<td><button class="cb" role="checkbox" aria-checked="'+(r.ded?'true':'false')+'" data-k="ded" aria-label="Deducted" style="--c:#dc2626"'+d+'>'+TICK+'</button></td>'+
+    '<td>'+(ro?'':'<button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button>')+'</td></tr>'}).join(''):'<tr><td colspan="7" class="au-e">'+(all.length?'No entries match your search.':(ro?'This saved audit is empty.':'No audit entries yet. Press + ADD ENTRY.'))+'</td></tr>');
+  auSide();
 }
-function showAudit(on){auditOn=on;$('cqApp').style.display=on?'none':'';$('cqAudit').style.display=on?'':'none';
+/* ---------- saved audits (snapshots, shared live per site) ---------- */
+var AUV=null,SN={};
+function kSnap(){return 'wh_cq_audit_SNAP_'+site()}
+function snLoad(){SN=lsGet(kSnap())||{};if(typeof SN!=='object'||Array.isArray(SN))SN={}}
+function snList(){snLoad();return Object.keys(SN).map(function(k){return SN[k]}).filter(function(x){return x&&!x.del}).sort(function(a,b){return (b.at||0)-(a.at||0)})}
+function snName(t){var d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+function auSide(){
+  var on=auditOn;[$('stats'),$('hStat')].forEach(function(e){if(on)e.style.setProperty('display','none','important');else e.style.removeProperty('display')});
+  $('hDays').textContent=on?'Saved audits':'Saved days';
+  if(!on)return;
+  var L=snList();
+  $('hist').innerHTML=L.length?L.map(function(x){return '<div class="sb-row'+(x.id===AUV?' on':'')+'" data-sn="'+esc(x.id)+'" role="button" tabindex="0"><span class="sb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg></span><span class="sb-lb">'+esc(x.name)+'</span><b class="sb-n">'+(x.rows||[]).length+'</b></div>'}).join(''):'<div class="sb-row"><span class="sb-ic"></span><span class="sb-lb">No saved audits yet</span></div>';
+}
+function auOpen(id){snLoad();if(!SN[id]||SN[id].del)return;AUV=id;$('aq').value='';drawAudit();window.scrollTo(0,0)}
+function auCloseView(){AUV=null;drawAudit()}
+function showAudit(on){auditOn=on;if(!on){AUV=null;draw();auSide()}$('cqApp').style.display=on?'none':'';$('cqAudit').style.display=on?'':'none';
   $('auditBtn').querySelector('.blb').textContent=on?'BACK TO CHECK':'AUDIT';
   if(on)drawAudit();window.scrollTo(0,0)}
 $('auditBtn').onclick=function(){showAudit(!auditOn)};
-$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:today(),driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
+$('auSave').onclick=function(){auLoad();var rows=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
+  if(!rows.length){toast('Nothing to save yet - add some entries first');return}
+  snLoad();var id=auNewId(),t=Date.now();SN[id]={id:id,name:snName(t),at:t,site:site(),rows:rows.map(function(r){return {id:r.id,reg:r.reg||'',date:r.date||'',driver:r.driver||'',dmg:r.dmg||'',cap:r.cap?1:0,ded:r.ded?1:0,at:r.at||0}})};
+  lsSet(kSnap(),SN);drawAudit();toast('Audit saved');
+  wlAsk('This audit is saved under Saved audits. Clear the working list to start a new blank audit?',{title:'Audit saved',ok:'Start new audit',danger:false}).then(function(y){if(!y)return;auLoad();Object.keys(AU).forEach(function(k){if(AU[k]&&!AU[k].del){AU[k].del=1;AU[k].upd=Date.now()}});auSave();drawAudit()})};
+$('auBack').onclick=auCloseView;
+$('auDelSnap').onclick=function(){if(!AUV)return;var id=AUV;wlAsk('Delete this saved audit? This cannot be undone.',{title:'Delete saved audit',ok:'Delete'}).then(function(y){if(!y)return;snLoad();if(SN[id]){SN[id].del=1;SN[id].upd=Date.now();lsSet(kSnap(),SN)}AUV=null;drawAudit()})};
+$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:'',driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
 $('aq').addEventListener('input',drawAudit);
 document.querySelector('#cqAudit thead').addEventListener('input',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
 document.querySelector('#cqAudit thead').addEventListener('change',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
@@ -2225,7 +2260,7 @@ $('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-
     var all=Object.keys(AU).map(function(x){return AU[x]}).filter(function(x){return x&&!x.del});$('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+all.filter(function(x){return x.cap}).length+' captured · '+all.filter(function(x){return x.ded}).length+' deducted';return}
   if(e.target.closest('.rm')){wlAsk('Delete this audit entry'+(r.reg?' ('+r.reg+')':'')+'?',{title:'Delete entry',ok:'Delete'}).then(function(y){if(!y)return;auLoad();if(AU[r.id]){AU[r.id].del=1;AU[r.id].upd=Date.now();auSave()}drawAudit()})}});
 $('auTb').addEventListener('change',function(e){var i=e.target.closest('input[data-f]'),tr=e.target.closest('tr[data-id]');if(!i||!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
-  var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;r.upd=Date.now();auSave();if(f==='date'||f==='reg')drawAudit()});
+  var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;if(f==='reg')i.value=v;r.upd=Date.now();auSave();if(f==='date')setTimeout(drawAudit,0)});
 
 /* shared live store (Firestore collection 'clearquote'): every tick is merged per van so nobody overwrites anybody */
 var FB=null,fbSeen={};
@@ -2245,7 +2280,7 @@ if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
       var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
       if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
         if(ex){try{localStorage.setItem(o.key,JSON.stringify(mg))}catch(e){}fbSeen[o.key]=j;fbPut(o.key,mg);cur=JSON.stringify(mg);j=cur;redraw=true}}catch(e){}}
-      if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true;if(o.key===kAudit())auRedraw=true}});
+      if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true;if(o.key===kAudit()||o.key===kSnap())auRedraw=true}});
     if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day|audit)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=(k.indexOf('wh_cq_day_')===0||k.indexOf('wh_cq_audit_')===0)?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
     var a=document.activeElement;if(redraw&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){load();draw()}else paintCtl();
     if(auRedraw&&auditOn){var a2=document.activeElement;if(!(a2&&/INPUT/.test(a2.tagName)&&$('cqAudit').contains(a2)))drawAudit()}
