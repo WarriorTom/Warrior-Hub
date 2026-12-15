@@ -2224,7 +2224,7 @@ function auList(){auLoad();var q=($('aq').value||'').trim().toUpperCase();
     if(AF.cap!==''&&(r.cap?'1':'0')!==AF.cap)return false;
     if(AF.ded!==''&&(r.ded?'1':'0')!==AF.ded)return false;
     return true});
-  list.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
+  list.sort(function(a,b){return (a.at||0)-(b.at||0)});
   return {all:all,list:list,filtered:!!(q||AF.reg||AF.date||AF.driver||AF.dmg||AF.cap!==''||AF.ded!=='')}}
 function auNewId(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 var auDrawing=false;
@@ -2284,7 +2284,8 @@ $('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-
     var all=Object.keys(AU).map(function(x){return AU[x]}).filter(function(x){return x&&!x.del});$('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+all.filter(function(x){return x.cap}).length+' captured · '+all.filter(function(x){return x.ded}).length+' deducted';return}
   if(e.target.closest('.rm')){wlAsk('Delete this audit entry'+(r.reg?' ('+r.reg+')':'')+'?',{title:'Delete entry',ok:'Delete'}).then(function(y){if(!y)return;auLoad();if(AU[r.id]){AU[r.id].del=1;AU[r.id].upd=Date.now();auSave()}drawAudit()})}});
 $('auTb').addEventListener('change',function(e){var i=e.target.closest('input[data-f]'),tr=e.target.closest('tr[data-id]');if(!i||!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
-  var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;if(f==='reg')i.value=v;r.upd=Date.now();auSave();if(f==='date')setTimeout(drawAudit,0)});
+  var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;if(f==='reg')i.value=v;r.upd=Date.now();auSave()});
+$('auTb').addEventListener('input',function(e){var i=e.target.closest('input[data-f=date]'),tr=e.target.closest('tr[data-id]');if(!i||!tr||!i.value)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;r.date=i.value;r.upd=Date.now();auSave()});
 
 /* shared live store (Firestore collection 'clearquote'): every tick is merged per van so nobody overwrites anybody */
 var FB=null,fbSeen={};
@@ -2302,7 +2303,7 @@ if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
   f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,auRedraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
       var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
-      if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
+      if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;if(o.key.indexOf('wh_cq_audit_')===0){Object.keys(lc).forEach(function(r){if(o.marks[r]&&((lc[r]&&lc[r].upd)||0)>(o.marks[r].upd||0)){mg[r]=lc[r];ex=true}})}Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
         if(ex){try{localStorage.setItem(o.key,JSON.stringify(mg))}catch(e){}fbSeen[o.key]=j;fbPut(o.key,mg);cur=JSON.stringify(mg);j=cur;redraw=true}}catch(e){}}
       if(cur&&cur!==j&&o.key.indexOf('wh_cq_audit_')===0){try{var lo=JSON.parse(cur),ro=JSON.parse(j),mo={};Object.keys(ro).forEach(function(r){mo[r]=ro[r]});Object.keys(lo).forEach(function(r){var L=lo[r],R=mo[r];if(!R||((L&&L.upd)||0)>=((R&&R.upd)||0))mo[r]=L});j=JSON.stringify(mo)}catch(e){}}
       if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true;if(o.key===kAudit()||o.key===kSnap())auRedraw=true}});
