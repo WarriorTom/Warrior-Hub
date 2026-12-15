@@ -2122,22 +2122,18 @@ function render(){
 }
 
 function renderAudit(){
-  auLoad();var F='Inter,Helvetica,Arial,sans-serif';
+  auLoad();var F='Inter,Helvetica,Arial,sans-serif',W=2000;
   var R=auList(),L=R.list;
-  var n=L.length,cap=L.filter(function(r){return r.cap}).length,ded=L.filter(function(r){return r.ded}).length,ff=L.filter(function(r){return r.ff}).length,nd=L.filter(function(r){return !r.ded&&!r.ff}).length;
+  var n=L.length,cap=L.filter(function(r){return r.cap||r.ff}).length,ded=L.filter(function(r){return r.ded}).length,ff=L.filter(function(r){return r.ff}).length,nd=L.filter(function(r){return !r.ded&&!r.ff}).length;
   var rowH=70,HH=380,SH=130,TH=70,H=HH+SH+56+TH+Math.max(1,n)*rowH+80+110;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
   c.fillStyle='#1E2023';c.fillRect(0,0,W,H);
   c.fillStyle='#ED1C24';c.fillRect(0,0,W,HH);
-  c.save();c.beginPath();c.rect(0,0,W,HH);c.clip();c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.arc(1500,40,300,0,Math.PI*2);c.fill();c.restore();
-  rr(0,c,51,44,196,80,14,'#fff');
-  txt(c,'WARRIOR',68,92,'800 23px '+F,'#1E2023');
-  spaced(c,'LOGISTICS LTD',69,111,'600 9px '+F,'#ED1C24',2.2);
-  c.fillStyle='#ED1C24';c.beginPath();c.moveTo(214,62);c.lineTo(234,58);c.lineTo(224,82);c.lineTo(234,84);c.lineTo(212,112);c.lineTo(217,92);c.lineTo(206,90);c.closePath();c.fill();
-  txt(c,'Damage Audit Report',272,96,'800 40px '+F,'#fff');
-  txt(c,'Warrior Logistics · captured and deducted damage',272,133,'600 20px '+F,'#fff');
-  txt(c,site(),1548,100,'800 50px '+F,'#fff','right');
-  var now=new Date();var hd=(AUV&&SN[AUV])?new Date(SN[AUV].at):now;txt(c,hd.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(',',''),1548,139,'700 20px '+F,'#fff','right');
+  c.save();c.beginPath();c.rect(0,0,W,HH);c.clip();c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.arc(W-100,40,300,0,Math.PI*2);c.fill();c.restore();
+  txt(c,'Damage Audit Report',51,96,'800 40px '+F,'#fff');
+  txt(c,'Warrior Logistics · captured and deducted damage',51,133,'600 20px '+F,'#fff');
+  txt(c,site(),W-52,100,'800 50px '+F,'#fff','right');
+  var now=new Date();var hd=(AUV&&SN[AUV])?new Date(SN[AUV].at):now;txt(c,hd.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(',',''),W-52,139,'700 20px '+F,'#fff','right');
   var pct=n?Math.round(cap/n*100):0,pcs=pct+'%';
   txt(c,pcs,45,322,'800 190px '+F,'#fff');c.font='800 190px '+F;var pw=c.measureText(pcs).width;
   txt(c,cap+' of '+n+' captured',45+pw+34,268,'800 46px '+F,'#fff');
@@ -2152,8 +2148,8 @@ function renderAudit(){
   var x0=51,tw=W-102;
   c.save();c.beginPath();c.roundRect?c.roundRect(x0,y,tw,TH+Math.max(1,n)*rowH,12):c.rect(x0,y,tw,TH+Math.max(1,n)*rowH);c.clip();
   c.fillStyle='#1E2023';c.fillRect(x0,y,tw,TH);
-  var cx=[x0+24,x0+215,x0+385,x0+555,x0+785,x0+1135,x0+1265,x0+1400];
-  ['REG','FLAGGED','DAMAGED','DRIVER','DAMAGE'].forEach(function(h,i){spaced(c,h,cx[i],y+43,'700 17px '+F,'#fff',3)});
+  var cx=[x0+130,x0+320,x0+500,x0+720,x0+1170,x0+1560,x0+1695,x0+1820];
+  ['REG','FLAGGED','DAMAGED','DRIVER','DAMAGE'].forEach(function(h,i){spaced(c,h,cx[i],y+43,'700 17px '+F,'#fff',3,'center')});
   spaced(c,'FALSE FLAG',cx[7],y+43,'700 15px '+F,'#fff',1.5,'center');spaced(c,'CAPTURED',cx[5],y+43,'700 15px '+F,'#fff',1.5,'center');spaced(c,'DEDUCTED',cx[6],y+43,'700 15px '+F,'#fff',1.5,'center');
   var ry=y+TH;
   function fit(t,w,font){c.font=font;t=String(t||'');if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
@@ -2161,16 +2157,17 @@ function renderAudit(){
   L.forEach(function(r,i){var yy=ry+i*rowH;c.fillStyle=i%2?'#eef0f4':'#f7f8fa';c.fillRect(x0,yy,tw,rowH);
     if(r.cap&&r.ded){c.fillStyle='#dff3e6';c.fillRect(x0,yy,tw,rowH)}
     function fd(v){return v?new Date(v+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}var dt=fd(r.date),dd=fd(r.ddate);
-    txt(c,fit(r.reg,180,'800 28px '+F),cx[0],yy+46,'800 28px '+F,'#1E2023');
-    txt(c,dt,cx[1],yy+45,'600 22px '+F,'#1E2023');txt(c,dd,cx[2],yy+45,'600 22px '+F,'#1E2023');
-    txt(c,fit(r.driver,205,'600 22px '+F),cx[3],yy+45,'600 22px '+F,'#1E2023');
-    txt(c,fit(r.dmg,300,'500 22px '+F),cx[4],yy+45,'500 22px '+F,'#1E2023');
+    txt(c,fit(r.reg,220,'800 28px '+F),cx[0],yy+46,'800 28px '+F,'#1E2023','center');
+    txt(c,dt,cx[1],yy+45,'600 22px '+F,'#1E2023','center');txt(c,dd,cx[2],yy+45,'600 22px '+F,'#1E2023','center');
+    txt(c,fit(r.driver,320,'600 22px '+F),cx[3],yy+45,'600 22px '+F,'#1E2023','center');
+    (function(){var t=String(r.dmg||''),fo='500 22px '+F;c.font=fo;if(c.measureText(t).width<=560){txt(c,t,cx[4],yy+45,fo,'#1E2023','center');return}
+      fo='500 19px '+F;c.font=fo;var w=t.split(' '),a='',b='',k=0;for(;k<w.length;k++){var tr=(a?a+' ':'')+w[k];if(c.measureText(tr).width>560&&a)break;a=tr}b=w.slice(k).join(' ');txt(c,a,cx[4],yy+32,fo,'#1E2023','center');txt(c,fit(b,560,fo),cx[4],yy+56,fo,'#1E2023','center')})();
     function tb(px,on,col){if(on)tickBox(c,px,yy+rowH/2,'#fff',col);else{rr(0,c,px-18,yy+rowH/2-18,36,36,8,'#fff','#b4bac6')}}
-    tb(cx[5],r.cap,'#16a34a');tb(cx[6],r.ded,'#dc2626');tb(cx[7],r.ff,'#d97706')});
+    tb(cx[5],r.cap||r.ff,'#16a34a');tb(cx[6],r.ded,'#dc2626');tb(cx[7],r.ff,'#d97706')});
   c.restore();
   var fy=y+TH+Math.max(1,n)*rowH+50;c.fillStyle='#ED1C24';c.fillRect(0,fy,W,6);c.fillStyle='#0f1113';c.fillRect(0,fy+6,W,84);
   txt(c,'Warrior Logistics · Clear Quote Tracker — damage audit',51,fy+58,'500 20px '+F,'#d9dce2');
-  txt(c,'Generated '+now.toLocaleDateString('en-GB')+' '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),1548,fy+58,'500 20px '+F,'#d9dce2','right');
+  txt(c,'Generated '+now.toLocaleDateString('en-GB')+' '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),W-52,fy+58,'500 20px '+F,'#d9dce2','right');
   var o=document.createElement('canvas');o.width=W;o.height=fy+90;o.getContext('2d').drawImage(cv,0,0);return o;
 }
 function fixHeaderAlign(){}
