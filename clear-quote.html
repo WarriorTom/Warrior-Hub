@@ -2130,7 +2130,7 @@ function renderAudit(){
   c.fillStyle='#1E2023';c.fillRect(0,0,W,H);
   c.fillStyle='#ED1C24';c.fillRect(0,0,W,HH);
   c.save();c.beginPath();c.rect(0,0,W,HH);c.clip();c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.arc(W-100,40,300,0,Math.PI*2);c.fill();c.restore();
-  txt(c,'Damage Audit Report',51,96,'800 40px '+F,'#fff');
+  txt(c,'CLEAR QUOTE DAMAGE AUDIT REPORT',51,96,'800 40px '+F,'#fff');
   txt(c,'Warrior Logistics · captured and deducted damage',51,133,'600 20px '+F,'#fff');
   txt(c,site(),W-52,100,'800 50px '+F,'#fff','right');
   var now=new Date();var hd=(AUV&&SN[AUV])?new Date(SN[AUV].at):now;txt(c,hd.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(',',''),W-52,139,'700 20px '+F,'#fff','right');
