@@ -1908,8 +1908,11 @@ $('date').value=today();try{var ls0=localStorage.getItem('wh_cq_site');if(ls0)$(
 function site(){return ($('site').value||'SITE').trim().toUpperCase()}
 function kList(){return 'wh_cq_list_'+site()}
 function kDay(){return 'wh_cq_day_'+site()+'_'+$('date').value}
-function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}fbPut(k,v)}
+var MEM={},memWarn=0;
+function lsFree(){var n=0;try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^wl_pave_/.test(k)){var l=(localStorage.getItem(k)||'').length;if(l>20000){localStorage.removeItem(k);n++}}}}catch(e){}return n}
+function lsRaw(k,j){try{localStorage.setItem(k,j);delete MEM[k];return true}catch(e){if(lsFree()){try{localStorage.setItem(k,j);delete MEM[k];return true}catch(e2){}}try{MEM[k]=JSON.parse(j)}catch(e3){}if(!memWarn||Date.now()-memWarn>60000){memWarn=Date.now();try{toast('Browser storage is full - still saving to the shared store')}catch(e4){}}return false}}
+function lsGet(k){if(k in MEM)return MEM[k];try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function lsSet(k,v){lsRaw(k,JSON.stringify(v));fbPut(k,v)}
 function load(){
   var l=lsGet(kList());
   if(l&&l.vans){state.vans=l.vans;state.flags=l.flags||{}}
@@ -2307,11 +2310,11 @@ if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
   var held=null,heldT=0;function onSnap(s){syncPill('Shared · live');var redraw=false,auRedraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
       if(!first&&o.key.indexOf('wh_cq_audit_')===0&&auditOn&&Date.now()-AUHOLD<30000){held=s;return}
-      var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
+      var j=fbJson(o),cur=null;try{cur=(o.key in MEM)?JSON.stringify(MEM[o.key]):localStorage.getItem(o.key)}catch(e){}
       if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;if(o.key.indexOf('wh_cq_audit_')===0){Object.keys(lc).forEach(function(r){if(o.marks[r]&&((lc[r]&&lc[r].upd)||0)>(o.marks[r].upd||0)){mg[r]=lc[r];ex=true}})}Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
         if(ex){try{localStorage.setItem(o.key,JSON.stringify(mg))}catch(e){}fbSeen[o.key]=j;fbPut(o.key,mg);cur=JSON.stringify(mg);j=cur;redraw=true}}catch(e){}}
       if(cur&&cur!==j&&o.key.indexOf('wh_cq_audit_')===0){try{var lo=JSON.parse(cur),ro=JSON.parse(j),mo={};Object.keys(ro).forEach(function(r){mo[r]=ro[r]});Object.keys(lo).forEach(function(r){var L=lo[r],R=mo[r];if(!R||((L&&L.upd)||0)>=((R&&R.upd)||0)||(L&&L.upd&&Date.now()-L.upd<20000))mo[r]=L});j=JSON.stringify(mo)}catch(e){}}
-      if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true;if(o.key===kAudit()||o.key===kSnap())auRedraw=true}});
+      if(cur!==j){lsRaw(o.key,j);fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true;if(o.key===kAudit()||o.key===kSnap())auRedraw=true}});
     if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day|audit)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=(k.indexOf('wh_cq_day_')===0||k.indexOf('wh_cq_audit_')===0)?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
     var a=document.activeElement;if(redraw&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){load();draw()}else paintCtl();
     if(auRedraw&&auditOn){var a2=document.activeElement;if(!(a2&&/INPUT/.test(a2.tagName)&&$('cqAudit').contains(a2)))drawAudit()}
