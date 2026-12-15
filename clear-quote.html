@@ -525,7 +525,8 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
   <div class="au-bar"><div class="au-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="aq" placeholder="Search reg, driver or damage" autocomplete="off" aria-label="Search audit"></div><button type="button" id="auAdd">+ ADD ENTRY</button></div>
   <div class="au-sum" id="auSum"></div>
   <div class="au-tw"><table id="auTbl"><colgroup><col style="width:15%"><col style="width:14%"><col style="width:20%"><col style="width:29%"><col style="width:8%"><col style="width:8%"><col style="width:6%"></colgroup>
-    <thead><tr><th>Reg</th><th>Date</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th></th></tr></thead><tbody id="auTb"></tbody></table></div>
+    <thead><tr><th>Reg</th><th>Date</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th></th></tr>
+    <tr class="au-f"><th><input type="text" data-af="reg" placeholder="Filter reg" aria-label="Filter reg"></th><th><input type="date" data-af="date" aria-label="Filter date"></th><th><input type="text" data-af="driver" placeholder="Filter driver" aria-label="Filter driver"></th><th><input type="text" data-af="dmg" placeholder="Filter damage" aria-label="Filter damage"></th><th><select data-af="cap" aria-label="Filter captured"><option value="">All</option><option value="1">Yes</option><option value="0">No</option></select></th><th><select data-af="ded" aria-label="Filter deducted"><option value="">All</option><option value="1">Yes</option><option value="0">No</option></select></th><th><button type="button" id="auClr" title="Clear filters" aria-label="Clear filters">&times;</button></th></tr></thead><tbody id="auTb"></tbody></table></div>
   <p class="au-lg">Add a row for each damage you are auditing, then tick Captured and Deducted as they are done. Shared live for each site.</p>
 </section>
 <div class="toast" id="toast"></div>
@@ -557,6 +558,13 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
 #cqAudit .cb svg{width:16px;height:16px}
 #cqAudit .rm{all:unset;cursor:pointer;width:28px;height:28px;display:inline-grid;place-items:center;border-radius:4px;color:#6b7280;font-size:18px;line-height:1}
 #cqAudit .rm:hover{background:#f6d6d8;color:#b91c1c}#cqAudit .rm:focus-visible{outline:2px solid var(--accent)}
+#cqAudit tr.au-f th{background:#2a2d33;padding:6px 6px;text-align:left}
+#cqAudit tr.au-f input,#cqAudit tr.au-f select{width:100%;height:32px;box-sizing:border-box;border:1px solid #494a4f;border-radius:4px;background:#1E2023;color:#fff;padding:0 8px;font:500 12px Inter,sans-serif;text-transform:none;letter-spacing:0;color-scheme:dark}
+#cqAudit tr.au-f input::placeholder{color:#8a8f99}
+#cqAudit tr.au-f input:focus,#cqAudit tr.au-f select:focus{outline:2px solid var(--accent);outline-offset:0}
+#cqAudit tr.au-f input.on,#cqAudit tr.au-f select.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 25%,#1E2023)}
+#cqAudit #auClr{all:unset;cursor:pointer;width:28px;height:28px;display:inline-grid;place-items:center;border-radius:4px;color:#fff;font-size:18px;line-height:1;background:#494a4f}
+#cqAudit #auClr:hover{background:var(--accent)}#cqAudit #auClr:focus-visible{outline:2px solid #fff}
 #cqAudit tr.both td{background:#dff3e6}
 #cqAudit .au-e{padding:36px;text-align:center;color:#4b5160;font-weight:600}
 #cqAudit .au-lg{color:#4b5160;font-size:12px;margin:10px 2px 0}
@@ -2075,8 +2083,7 @@ function render(){
 
 function renderAudit(){
   auLoad();var F='Inter,Helvetica,Arial,sans-serif';
-  var L=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
-  L.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
+  var R=auList(),L=R.list;
   var n=L.length,cap=L.filter(function(r){return r.cap}).length,ded=L.filter(function(r){return r.ded}).length;
   var rowH=70,HH=380,SH=130,TH=70,H=HH+SH+56+TH+Math.max(1,n)*rowH+80+110;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
@@ -2101,7 +2108,7 @@ function renderAudit(){
   tiles.forEach(function(t,i){var x=28+i*sw;if(i){c.fillStyle='#3a3e46';c.fillRect(x-1,y+22,1,86)}
     txt(c,String(t.v),x+24,y+70,'800 50px '+F,t.col);spaced(c,t.l,x+24,y+102,'700 13px '+F,'#9aa0ab',2)});
   y+=SH+56;
-  spaced(c,'AUDIT — '+n+' ENTR'+(n===1?'Y':'IES'),51,y,'800 20px '+F,'#ED1C24',3);y+=26;
+  spaced(c,'AUDIT — '+n+' ENTR'+(n===1?'Y':'IES')+(R.filtered?' (FILTERED)':''),51,y,'800 20px '+F,'#ED1C24',3);y+=26;
   var x0=51,tw=W-102;
   c.save();c.beginPath();c.roundRect?c.roundRect(x0,y,tw,TH+Math.max(1,n)*rowH,12):c.rect(x0,y,tw,TH+Math.max(1,n)*rowH);c.clip();
   c.fillStyle='#1E2023';c.fillRect(x0,y,tw,TH);
@@ -2167,14 +2174,27 @@ var auditOn=false,AU={};
 function kAudit(){return 'wh_cq_audit_'+site()}
 function auLoad(){AU=lsGet(kAudit())||{};if(typeof AU!=='object'||Array.isArray(AU))AU={}}
 function auSave(){lsSet(kAudit(),AU)}
+var AF={reg:'',date:'',driver:'',dmg:'',cap:'',ded:''};
+function auList(){auLoad();var q=($('aq').value||'').trim().toUpperCase();
+  var all=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
+  var list=all.filter(function(r){
+    if(q&&[r.reg,r.driver,r.dmg].join(' ').toUpperCase().indexOf(q)<0)return false;
+    if(AF.reg&&String(r.reg||'').toUpperCase().replace(/\s/g,'').indexOf(AF.reg.toUpperCase().replace(/\s/g,''))<0)return false;
+    if(AF.date&&r.date!==AF.date)return false;
+    if(AF.driver&&String(r.driver||'').toUpperCase().indexOf(AF.driver.toUpperCase())<0)return false;
+    if(AF.dmg&&String(r.dmg||'').toUpperCase().indexOf(AF.dmg.toUpperCase())<0)return false;
+    if(AF.cap!==''&&(r.cap?'1':'0')!==AF.cap)return false;
+    if(AF.ded!==''&&(r.ded?'1':'0')!==AF.ded)return false;
+    return true});
+  list.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
+  return {all:all,list:list,filtered:!!(q||AF.reg||AF.date||AF.driver||AF.dmg||AF.cap!==''||AF.ded!=='')}}
 function auNewId(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function drawAudit(){
   if(!auditOn)return;auLoad();
-  var q=$('aq').value.trim().toUpperCase(),all=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
+  var R=auList(),all=R.all,list=R.list;
   var cap=all.filter(function(r){return r.cap}).length,ded=all.filter(function(r){return r.ded}).length;
-  $('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+cap+' captured · '+ded+' deducted';
-  var list=all.filter(function(r){return !q||[r.reg,r.driver,r.dmg].join(' ').toUpperCase().indexOf(q)>=0});
-  list.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
+  $('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+cap+' captured · '+ded+' deducted'+(R.filtered?' · showing '+list.length:'');
+  document.querySelectorAll('#cqAudit [data-af]').forEach(function(i){i.classList.toggle('on',i.value!=='')});
   var dl='<datalist id="auRegs">'+state.vans.map(function(v){return '<option value="'+esc(v)+'">'}).join('')+'</datalist>';
   $('auTb').innerHTML=(list.length?list.map(function(r){
     return '<tr data-id="'+esc(r.id)+'" class="'+(r.cap&&r.ded?'both':'')+'">'+
@@ -2184,15 +2204,18 @@ function drawAudit(){
     '<td><input type="text" data-f="dmg" value="'+esc(r.dmg||'')+'" placeholder="Damage" aria-label="Damage"></td>'+
     '<td><button class="cb" role="checkbox" aria-checked="'+(r.cap?'true':'false')+'" data-k="cap" aria-label="Captured" style="--c:#16a34a">'+TICK+'</button></td>'+
     '<td><button class="cb" role="checkbox" aria-checked="'+(r.ded?'true':'false')+'" data-k="ded" aria-label="Deducted" style="--c:#dc2626">'+TICK+'</button></td>'+
-    '<td><button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button></td></tr>'}).join(''):'<tr><td colspan="7" class="au-e">'+(all.length?'No entries match your search.':'No audit entries yet. Press + ADD ENTRY.')+'</td></tr>')+'';
+    '<td><button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button></td></tr>'}).join(''):'<tr><td colspan="7" class="au-e">'+(all.length?'No entries match your filters.':'No audit entries yet. Press + ADD ENTRY.')+'</td></tr>')+'';
   var o=document.getElementById('auRegs');if(o)o.remove();$('cqAudit').insertAdjacentHTML('beforeend',dl);
 }
 function showAudit(on){auditOn=on;$('cqApp').style.display=on?'none':'';$('cqAudit').style.display=on?'':'none';
   $('auditBtn').querySelector('.blb').textContent=on?'BACK TO CHECK':'AUDIT';
   if(on)drawAudit();window.scrollTo(0,0)}
 $('auditBtn').onclick=function(){showAudit(!auditOn)};
-$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:today(),driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
+$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:today(),driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('auClr').click();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
 $('aq').addEventListener('input',drawAudit);
+document.querySelector('#cqAudit thead').addEventListener('input',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
+document.querySelector('#cqAudit thead').addEventListener('change',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
+$('auClr').onclick=function(){Object.keys(AF).forEach(function(k){AF[k]=''});document.querySelectorAll('#cqAudit [data-af]').forEach(function(i){i.value=''});$('aq').value='';drawAudit()};
 $('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-id]');if(!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
   var cb=e.target.closest('.cb');
   if(cb){var k=cb.dataset.k;r[k]=r[k]?0:1;r.at=r.at||Date.now();r.upd=Date.now();auSave();cb.setAttribute('aria-checked',r[k]?'true':'false');tr.classList.toggle('both',!!(r.cap&&r.ded));
