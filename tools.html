@@ -949,7 +949,7 @@ var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'
 function fields(t,list){return list.map(function(f){return '<div class="tl-row"><label for="'+t+'_'+f[0]+'">'+f[1]+'</label><input id="'+t+'_'+f[0]+'" inputmode="decimal" data-k="'+t+'_'+f[0]+'" placeholder="'+(f[2]||'')+'" value="'+(store.get('wl_tools_'+t+'_'+f[0])||f[3]||'')+'"></div>'}).join('')}
 function val(t,k){return num($('#'+t+'_'+k).value)}
 function res(l,v,sm){return '<div class="tl-res'+(sm?' sm':'')+'"><span>'+l+'</span><b>'+v+'</b></div>'}
-var IC={cq:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/><path d="M3 21h18"/>',
+var IC={cq:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/>',
  max:'<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
  daily:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
  wdcr:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h8"/>',
