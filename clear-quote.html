@@ -524,8 +524,8 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
   <div class="au-view" id="auView" style="display:none"><b id="auVT"></b><span class="sp"></span><button type="button" id="auBack">BACK TO LIVE AUDIT</button><button type="button" id="auDelSnap" class="d">DELETE SAVED AUDIT</button></div>
   <div class="au-bar"><div class="au-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="aq" placeholder="Search reg, driver or damage" autocomplete="off" aria-label="Search audit"></div><button type="button" id="auSave">SAVE AUDIT</button><button type="button" id="auAdd">+ ADD ENTRY</button></div>
   <div class="au-sum" id="auSum" style="display:none"></div>
-  <div class="au-tw"><table id="auTbl"><colgroup><col style="width:136px"><col style="width:126px"><col style="width:18.4%"><col><col style="width:84px"><col style="width:84px"><col style="width:70px"></colgroup>
-    <thead><tr><th>Reg</th><th>Date</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th>Delete</th></tr>
+  <div class="au-tw"><table id="auTbl"><colgroup><col style="width:136px"><col style="width:126px"><col style="width:126px"><col style="width:15%"><col><col style="width:84px"><col style="width:84px"><col style="width:70px"></colgroup>
+    <thead><tr><th>Reg</th><th>Flagged</th><th>Damaged</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th>Delete</th></tr>
     </thead><tbody id="auTb"></tbody></table></div>
   <p class="au-lg">Add a row for each damage you are auditing, then tick Captured and Deducted as they are done. Shared live for each site.</p>
 </section>
@@ -2149,21 +2149,21 @@ function renderAudit(){
   var x0=51,tw=W-102;
   c.save();c.beginPath();c.roundRect?c.roundRect(x0,y,tw,TH+Math.max(1,n)*rowH,12):c.rect(x0,y,tw,TH+Math.max(1,n)*rowH);c.clip();
   c.fillStyle='#1E2023';c.fillRect(x0,y,tw,TH);
-  var cx=[x0+24,x0+250,x0+470,x0+770,x0+1214,x0+1390];
-  ['REG','DATE','DRIVER','DAMAGE'].forEach(function(h,i){spaced(c,h,cx[i],y+43,'700 17px '+F,'#fff',3)});
-  spaced(c,'CAPTURED',cx[4]+52,y+43,'700 15px '+F,'#fff',1.5,'center');spaced(c,'DEDUCTED',cx[5]+46,y+43,'700 15px '+F,'#fff',1.5,'center');
+  var cx=[x0+24,x0+232,x0+412,x0+592,x0+846,x0+1214,x0+1390];
+  ['REG','FLAGGED','DAMAGED','DRIVER','DAMAGE'].forEach(function(h,i){spaced(c,h,cx[i],y+43,'700 17px '+F,'#fff',3)});
+  spaced(c,'CAPTURED',cx[5]+52,y+43,'700 15px '+F,'#fff',1.5,'center');spaced(c,'DEDUCTED',cx[6]+46,y+43,'700 15px '+F,'#fff',1.5,'center');
   var ry=y+TH;
   function fit(t,w,font){c.font=font;t=String(t||'');if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
   if(!n){txt(c,'No audit entries yet',x0+24,ry+44,'600 24px '+F,'#4b5160')}
   L.forEach(function(r,i){var yy=ry+i*rowH;c.fillStyle=i%2?'#eef0f4':'#f7f8fa';c.fillRect(x0,yy,tw,rowH);
     if(r.cap&&r.ded){c.fillStyle='#dff3e6';c.fillRect(x0,yy,tw,rowH)}
-    var dt=r.date?new Date(r.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-    txt(c,fit(r.reg,210,'800 28px '+F),cx[0],yy+46,'800 28px '+F,'#1E2023');
-    txt(c,dt,cx[1],yy+45,'600 22px '+F,'#1E2023');
-    txt(c,fit(r.driver,280,'600 22px '+F),cx[2],yy+45,'600 22px '+F,'#1E2023');
-    txt(c,fit(r.dmg,420,'500 22px '+F),cx[3],yy+45,'500 22px '+F,'#1E2023');
+    function fd(v){return v?new Date(v+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}var dt=fd(r.date),dd=fd(r.ddate);
+    txt(c,fit(r.reg,195,'800 28px '+F),cx[0],yy+46,'800 28px '+F,'#1E2023');
+    txt(c,dt,cx[1],yy+45,'600 22px '+F,'#1E2023');txt(c,dd,cx[2],yy+45,'600 22px '+F,'#1E2023');
+    txt(c,fit(r.driver,235,'600 22px '+F),cx[3],yy+45,'600 22px '+F,'#1E2023');
+    txt(c,fit(r.dmg,335,'500 22px '+F),cx[4],yy+45,'500 22px '+F,'#1E2023');
     function tb(px,on,col){if(on)tickBox(c,px,yy+rowH/2,'#fff',col);else{rr(0,c,px-18,yy+rowH/2-18,36,36,8,'#fff','#b4bac6')}}
-    tb(cx[4]+52,r.cap,'#16a34a');tb(cx[5]+46,r.ded,'#dc2626')});
+    tb(cx[5]+52,r.cap,'#16a34a');tb(cx[6]+46,r.ded,'#dc2626')});
   c.restore();
   var fy=y+TH+Math.max(1,n)*rowH+50;c.fillStyle='#ED1C24';c.fillRect(0,fy,W,6);c.fillStyle='#0f1113';c.fillRect(0,fy+6,W,84);
   txt(c,'Warrior Logistics · Clear Quote Tracker — damage audit',51,fy+58,'500 20px '+F,'#d9dce2');
@@ -2239,12 +2239,13 @@ function drawAudit2(){
   $('auTb').innerHTML=(list.length?list.map(function(r){
     return '<tr data-id="'+esc(r.id)+'" class="'+(r.cap&&r.ded?'both':'')+'">'+
     '<td><input type="text" class="r" data-f="reg" value="'+esc(r.reg||'')+'" placeholder="Reg" aria-label="Reg"'+d+'></td>'+
-    '<td><input type="date" data-f="date" value="'+esc(r.date||'')+'" aria-label="Date"'+d+'></td>'+
+    '<td><input type="date" data-f="date" value="'+esc(r.date||'')+'" aria-label="Flagged date"'+d+'></td>'+
+    '<td><input type="date" data-f="ddate" value="'+esc(r.ddate||'')+'" aria-label="Damaged date"'+d+'></td>'+
     '<td><input type="text" data-f="driver" value="'+esc(r.driver||'')+'" placeholder="Driver" aria-label="Driver"'+d+'></td>'+
     '<td><input type="text" data-f="dmg" value="'+esc(r.dmg||'')+'" placeholder="Damage" aria-label="Damage"'+d+'></td>'+
     '<td><button class="cb" role="checkbox" aria-checked="'+(r.cap?'true':'false')+'" data-k="cap" aria-label="Captured" style="--c:#16a34a"'+d+'>'+TICK+'</button></td>'+
     '<td><button class="cb" role="checkbox" aria-checked="'+(r.ded?'true':'false')+'" data-k="ded" aria-label="Deducted" style="--c:#dc2626"'+d+'>'+TICK+'</button></td>'+
-    '<td>'+(ro?'':'<button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button>')+'</td></tr>'}).join(''):'<tr><td colspan="7" class="au-e">'+(all.length?'No entries match your search.':(ro?'This saved audit is empty.':'No audit entries yet. Press + ADD ENTRY.'))+'</td></tr>');
+    '<td>'+(ro?'':'<button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button>')+'</td></tr>'}).join(''):'<tr><td colspan="8" class="au-e">'+(all.length?'No entries match your search.':(ro?'This saved audit is empty.':'No audit entries yet. Press + ADD ENTRY.'))+'</td></tr>');
   auSide();
 }
 /* ---------- saved audits (snapshots, shared live per site) ---------- */
@@ -2268,12 +2269,12 @@ function showAudit(on){auditOn=on;if(!on){AUV=null;draw();auSide()}$('cqApp').st
 $('auditBtn').onclick=function(){showAudit(!auditOn)};
 $('auSave').onclick=function(){auLoad();var rows=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
   if(!rows.length){toast('Nothing to save yet - add some entries first');return}
-  snLoad();var id=auNewId(),t=Date.now();SN[id]={id:id,name:snName(t),at:t,site:site(),rows:rows.map(function(r){return {id:r.id,reg:r.reg||'',date:r.date||'',driver:r.driver||'',dmg:r.dmg||'',cap:r.cap?1:0,ded:r.ded?1:0,at:r.at||0}})};
+  snLoad();var id=auNewId(),t=Date.now();SN[id]={id:id,name:snName(t),at:t,site:site(),rows:rows.map(function(r){return {id:r.id,reg:r.reg||'',date:r.date||'',ddate:r.ddate||'',driver:r.driver||'',dmg:r.dmg||'',cap:r.cap?1:0,ded:r.ded?1:0,at:r.at||0}})};
   lsSet(kSnap(),SN);drawAudit();toast('Audit saved');
   wlAsk('This audit is saved under Saved audits. Clear the working list to start a new blank audit?',{title:'Audit saved',ok:'Start new audit',danger:false}).then(function(y){if(!y)return;auLoad();Object.keys(AU).forEach(function(k){if(AU[k]&&!AU[k].del){AU[k].del=1;AU[k].upd=Date.now()}});auSave();drawAudit()})};
 $('auBack').onclick=auCloseView;
 $('auDelSnap').onclick=function(){if(!AUV)return;var id=AUV;wlAsk('Delete this saved audit? This cannot be undone.',{title:'Delete saved audit',ok:'Delete'}).then(function(y){if(!y)return;snLoad();if(SN[id]){SN[id].del=1;SN[id].upd=Date.now();lsSet(kSnap(),SN)}AUV=null;drawAudit()})};
-$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:'',driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
+$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:'',ddate:'',driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
 $('aq').addEventListener('input',drawAudit);
 document.querySelector('#cqAudit thead').addEventListener('input',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
 document.querySelector('#cqAudit thead').addEventListener('change',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
@@ -2285,7 +2286,8 @@ $('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-
   if(e.target.closest('.rm')){wlAsk('Delete this audit entry'+(r.reg?' ('+r.reg+')':'')+'?',{title:'Delete entry',ok:'Delete'}).then(function(y){if(!y)return;auLoad();if(AU[r.id]){AU[r.id].del=1;AU[r.id].upd=Date.now();auSave()}drawAudit()})}});
 $('auTb').addEventListener('change',function(e){var i=e.target.closest('input[data-f]'),tr=e.target.closest('tr[data-id]');if(!i||!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
   var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;if(f==='reg')i.value=v;r.upd=Date.now();auSave()});
-$('auTb').addEventListener('input',function(e){var i=e.target.closest('input[data-f=date]'),tr=e.target.closest('tr[data-id]');if(!i||!tr||!i.value)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;r.date=i.value;r.upd=Date.now();auSave()});
+$('auTb').addEventListener('click',function(e){var i=e.target.closest('input[type=date]');if(i&&!i.disabled&&i.showPicker){try{i.showPicker()}catch(x){}}});
+$('auTb').addEventListener('input',function(e){var i=e.target.closest('input[data-f=date],input[data-f=ddate]'),tr=e.target.closest('tr[data-id]');if(!i||!tr||!i.value)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;r[i.dataset.f]=i.value;r.upd=Date.now();auSave()});
 
 /* shared live store (Firestore collection 'clearquote'): every tick is merged per van so nobody overwrites anybody */
 var FB=null,fbSeen={};
