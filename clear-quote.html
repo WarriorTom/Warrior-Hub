@@ -525,7 +525,7 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
   <div class="au-sum" id="auSum" style="display:none"></div>
   <div class="au-tw"><table id="auTbl"><colgroup><col style="width:14%"><col style="width:14%"><col style="width:15%"><col style="width:34%"><col style="width:8%"><col style="width:8%"><col style="width:7%"></colgroup>
     <thead><tr><th>Reg</th><th>Date</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th>Delete</th></tr>
-    <tr class="au-f"><th><input type="text" data-af="reg" placeholder="Filter reg" aria-label="Filter reg"></th><th><input type="date" data-af="date" aria-label="Filter date"></th><th><input type="text" data-af="driver" placeholder="Filter driver" aria-label="Filter driver"></th><th><input type="text" data-af="dmg" placeholder="Filter damage" aria-label="Filter damage"></th><th><select data-af="cap" aria-label="Filter captured"><option value="">All</option><option value="1">Yes</option><option value="0">No</option></select></th><th><select data-af="ded" aria-label="Filter deducted"><option value="">All</option><option value="1">Yes</option><option value="0">No</option></select></th><th><button type="button" id="auClr" title="Clear filters" aria-label="Clear filters">&times;</button></th></tr></thead><tbody id="auTb"></tbody></table></div>
+    </thead><tbody id="auTb"></tbody></table></div>
   <p class="au-lg">Add a row for each damage you are auditing, then tick Captured and Deducted as they are done. Shared live for each site.</p>
 </section>
 </main>
@@ -2212,11 +2212,11 @@ function showAudit(on){auditOn=on;$('cqApp').style.display=on?'none':'';$('cqAud
   $('auditBtn').querySelector('.blb').textContent=on?'BACK TO CHECK':'AUDIT';
   if(on)drawAudit();window.scrollTo(0,0)}
 $('auditBtn').onclick=function(){showAudit(!auditOn)};
-$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:today(),driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('auClr').click();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
+$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:today(),driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
 $('aq').addEventListener('input',drawAudit);
 document.querySelector('#cqAudit thead').addEventListener('input',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
 document.querySelector('#cqAudit thead').addEventListener('change',function(e){var i=e.target.closest('[data-af]');if(!i)return;AF[i.dataset.af]=i.value;drawAudit()});
-$('auClr').onclick=function(){Object.keys(AF).forEach(function(k){AF[k]=''});document.querySelectorAll('#cqAudit [data-af]').forEach(function(i){i.value=''});$('aq').value='';drawAudit()};
+
 $('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-id]');if(!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
   var cb=e.target.closest('.cb');
   if(cb){var k=cb.dataset.k;r[k]=r[k]?0:1;r.at=r.at||Date.now();r.upd=Date.now();auSave();cb.setAttribute('aria-checked',r[k]?'true':'false');tr.classList.toggle('both',!!(r.cap&&r.ded));
