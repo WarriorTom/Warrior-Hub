@@ -500,6 +500,7 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
       <div class="cq-dlab"><button type="button" id="dToday">TODAY</button></div>
       <button class="wp-btn wp-new" id="exp">EXPORT IMAGE</button>
       <button class="wp-btn wp-new" id="expc">COPY IMAGE</button>
+      <button class="wp-btn wp-new" id="auditBtn" type="button" data-dsb="1"><span class="bic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg></span><span class="blb">AUDIT</span></button>
     </div>
   </div>
   <div class="sb-h">Status</div>
@@ -520,7 +521,46 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
     <div style="display:none!important" id="prevp"><img id="prev" alt=""></div>
   </section>
 </main>
+<section class="rpanel" id="cqAudit" style="display:none" aria-label="Audit">
+  <div class="au-bar"><div class="au-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="aq" placeholder="Search reg, driver or damage" autocomplete="off" aria-label="Search audit"></div><button type="button" id="auAdd">+ ADD ENTRY</button></div>
+  <div class="au-sum" id="auSum"></div>
+  <div class="au-tw"><table id="auTbl"><colgroup><col style="width:15%"><col style="width:14%"><col style="width:20%"><col style="width:29%"><col style="width:8%"><col style="width:8%"><col style="width:6%"></colgroup>
+    <thead><tr><th>Reg</th><th>Date</th><th>Driver</th><th>Damage</th><th>Captured</th><th>Deducted</th><th></th></tr></thead><tbody id="auTb"></tbody></table></div>
+  <p class="au-lg">Add a row for each damage you are auditing, then tick Captured and Deducted as they are done. Shared live for each site.</p>
+</section>
 <div class="toast" id="toast"></div>
+
+<style id="cqAuditCss">
+#cqAudit{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#cqAudit .au-bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+#cqAudit .au-s{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:#1E2023;color:#fff;border-radius:4px}
+#cqAudit .au-s:focus-within{outline:2px solid var(--accent)}
+#cqAudit .au-s input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:600 14px Inter,sans-serif}
+#cqAudit .au-s input::placeholder{color:#9aa0ab}
+#cqAudit #auAdd{all:unset;box-sizing:border-box;cursor:pointer;height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:4px;background:var(--accent);color:#fff;font:800 12px Inter,sans-serif;letter-spacing:.08em;white-space:nowrap}
+#cqAudit #auAdd:hover{filter:brightness(1.08)}#cqAudit #auAdd:focus-visible{outline:2px solid #1E2023;outline-offset:2px}
+#cqAudit .au-sum{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b5160;margin:0 2px 10px}
+#cqAudit .au-tw{background:#DCDFE5;border-radius:4px;border:3px solid #1E2023;overflow:hidden}
+#cqAudit table{table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;background:transparent}
+#cqAudit th{background:#1E2023;color:#fff;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 6px;text-align:center;border:0}
+#cqAudit th:nth-child(-n+4){text-align:left;padding-left:12px}
+#cqAudit td{padding:4px 6px;border:0;border-bottom:1px solid #c3c8d3;text-align:center;height:46px;background:transparent}
+#cqAudit td:nth-child(-n+4){text-align:left}
+#cqAudit tr:hover td{background:#E9EBF0}
+#cqAudit td input[type=text],#cqAudit td input[type=date]{width:100%;height:34px;box-sizing:border-box;border:1px solid #b4bac6;border-radius:4px;background:#fff;color:#1E2023;padding:0 10px;font:500 13px Inter,sans-serif}
+#cqAudit td input.r{font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+#cqAudit td input:focus{outline:2px solid var(--accent);outline-offset:0}
+#cqAudit .cb{all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:4px;border:2px solid #b4bac6;background:#fff;cursor:pointer;display:inline-grid;place-items:center;color:transparent;transition:transform .1s,background .1s}
+#cqAudit .cb:hover{border-color:var(--c)}#cqAudit .cb:active{transform:scale(.92)}
+#cqAudit .cb[aria-checked=true]{background:var(--c);border-color:var(--c);color:#fff}
+#cqAudit .cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#cqAudit .cb svg{width:16px;height:16px}
+#cqAudit .rm{all:unset;cursor:pointer;width:28px;height:28px;display:inline-grid;place-items:center;border-radius:4px;color:#6b7280;font-size:18px;line-height:1}
+#cqAudit .rm:hover{background:#f6d6d8;color:#b91c1c}#cqAudit .rm:focus-visible{outline:2px solid var(--accent)}
+#cqAudit tr.both td{background:#dff3e6}
+#cqAudit .au-e{padding:36px;text-align:center;color:#4b5160;font-weight:600}
+#cqAudit .au-lg{color:#4b5160;font-size:12px;margin:10px 2px 0}
+</style>
 
 <script>
 /* page rail: add a tool by adding a line here (keep this list identical in every tool) */
@@ -2043,7 +2083,7 @@ $('exp').onclick=function(){$('png').click()};$('expc').onclick=function(){$('cp
 
 var SITES=['DLS4','DEH1','DXG2','DXS1','JDG1','JDL1','JDM1','JDS1'];
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function setSite(x){$('site').value=x;try{localStorage.setItem('wh_cq_site',x)}catch(e){}load();draw()}
+function setSite(x){$('site').value=x;try{localStorage.setItem('wh_cq_site',x)}catch(e){}load();draw();drawAudit()}
 function setDate(v){$('date').value=v;load();draw()}
 function shiftDate(n){var d=new Date($('date').value+'T12:00:00');d.setDate(d.getDate()+n);setDate(ymd(d))}
 function paintCtl(){
@@ -2066,27 +2106,68 @@ $('siteBtns').addEventListener('click',function(e){var b=e.target.closest('butto
 $('hist').addEventListener('click',function(e){var b=e.target.closest('.sb-row');if(b)setDate(b.dataset.d)});
 $('dPrev').onclick=function(){shiftDate(-1)};$('dNext').onclick=function(){shiftDate(1)};$('dToday').onclick=function(){setDate(today())};$('dLab').onclick=function(){var i=$('date');try{i.showPicker()}catch(e){i.focus();i.click()}};$('dLab').onkeydown=function(e){if(e.key==='Enter')$('dLab').click()};
 
+
+/* ---------- AUDIT view: reg, date, driver, damage + Captured / Deducted ticks (per site, shared live) ---------- */
+var auditOn=false,AU={};
+function kAudit(){return 'wh_cq_audit_'+site()}
+function auLoad(){AU=lsGet(kAudit())||{};if(typeof AU!=='object'||Array.isArray(AU))AU={}}
+function auSave(){lsSet(kAudit(),AU)}
+function auNewId(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function drawAudit(){
+  if(!auditOn)return;auLoad();
+  var q=$('aq').value.trim().toUpperCase(),all=Object.keys(AU).map(function(k){return AU[k]}).filter(function(r){return r&&!r.del});
+  var cap=all.filter(function(r){return r.cap}).length,ded=all.filter(function(r){return r.ded}).length;
+  $('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+cap+' captured · '+ded+' deducted';
+  var list=all.filter(function(r){return !q||[r.reg,r.driver,r.dmg].join(' ').toUpperCase().indexOf(q)>=0});
+  list.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
+  var dl='<datalist id="auRegs">'+state.vans.map(function(v){return '<option value="'+esc(v)+'">'}).join('')+'</datalist>';
+  $('auTb').innerHTML=(list.length?list.map(function(r){
+    return '<tr data-id="'+esc(r.id)+'" class="'+(r.cap&&r.ded?'both':'')+'">'+
+    '<td><input type="text" class="r" data-f="reg" list="auRegs" value="'+esc(r.reg||'')+'" placeholder="Reg" aria-label="Reg"></td>'+
+    '<td><input type="date" data-f="date" value="'+esc(r.date||'')+'" aria-label="Date"></td>'+
+    '<td><input type="text" data-f="driver" value="'+esc(r.driver||'')+'" placeholder="Driver" aria-label="Driver"></td>'+
+    '<td><input type="text" data-f="dmg" value="'+esc(r.dmg||'')+'" placeholder="Damage" aria-label="Damage"></td>'+
+    '<td><button class="cb" role="checkbox" aria-checked="'+(r.cap?'true':'false')+'" data-k="cap" aria-label="Captured" style="--c:#16a34a">'+TICK+'</button></td>'+
+    '<td><button class="cb" role="checkbox" aria-checked="'+(r.ded?'true':'false')+'" data-k="ded" aria-label="Deducted" style="--c:#dc2626">'+TICK+'</button></td>'+
+    '<td><button class="rm" data-rm="1" title="Delete entry" aria-label="Delete entry">&times;</button></td></tr>'}).join(''):'<tr><td colspan="7" class="au-e">'+(all.length?'No entries match your search.':'No audit entries yet. Press + ADD ENTRY.')+'</td></tr>')+'';
+  var o=document.getElementById('auRegs');if(o)o.remove();$('cqAudit').insertAdjacentHTML('beforeend',dl);
+}
+function showAudit(on){auditOn=on;$('cqApp').style.display=on?'none':'';$('cqAudit').style.display=on?'':'none';
+  $('auditBtn').querySelector('.blb').textContent=on?'BACK TO CHECK':'AUDIT';['exp','expc'].forEach(function(i){if(on)$(i).style.setProperty('display','none','important');else $(i).style.removeProperty('display')});
+  if(on)drawAudit();window.scrollTo(0,0)}
+$('auditBtn').onclick=function(){showAudit(!auditOn)};
+$('auAdd').onclick=function(){auLoad();var id=auNewId();AU[id]={id:id,reg:'',date:today(),driver:'',dmg:'',cap:0,ded:0,at:Date.now()};auSave();$('aq').value='';drawAudit();var i=$('auTb').querySelector('tr[data-id="'+id+'"] input');if(i)i.focus()};
+$('aq').addEventListener('input',drawAudit);
+$('auTb').addEventListener('click',function(e){var tr=e.target.closest('tr[data-id]');if(!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
+  var cb=e.target.closest('.cb');
+  if(cb){var k=cb.dataset.k;r[k]=r[k]?0:1;r.at=r.at||Date.now();r.upd=Date.now();auSave();cb.setAttribute('aria-checked',r[k]?'true':'false');tr.classList.toggle('both',!!(r.cap&&r.ded));
+    var all=Object.keys(AU).map(function(x){return AU[x]}).filter(function(x){return x&&!x.del});$('auSum').textContent=site()+' · '+all.length+' entr'+(all.length===1?'y':'ies')+' · '+all.filter(function(x){return x.cap}).length+' captured · '+all.filter(function(x){return x.ded}).length+' deducted';return}
+  if(e.target.closest('.rm')){wlAsk('Delete this audit entry'+(r.reg?' ('+r.reg+')':'')+'?',{title:'Delete entry',ok:'Delete'}).then(function(y){if(!y)return;auLoad();if(AU[r.id]){AU[r.id].del=1;AU[r.id].upd=Date.now();auSave()}drawAudit()})}});
+$('auTb').addEventListener('change',function(e){var i=e.target.closest('input[data-f]'),tr=e.target.closest('tr[data-id]');if(!i||!tr)return;auLoad();var r=AU[tr.dataset.id];if(!r)return;
+  var f=i.dataset.f,v=i.value;if(f==='reg')v=v.toUpperCase().trim();r[f]=v;r.upd=Date.now();auSave();if(f==='date'||f==='reg')drawAudit()});
+
 /* shared live store (Firestore collection 'clearquote'): every tick is merged per van so nobody overwrites anybody */
 var FB=null,fbSeen={};
 function fbId(k){return k.replace(/^wh_cq_/,'')}
 function fbErr(e){console.error(e);syncPill('Not shared - saving in this browser only');toast('Could not save to the shared store')}
 function syncPill(t){var p=document.querySelector('.wp-sync .pill');if(p)p.textContent=t}
-function fbPut(k,v){if(!FB||!/^wh_cq_(list|day)_/.test(k))return;var ref=FB.fs.doc(FB.db,'clearquote',fbId(k)),j=JSON.stringify(v);
-  if(k.indexOf('wh_cq_day_')===0){var old={};try{old=JSON.parse(fbSeen[k]||'{}')}catch(e){}var ch={};
+function fbPut(k,v){if(!FB||!/^wh_cq_(list|day|audit)_/.test(k))return;var ref=FB.fs.doc(FB.db,'clearquote',fbId(k)),j=JSON.stringify(v);
+  if(k.indexOf('wh_cq_day_')===0||k.indexOf('wh_cq_audit_')===0){var old={};try{old=JSON.parse(fbSeen[k]||'{}')}catch(e){}var ch={};
     Object.keys(v).forEach(function(r){if(JSON.stringify(v[r])!==JSON.stringify(old[r]))ch[r]=v[r]});
     fbSeen[k]=j;if(!Object.keys(ch).length)return;
     FB.fs.setDoc(ref,{id:fbId(k),key:k,marks:ch,at:Date.now()},{merge:true}).catch(fbErr)}
   else{fbSeen[k]=j;FB.fs.setDoc(ref,{id:fbId(k),key:k,json:j,at:Date.now()}).catch(fbErr)}}
 function fbJson(o){if(!o.marks)return o.json;var b={};try{b=o.json?JSON.parse(o.json):{}}catch(e){}return JSON.stringify(Object.assign(b,o.marks))}
 if(window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first=true;
-  f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,have={};
+  f.fs.onSnapshot(f.fs.collection(f.db,'clearquote'),function(s){syncPill('Shared · live');var redraw=false,auRedraw=false,have={};
     s.forEach(function(d){var o=d.data();if(!o||!o.key)return;have[o.key]=1;if(d.metadata.hasPendingWrites)return;
       var j=fbJson(o),cur=null;try{cur=localStorage.getItem(o.key)}catch(e){}
       if(first&&o.marks&&cur){try{var lc=JSON.parse(cur),mg=Object.assign({},lc,o.marks),ex=false;Object.keys(lc).forEach(function(r){var m=lc[r]||{};if(!o.marks[r]){for(var q in m)if(m[q])ex=true}});
         if(ex){try{localStorage.setItem(o.key,JSON.stringify(mg))}catch(e){}fbSeen[o.key]=j;fbPut(o.key,mg);cur=JSON.stringify(mg);j=cur;redraw=true}}catch(e){}}
-      if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true}});
-    if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=k.indexOf('wh_cq_day_')===0?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
+      if(cur!==j){try{localStorage.setItem(o.key,j)}catch(e){}fbSeen[o.key]=j;if(o.key===kList()||o.key===kDay())redraw=true;if(o.key===kAudit())auRedraw=true}});
+    if(first){first=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^wh_cq_(list|day|audit)_/.test(k)&&!have[k]){var raw=localStorage.getItem(k);fbSeen[k]=(k.indexOf('wh_cq_day_')===0||k.indexOf('wh_cq_audit_')===0)?'{}':'';fbPut(k,JSON.parse(raw))}}}catch(e){}}
     var a=document.activeElement;if(redraw&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){load();draw()}else paintCtl();
+    if(auRedraw&&auditOn){var a2=document.activeElement;if(!(a2&&/INPUT/.test(a2.tagName)&&$('cqAudit').contains(a2)))drawAudit()}
   },function(e){FB=null;console.error(e);syncPill('Not shared - saving in this browser only')})}).catch(function(){syncPill('Not shared - saving in this browser only')})}
 load();draw();
 window.__cq={render:render,state:state,draw:draw};
