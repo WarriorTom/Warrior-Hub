@@ -2105,7 +2105,7 @@ function renderAudit(){
   var x0=51,tw=W-102;
   c.save();c.beginPath();c.roundRect?c.roundRect(x0,y,tw,TH+Math.max(1,n)*rowH,12):c.rect(x0,y,tw,TH+Math.max(1,n)*rowH);c.clip();
   c.fillStyle='#1E2023';c.fillRect(x0,y,tw,TH);
-  var cx=[x0+24,x0+250,x0+470,x0+770,x0+1270,x0+1390];
+  var cx=[x0+24,x0+250,x0+470,x0+770,x0+1214,x0+1390];
   ['REG','DATE','DRIVER','DAMAGE'].forEach(function(h,i){spaced(c,h,cx[i],y+43,'700 17px '+F,'#fff',3)});
   spaced(c,'CAPTURED',cx[4]+52,y+43,'700 15px '+F,'#fff',1.5,'center');spaced(c,'DEDUCTED',cx[5]+46,y+43,'700 15px '+F,'#fff',1.5,'center');
   var ry=y+TH;
@@ -2117,7 +2117,7 @@ function renderAudit(){
     txt(c,fit(r.reg,210,'800 28px '+F),cx[0],yy+46,'800 28px '+F,'#1E2023');
     txt(c,dt,cx[1],yy+45,'600 22px '+F,'#1E2023');
     txt(c,fit(r.driver,280,'600 22px '+F),cx[2],yy+45,'600 22px '+F,'#1E2023');
-    txt(c,fit(r.dmg,470,'500 22px '+F),cx[3],yy+45,'500 22px '+F,'#1E2023');
+    txt(c,fit(r.dmg,420,'500 22px '+F),cx[3],yy+45,'500 22px '+F,'#1E2023');
     function tb(px,on,col){if(on)tickBox(c,px,yy+rowH/2,'#fff',col);else{rr(0,c,px-18,yy+rowH/2-18,36,36,8,'#fff','#b4bac6')}}
     tb(cx[4]+52,r.cap,'#16a34a');tb(cx[5]+46,r.ded,'#dc2626')});
   c.restore();
