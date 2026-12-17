@@ -500,6 +500,7 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
     <div class="wp-body">
       <button class="wp-btn wp-new" id="fcAdd">＋ ADD CARD</button>
       <div id="fcTabs" style="display:contents"><button class="wp-btn wp-new fc-tab on" data-dsb="1" data-v="cards"><span class="bic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="blb">CARDS</span></button><button class="wp-btn wp-new fc-tab" data-dsb="1" data-v="log"><span class="bic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="blb">DAILY LOG</span></button><button class="wp-btn wp-new fc-tab" data-dsb="1" data-v="hist"><span class="bic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="blb">HISTORY</span></button></div>
+      <button class="wp-btn wp-new" id="fcLeads" data-dsb="1"><span class="bic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="blb">LEAD DRIVERS</span></button>
       <button class="wp-btn wp-new wp-rep" id="fcRep" disabled title="Coming soon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>GENERATE REPORT</button>
     </div>
   </div>
@@ -2618,11 +2619,11 @@ function tyName(c){return TY[typeOf(c)].n}
 var LKC=['#1E2023','#0891B2','#EA580C','#16A34A','#DB2777','#2563EB'];
 var K1='wl_fuel_cards',K2='wl_fuel_loans',K3='wl_fuel_links';
 function ld(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-var K4='wl_fuel_sites',cards=ld(K1),loans=ld(K2),links=ld(K3),mySites=ld(K4);
+var K4='wl_fuel_sites',K5='wl_fuel_leads',cards=ld(K1),loans=ld(K2),links=ld(K3),mySites=ld(K4),leadsList=ld(K5);
 var BASE_SC={DLS4:'#7C3AED',HSA7:'#0891B2',DXFL:'#EA580C',JOYL:'#16A34A'},BASE_DEF={DLS4:'SHELL',HSA7:'SHELL',DXFL:'BP',JOYL:'BP'};
 function applySites(){SITES=['DLS4','HSA7','JOYL','DXFL'];SC=Object.assign({},BASE_SC);DEFTY=Object.assign({},BASE_DEF);mySites.forEach(function(s){if(s&&s.code&&SITES.indexOf(s.code)<0){SITES.push(s.code);SC[s.code]=s.color||'#475569';DEFTY[s.code]=s.type||'SHELL'}})}
 applySites();
-function persist(){try{localStorage.setItem(K1,JSON.stringify(cards));localStorage.setItem(K2,JSON.stringify(loans));localStorage.setItem(K3,JSON.stringify(links));localStorage.setItem(K4,JSON.stringify(mySites))}catch(e){}}
+function persist(){try{localStorage.setItem(K1,JSON.stringify(cards));localStorage.setItem(K2,JSON.stringify(loans));localStorage.setItem(K3,JSON.stringify(links));localStorage.setItem(K4,JSON.stringify(mySites));localStorage.setItem(K5,JSON.stringify(leadsList))}catch(e){}}
 function pad(n){return ('0'+n).slice(-2)}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function today(){return iso(new Date())}
@@ -2652,11 +2653,14 @@ function fbDel(coll,id){if(FB)FB.fs.deleteDoc(FB.fs.doc(FB.db,coll,id)).catch(fu
 function saveCard(c){var i=cards.map(function(x){return x.id}).indexOf(c.id);if(i<0)cards.push(c);else cards[i]=c;persist();fbSet('fuelcards',c)}
 function saveLink(x){var i=links.map(function(y){return y.id}).indexOf(x.id);if(i<0)links.push(x);else links[i]=x;persist();fbSet('fuellinks',x)}
 function saveSite(x){var i=mySites.map(function(y){return y.id}).indexOf(x.id);if(i<0)mySites.push(x);else mySites[i]=x;applySites();persist();fbSet('fuelsites',x)}
-function saveLoan(l){var i=loans.map(function(x){return x.id}).indexOf(l.id);if(i<0)loans.push(l);else loans[i]=l;persist();fbSet('fuelloans',l)}
-if(!window.WL_DEMO&&window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first={c:true,l:true,k:true,s:true};
-  f.fs.onSnapshot(f.fs.collection(f.db,'fuelcards'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.c&&!a.length&&cards.length){cards.forEach(function(c){fbSet('fuelcards',c)})}else if(!s.metadata.hasPendingWrites||first.c){cards=a;persist()}first.c=false;pill('Shared · live');render()},function(){FB=null;pill('Saved in this browser')});
-  f.fs.onSnapshot(f.fs.collection(f.db,'fuelloans'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.l&&!a.length&&loans.length){loans.forEach(function(l){fbSet('fuelloans',l)})}else if(!s.metadata.hasPendingWrites||first.l){loans=a;persist()}first.l=false;render()},function(){FB=null});
+function saveLead(x){var i=leadsList.map(function(y){return y.id}).indexOf(x.id);if(i<0)leadsList.push(x);else leadsList[i]=x;persist();fbSet('fuelleads',x)}
+function fixLoanSites(){loans.forEach(function(l){if(!l.site){var c=cardById(l.cardId);if(c){l.site=c.site;if(FB)fbSet('fuelloans',l)}}})}
+function saveLoan(l){var c0=cardById(l.cardId);if(c0&&!l.site)l.site=c0.site;var i=loans.map(function(x){return x.id}).indexOf(l.id);if(i<0)loans.push(l);else loans[i]=l;persist();fbSet('fuelloans',l)}
+if(!window.WL_DEMO&&window.wlFirebase){window.wlFirebase().then(function(f){FB=f;var first={c:true,l:true,k:true,s:true,d:true};
+  f.fs.onSnapshot(f.fs.collection(f.db,'fuelcards'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.c&&!a.length&&cards.length){cards.forEach(function(c){fbSet('fuelcards',c)})}else if(!s.metadata.hasPendingWrites||first.c){cards=a;persist()}first.c=false;fixLoanSites();pill('Shared · live');render()},function(){FB=null;pill('Saved in this browser')});
+  f.fs.onSnapshot(f.fs.collection(f.db,'fuelloans'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.l&&!a.length&&loans.length){loans.forEach(function(l){fbSet('fuelloans',l)})}else if(!s.metadata.hasPendingWrites||first.l){loans=a;persist()}first.l=false;fixLoanSites();render()},function(){FB=null});
   f.fs.onSnapshot(f.fs.collection(f.db,'fuelsites'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.s&&!a.length&&mySites.length){mySites.forEach(function(x){fbSet('fuelsites',x)})}else if(!s.metadata.hasPendingWrites||first.s){mySites=a;applySites();persist()}first.s=false;render()},function(){});
+  f.fs.onSnapshot(f.fs.collection(f.db,'fuelleads'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.d&&!a.length&&leadsList.length){leadsList.forEach(function(x){fbSet('fuelleads',x)})}else if(!s.metadata.hasPendingWrites||first.d){leadsList=a;persist()}first.d=false},function(){});
   f.fs.onSnapshot(f.fs.collection(f.db,'fuellinks'),function(s){var a=[];s.forEach(function(d){a.push(d.data())});if(first.k&&!a.length&&links.length){links.forEach(function(x){fbSet('fuellinks',x)})}else if(!s.metadata.hasPendingWrites||first.k){links=a;persist()}first.k=false;render()},function(){});
  }).catch(function(){pill('Saved in this browser')})}
 /* ---- render ---- */
@@ -2826,6 +2830,15 @@ function siteForm(back){sBack=!!back;var used=SITES.map(function(x){return SC[x]
  var mine=mySites.length?'<div class="fc-hint" style="margin-top:14px"><b>YOUR ADDED SITES</b></div>'+mySites.map(function(x){var n=cards.filter(function(c){return c.site===x.code}).length;return '<div class="fc-hint" style="display:flex;align-items:center;gap:10px;margin-top:6px"><i style="width:14px;height:14px;border-radius:3px;background:'+x.color+'"></i><b>'+esc(x.code)+'</b><span style="flex:1">'+n+' card'+(n===1?'':'s')+'</span><button class="fc-b ghost" style="height:32px;padding:0 12px" data-act="sdel" data-id="'+x.id+'">REMOVE</button></div>'}).join(''):'';
  modal('ADD SITE','<div class="cf cf1"><div class="cf-g">'+f('doc','SITE CODE','<input id="sCode" maxlength="8" autocomplete="off" placeholder="e.g. DXS1" style="text-transform:uppercase">')+f('card','DEFAULT CARD TYPE','<select id="sType">'+Object.keys(TY).map(function(k){return '<option value="'+k+'">'+TY[k].n+'</option>'}).join('')+'</select>')+'<div class="cf-f" style="grid-column:1/-1"><span class="cf-m"><small>SITE COLOUR</small><span id="sCols" style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px">'+sw+'</span></span></div></div>'+mine+'<div class="cf-bar"><button class="fc-b ghost" data-act="'+(back?'sback':'mclose')+'">CANCEL</button><button class="fc-b ac" data-act="ssave">SAVE SITE</button></div></div>');
  setTimeout(function(){var e=$('#sCode');e&&e.focus()},30)}
+var ldEdit=null,ldSel=[];
+function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',b).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function slug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function leadsModal(id){var L=id?leadsList.filter(function(x){return x.id===id})[0]:null;ldEdit=L?L.id:null;ldSel=L?L.sites.slice():[];
+ var link=''; try{link=new URL('fuel-cards-lead.html',location.href).href}catch(e){link='fuel-cards-lead.html'}
+ var f=function(ic,lb,inner){return '<label class="cf-f"><span class="cf-i">'+svg(ic,20,'currentColor')+'</span><span class="cf-m"><small>'+lb+'</small>'+inner+'</span></label>'};
+ var list=leadsList.length?leadsList.slice().sort(function(a,b){return a.name<b.name?-1:1}).map(function(x){return '<div class="fc-hint" style="display:flex;align-items:center;gap:10px;margin-top:6px"><b style="min-width:110px">'+esc(x.name)+'</b><span style="flex:1">'+esc((x.sites||[]).join(', '))+(x.active===false?' · OFF':'')+'</span><button class="fc-b ghost" style="height:32px;padding:0 12px" data-act="ldedit" data-id="'+x.id+'">EDIT</button></div>'}).join(''):'<div class="fc-hint">No lead drivers yet. Add one below.</div>';
+ var chips=SITES.map(function(x){return '<button type="button" data-act="ldsite" data-s="'+esc(x)+'" class="fc-b '+(ldSel.indexOf(x)>=0?'ac':'ghost')+'" style="height:40px;padding:0 14px">'+esc(x)+'</button>'}).join('');
+ modal('LEAD DRIVERS','<div class="cf cf1"><div class="fc-hint"><b>LEAD APP LINK</b><br><span style="word-break:break-all">'+esc(link)+'</span> <button class="fc-b ghost" style="height:32px;padding:0 12px;margin-left:6px" data-act="ldcopy" data-v="'+esc(link)+'">COPY</button><br>Lead drivers open this on their phone and sign in with their name and PIN. They can give cards out and return them, nothing else.</div><div class="fc-hint" style="margin-top:12px"><b>LEAD DRIVERS</b></div>'+list+'<div class="fc-hint" style="margin:16px 0 8px"><b>'+(L?'EDIT '+esc(L.name.toUpperCase()):'ADD A LEAD DRIVER')+'</b></div><div class="cf-g">'+f('user','NAME','<input id="ldN" autocomplete="off" placeholder="e.g. Dave Smith" value="'+esc(L?L.name:'')+'"'+(L?' disabled':'')+'>')+f('safe','PIN (4 TO 6 DIGITS)','<input id="ldP" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="'+(L?'Leave blank to keep':'e.g. 4821')+'">')+'<div class="cf-f" style="grid-column:1/-1"><span class="cf-m"><small>SITES THEY CAN USE</small><span id="ldS" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px">'+chips+'</span></span></div>'+(L?'<div class="cf-f" style="grid-column:1/-1"><span class="cf-m"><small>ACCESS</small><span style="padding-top:6px"><button type="button" id="ldOn" data-act="ldon" class="fc-b '+(L.active===false?'ghost':'ac')+'" style="height:40px;padding:0 14px">'+(L.active===false?'SWITCHED OFF':'ACTIVE')+'</button></span></span></div>':'')+'</div><div class="cf-bar">'+(L?'<button class="fc-b bad" data-act="lddel" data-id="'+L.id+'">DELETE</button>':'')+'<button class="fc-b ghost" data-act="mclose">CLOSE</button>'+(L?'<button class="fc-b ghost" data-act="ldnew">NEW LEAD</button>':'')+'<button class="fc-b ac" data-act="ldsave">SAVE LEAD</button></div></div>')}
 var cfv=1;
 function cfPick(){return ''}
 function linkForm(x){var n=!x;x=x||{name:'',url:''};modal(n?'ADD LINK':'EDIT LINK','<label>NAME<input id="lName" placeholder="e.g. Shell Card Online" value="'+esc(x.name)+'"></label><label>WEBSITE ADDRESS<input id="lUrl" placeholder="e.g. www.shell.co.uk" value="'+esc(x.url)+'"></label><div class="fcr">'+(n?'':'<button class="fc-b bad" data-act="ldel" data-id="'+x.id+'">DELETE</button>')+'<button class="fc-b ghost" data-act="mclose">CANCEL</button><button class="fc-b ac" data-act="lsave" data-id="'+(x.id||'')+'">SAVE</button></div>');setTimeout(function(){var e=$('#lName');e&&e.focus()},30)}
@@ -2862,6 +2875,19 @@ function onClick(e){if(e.target.closest('.xtd input'))return;var t=e.target.clos
  if(a==='mx'){if(e.target===t)closeM();return}
  if(a==='mclose'){closeM();return}
  if(a==='siteadd'){siteForm(false);return}
+ if(a==='ldedit'){leadsModal(id);return}
+ if(a==='ldnew'){leadsModal(null);return}
+ if(a==='ldsite'){var si=ldSel.indexOf(t.dataset.s);if(si<0)ldSel.push(t.dataset.s);else ldSel.splice(si,1);t.className='fc-b '+(si<0?'ac':'ghost');return}
+ if(a==='ldon'){var L2=leadsList.filter(function(x){return x.id===ldEdit})[0];if(L2){L2.active=L2.active===false;saveLead(L2);leadsModal(ldEdit);toast(L2.active===false?'Access switched off':'Access switched on')}return}
+ if(a==='ldcopy'){var v3=t.dataset.v;(navigator.clipboard?navigator.clipboard.writeText(v3):Promise.reject()).then(function(){toast('Link copied')},function(){toast('Copy not available')});return}
+ if(a==='lddel'){var L3=leadsList.filter(function(x){return x.id===id})[0];if(!L3)return;if(!confirm('Delete '+L3.name+'? They will lose access straight away.'))return;leadsList=leadsList.filter(function(x){return x.id!==id});persist();fbDel('fuelleads',id);leadsModal(null);toast('Lead driver deleted');return}
+ if(a==='ldsave'){var nm=($('#ldN').value||'').trim(),pn=digits($('#ldP').value),lid=ldEdit||slug(nm),old=ldEdit?leadsList.filter(function(x){return x.id===ldEdit})[0]:null;
+  if(!nm||lid.length<2){toast('Enter the lead driver name');return}
+  if(!ldEdit&&leadsList.some(function(x){return x.id===lid})){toast('There is already a lead driver called '+nm);return}
+  if(!ldSel.length){toast('Choose at least one site');return}
+  if(!old&&(pn.length<4||pn.length>6)){toast('PIN must be 4 to 6 digits');return}
+  if(old&&pn&&(pn.length<4||pn.length>6)){toast('PIN must be 4 to 6 digits');return}
+  (pn?sha(lid+':'+pn):Promise.resolve(old.pinHash)).then(function(h){saveLead({id:lid,name:old?old.name:nm,sites:ldSel.slice(),active:old?old.active!==false:true,pinHash:h,created:old?old.created:new Date().toISOString()});leadsModal(null);toast(old?'Lead driver updated':'Lead driver added')});return}
  if(a==='sback'){cardForm(null);return}
  if(a==='scol'){sCol=t.dataset.c;document.querySelectorAll('#sCols button').forEach(function(b){b.style.outlineColor=b.dataset.c===sCol?'#1E2023':'transparent'});return}
  if(a==='ssave'){var cd=($('#sCode').value||'').trim().toUpperCase().replace(/[^A-Z0-9 \-]/g,'');if(!cd){toast('Enter the site code, e.g. DXS1');return}if(SITES.indexOf(cd)>=0){toast(cd+' is already a site');return}
@@ -2874,7 +2900,7 @@ function onClick(e){if(e.target.closest('.xtd input'))return;var t=e.target.clos
   var dup=cards.filter(function(x){return last4(x)===num&&x.site===st&&typeOf(x)===ty&&x.id!==id})[0];if(dup){toast('That card is already saved');return}
   if(!no&&!mg){toast('Enter the card number (1, 2, 3…)');return}
   if(no&&!mg){var dn=cards.filter(function(x){return !x.manager&&x.site===st&&String(x.no)===no&&x.id!==id})[0];if(dn){toast('Card no. '+no+' is already used at '+st);return}}
-  var c2=id?cardById(id):{id:uid(),created:new Date().toISOString()};if(mg&&openLoan(c2)){toast('Mark the card returned before assigning it to a manager');return}c2.number=num;c2.pin=pin;c2.site=st;c2.type=ty;if(no&&!mg)c2.no=no;else delete c2.no;if(mg)c2.manager=mg;else delete c2.manager;saveCard(c2);closeM();render();toast('Card saved');return}
+  var c2=id?cardById(id):{id:uid(),created:new Date().toISOString()};if(mg&&openLoan(c2)){toast('Mark the card returned before assigning it to a manager');return}c2.number=num;c2.pin=pin;c2.site=st;c2.type=ty;if(no&&!mg)c2.no=no;else delete c2.no;if(mg)c2.manager=mg;else delete c2.manager;saveCard(c2);loans.filter(function(l){return l.cardId===c2.id&&l.site!==st}).forEach(function(l){l.site=st;saveLoan(l)});closeM();render();toast('Card saved');return}
  if(a==='sv'){sv=+t.dataset.n||1;try{localStorage.setItem('wl_fc_sv',String(sv))}catch(x){}render();return}
  if(a==='sx'){sx=+t.dataset.n||1;try{localStorage.setItem('wl_fc_sx',String(sx))}catch(x){}render();return}
  if(a==='mv'){mv=+t.dataset.n||1;try{localStorage.setItem('wl_fc_mv',String(mv))}catch(x){}$('#fcModal').setAttribute('data-mv',mv);document.querySelectorAll('.mv-pick button').forEach(function(b){b.classList.toggle('on',+b.dataset.n===mv)});return}
@@ -2921,7 +2947,7 @@ document.addEventListener('keydown',function(e){var r=e.target.closest&&e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
 document.addEventListener('change',function(e){if(e.target.id==='fSite'&&e.target.value==='__new'){siteForm(true);return}if(e.target.id==='fSite'){var t=$('#fType');if(t)t.value=DEFTY[e.target.value]||'SHELL'}});
 var la=$('#fcLinkAdd');if(la)la.onclick=function(){linkForm(null)};
-var ad=$('#fcAdd');if(ad)ad.onclick=function(){cardForm(null)};
+var ad=$('#fcAdd');if(ad)ad.onclick=function(){cardForm(null)};var ld0=$('#fcLeads');if(ld0)ld0.onclick=function(){leadsModal(null)};
 var _day=today();setInterval(function(){if(today()!==_day){_day=today();render()}},30000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&today()!==_day){_day=today();render()}});
 var sr=$('#fcSearch');if(sr)sr.oninput=function(){q=sr.value.trim();render()};
 render();setInterval(function(){var d=today();if(d!==fcDay){fcDay=d;render()}},60000);var fcDay=today();
