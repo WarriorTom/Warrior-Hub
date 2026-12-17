@@ -2636,12 +2636,12 @@ function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add
 function digits(n){return String(n||'').replace(/\D/g,'')}
 function last4(c){var d=digits(c.number);return d.slice(-4)||'----'}
 function fmtNum(c,full){var d=digits(c.number);if(full)return d.replace(/(.{4})/g,'$1 ').trim();return '•••• •••• •••• '+last4(c)}
-var view='cards',site='ALL',sel=today(),q='';
+var view='cards',sitesSel=[],sel=today(),q='';function curSite(){return sitesSel.length?sitesSel[0]:'DLS4'}
 /* ---- state ---- */
 function openLoan(c){var o=loans.filter(function(l){return l.cardId===c.id&&l.status==='out'}).sort(function(a,b){return a.date<b.date?1:-1})[0];return o||null}
 function stateOf(c){if(c.manager)return{k:'mgr'};var l=openLoan(c);if(!l)return{k:'in'};return{k:l.date<today()?'over':'out',loan:l}}
 function cardById(id){return cards.filter(function(c){return c.id===id})[0]}
-var stf='ALL';function inSite(c){return site==='ALL'||c.site===site}
+var stf='ALL';function inSite(c){return !sitesSel.length||sitesSel.indexOf(c.site)>=0}
 function inSt(c){return stf==='ALL'||stateOf(c).k===stf}
 function matchQ(c){if(!q)return true;var s=(c.number+' no'+(c.no||'')+' '+c.site+' '+tyName(c)+' '+(c.manager||'')+' '+loans.filter(function(l){return l.cardId===c.id}).map(function(l){return l.driver}).join(' ')).toLowerCase();return s.indexOf(q.toLowerCase())>=0}
 /* ---- sync ---- */
@@ -2777,7 +2777,7 @@ function x1(){return xwrap(1,panel(hdr('CARD GRID',XSUB,'list',''),'<div class="
 /* 2 DARK BOARD */
 function x2(){return xwrap(2,panel(hdr('CARD GRID',XSUB,'list',''),'<div class="lx-pu">'+xtable(drvCards(),daysN(14))+LEG+'</div>'))}
 /* 3 SITE SECTIONS */
-function x3(){var h='';SITES.filter(function(s){return site==='ALL'||s===site}).forEach(function(s){var cs=drvCards().filter(function(c){return c.site===s});if(!cs.length)return;var o=cs.filter(function(c){return stateOf(c).k!=='in'}).length;h+=panel(hdr(s,tyName(cs[0]).toUpperCase()+' fuel cards · '+cs.length,'card',pillx(o+' OUT')),'<div class="lx-pu">'+xtable(cs,daysN(14))+'</div>')});return xwrap(3,h+LEG.replace('class="lx-leg"','class="lx-leg dk"'))}
+function x3(){var h='';SITES.filter(function(s){return !sitesSel.length||sitesSel.indexOf(s)>=0}).forEach(function(s){var cs=drvCards().filter(function(c){return c.site===s});if(!cs.length)return;var o=cs.filter(function(c){return stateOf(c).k!=='in'}).length;h+=panel(hdr(s,tyName(cs[0]).toUpperCase()+' fuel cards · '+cs.length,'card',pillx(o+' OUT')),'<div class="lx-pu">'+xtable(cs,daysN(14))+'</div>')});return xwrap(3,h+LEG.replace('class="lx-leg"','class="lx-leg dk"'))}
 /* 4 CARD STRIPS */
 function x4(){var cs=drvCards(),rows=cs.map(function(c){var s=stateOf(c),on=c.id===selCard;return '<div class="x4'+(on?' sel':'')+'" style="--c:'+colr(c)+'"><div class="x4h" data-act="sct" data-id="'+c.id+'">'+nb(c)+'<div class="x4i"><b>'+tyName(c)+' · '+esc(c.site)+'</b><small>••'+last4(c)+(s.loan?' · '+esc(s.loan.driver):'')+'</small></div><div class="x4g">'+daysN(14).map(function(d){var l=loanOn(c,d);return '<button class="lx-cell '+cellCl(l,d)+(d===today()?' tdy':'')+'" title="'+dmy(d)+(l?' · '+esc(l.driver):'')+'"><small>'+(+d.slice(8))+'</small>'+(l?esc(ini(l.driver)):'')+'</button>'}).join('')+'</div><span class="fc-pill '+(s.k==='in'?'b-in':s.k==='out'?'b-out':'b-over')+'">'+stTxt(s.k)+'</span><span class="x4c">'+(on?'⌃':'⌄')+'</span></div>'+(on?xexp(c):'')+'</div>'}).join('');
  return xwrap(4,panel(hdr('CARD GRID',XSUB,'list',''),'<div class="lx-pu">'+rows+LEG+'</div>'))}
@@ -2794,7 +2794,7 @@ function vLog(){return lvPick()+[x1,x2,x3,x4,x5,x6,x7,x8][lv-1]()}
 function linksHtml(){if(!links.length)return '<div class="fc-lkempty">No links yet — press ＋ to add a website.</div>';return links.slice().sort(function(a,b){return (a.n||0)-(b.n||0)}).map(function(x,i){var h=x.url.replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];return '<div class="fc-lk"><a href="'+esc(x.url)+'" target="_blank" rel="noopener" title="'+esc(x.url)+'"><i style="background:'+LKC[i%LKC.length]+'">'+esc((x.name||h).charAt(0).toUpperCase())+'</i><span>'+esc(x.name||h)+'<small>'+esc(h)+'</small></span></a><button data-act="lkedit" data-id="'+x.id+'" aria-label="Edit link">✎</button></div>'}).join('')}
 function render(){cards.forEach(function(c){if(digits(c.number).length>4){c.number=last4(c);saveCard(c)}});var s=$('#fcStats');if(s)s.innerHTML=statsHtml();var lk=$('#fcLinks');if(lk)lk.innerHTML=linksHtml();
  var st=$('#siteStats'),st2=$('#stats');if(st&&st2){var frow=function(attr,val,on,ic,lab,n){return '<div class="sb-row'+(on?' on':'')+'" '+attr+'="'+val+'" role="button" tabindex="0"><span class="sb-ic">'+svg(ic,16)+'</span><span class="sb-lb">'+lab+'</span><b class="sb-n">'+n+'</b></div>'},inS=cards.filter(inSite),cnt=function(k){return inS.filter(function(c){return stateOf(c).k===k}).length};
-  st.innerHTML=['ALL'].concat(SITES).map(function(x){return frow('data-site',x,x===site,'card',x==='ALL'?'All sites':x,x==='ALL'?cards.length:cards.filter(function(c){return c.site===x}).length)}).join('')+'<div class="sb-row sb-add" data-act="siteadd" role="button" tabindex="0"><span class="sb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="sb-lb">Add site</span><b class="sb-n">+</b></div>';
+  st.innerHTML=['ALL'].concat(SITES).map(function(x){return frow('data-site',x,x==='ALL'?!sitesSel.length:sitesSel.indexOf(x)>=0,'card',x==='ALL'?'All sites':x,x==='ALL'?cards.length:cards.filter(function(c){return c.site===x}).length)}).join('')+'<div class="sb-row sb-add" data-act="siteadd" role="button" tabindex="0"><span class="sb-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="sb-lb">Add site</span><b class="sb-n">+</b></div>';
   st2.innerHTML=[['ALL','All cards','list',inS.length],['in','Ready','safe',cnt('in')],['out','Out','user',cnt('out')],['over','Missing','warn',cnt('over')],['mgr','Manager','doc',cnt('mgr')]].map(function(x){return frow('data-stf',x[0],x[0]===stf,x[2],x[1],x[3])}).join('')}
  if(window.FC_LOCK)view='cards';
  document.querySelectorAll('#fcTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.v===view);if(window.FC_LOCK&&b.dataset.v!=='cards'){b.classList.add('lk');b.setAttribute('aria-disabled','true');b.tabIndex=-1}});
@@ -2807,7 +2807,7 @@ function mvPick(){return '<div class="mv-pick"><b>BOX STYLE</b>'+MVN.map(functio
 function modal(title,body){var m=$('#fcModal');m.setAttribute('data-mv',2);m.removeAttribute('data-w');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';m.innerHTML='<div class="fcov" data-act="mx">'+'<div class="fcbox" role="dialog"><div class="fch"><span class="fchi">'+svg('card',18)+'</span><span class="fct">'+title+'</span><button class="fcx" data-act="mclose" aria-label="Close">×</button></div><div class="fcb">'+body+'</div></div></div>'}
 function closeM(){$('#fcModal').innerHTML='';document.documentElement.style.overflow='';document.body.style.overflow=''}
 function nextNo(st){return cards.reduce(function(m,x){return x.manager||x.site!==st?m:Math.max(m,+x.no||0)},0)+1}
-function cardForm(c){var n=!c;c=c||{number:'',pin:'',site:site!=='ALL'?site:'DLS4',no:nextNo(site!=='ALL'?site:'DLS4')};
+function cardForm(c){var n=!c;c=c||{number:'',pin:'',site:curSite(),no:nextNo(curSite())};
  var opt=function(arr,sel){return arr.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>'}).join('')};
  var f=function(ic,lb,inner,cls){return '<label class="cf-f '+(cls||'')+'"><span class="cf-i">'+svg(ic,20,'currentColor')+'</span><span class="cf-m"><small>'+lb+'</small>'+inner+'</span></label>'};
  modal((n?'ADD FUEL CARD':'EDIT CARD')+cfPick(),'<div class="cf cf'+cfv+'"><div class="cf-g">'
@@ -2856,7 +2856,7 @@ function give(id,drv,date){var c=cardById(id);drv=(drv||'').trim();if(!c){toast(
  saveLoan({id:uid(),cardId:id,date:date||today(),driver:drv,status:'out',by:by(),created:new Date().toISOString()});toast('Card given to '+drv);return true}
 function onClick(e){if(e.target.closest('.xtd input'))return;var t=e.target.closest('[data-act],[data-site],[data-stf],[data-v]');if(!t)return;
  if(t.dataset.stf){stf=t.dataset.stf;render();return}
- if(t.dataset.site){site=t.dataset.site;render();return}
+ if(t.dataset.site){var ds=t.dataset.site;if(ds==='ALL')sitesSel=[];else{var ix=sitesSel.indexOf(ds);if(ix<0)sitesSel.push(ds);else sitesSel.splice(ix,1)}render();return}
  if(t.dataset.v&&t.closest('#fcTabs')){if(window.FC_LOCK&&t.dataset.v!=='cards')return;view=t.dataset.v;render();return}
  var a=t.dataset.act,id=t.dataset.id;
  if(a==='mx'){if(e.target===t)closeM();return}
@@ -2865,9 +2865,9 @@ function onClick(e){if(e.target.closest('.xtd input'))return;var t=e.target.clos
  if(a==='sback'){cardForm(null);return}
  if(a==='scol'){sCol=t.dataset.c;document.querySelectorAll('#sCols button').forEach(function(b){b.style.outlineColor=b.dataset.c===sCol?'#1E2023':'transparent'});return}
  if(a==='ssave'){var cd=($('#sCode').value||'').trim().toUpperCase().replace(/[^A-Z0-9 \-]/g,'');if(!cd){toast('Enter the site code, e.g. DXS1');return}if(SITES.indexOf(cd)>=0){toast(cd+' is already a site');return}
-  saveSite({id:uid(),code:cd,type:$('#sType').value,color:sCol,created:new Date().toISOString()});site=cd;var bk=sBack;closeM();render();if(bk)cardForm(null);toast('Site '+cd+' added');return}
+  saveSite({id:uid(),code:cd,type:$('#sType').value,color:sCol,created:new Date().toISOString()});sitesSel=[cd];var bk=sBack;closeM();render();if(bk)cardForm(null);toast('Site '+cd+' added');return}
  if(a==='sdel'){var sx2=mySites.filter(function(x){return x.id===id})[0];if(!sx2)return;if(cards.some(function(c){return c.site===sx2.code})){toast('Move or delete the cards at '+sx2.code+' first');return}
-  mySites=mySites.filter(function(x){return x.id!==id});applySites();persist();fbDel('fuelsites',id);if(site===sx2.code)site='ALL';closeM();render();toast('Site removed');return}
+  mySites=mySites.filter(function(x){return x.id!==id});applySites();persist();fbDel('fuelsites',id);sitesSel=sitesSel.filter(function(z){return z!==sx2.code});closeM();render();toast('Site removed');return}
  if(a==='card'){var c=cardById(id);if(c)cardModal(c);return}
  if(a==='cedit'){cardForm(cardById(id));return}
  if(a==='csave'){var num=digits($('#fNum').value),pin=$('#fPin').value.trim(),st=$('#fSite').value,no=digits($('#fNo').value),ty=$('#fType').value,mg=$('#fMgr').value.trim();if(num.length!==4){toast('Enter the last 4 digits of the card');return}
