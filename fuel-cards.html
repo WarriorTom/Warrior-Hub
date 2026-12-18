@@ -2834,7 +2834,7 @@ var ldEdit=null,ldSel=[];
 function sha(t){var b=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',b).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
 function slug(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 function leadsModal(id){var L=id?leadsList.filter(function(x){return x.id===id})[0]:null;ldEdit=L?L.id:null;ldSel=L?L.sites.slice():[];
- var link=''; try{link=new URL('fuel-cards-lead.html',location.href).href}catch(e){link='fuel-cards-lead.html'}
+ var link=''; try{link=new URL('fuelwatch.html',location.href).href}catch(e){link='fuelwatch.html'}
  var f=function(ic,lb,inner){return '<label class="cf-f"><span class="cf-i">'+svg(ic,20,'currentColor')+'</span><span class="cf-m"><small>'+lb+'</small>'+inner+'</span></label>'};
  var list=leadsList.length?leadsList.slice().sort(function(a,b){return a.name<b.name?-1:1}).map(function(x){return '<div class="fc-hint" style="display:flex;align-items:center;gap:10px;margin-top:6px"><b style="min-width:110px">'+esc(x.name)+'</b><span style="flex:1">'+esc((x.sites||[]).join(', '))+(x.active===false?' · OFF':'')+'</span><button class="fc-b ghost" style="height:32px;padding:0 12px" data-act="ldedit" data-id="'+x.id+'">EDIT</button></div>'}).join(''):'<div class="fc-hint">No lead drivers yet. Add one below.</div>';
  var chips=SITES.map(function(x){return '<button type="button" data-act="ldsite" data-s="'+esc(x)+'" class="fc-b '+(ldSel.indexOf(x)>=0?'ac':'ghost')+'" style="height:40px;padding:0 14px">'+esc(x)+'</button>'}).join('');
