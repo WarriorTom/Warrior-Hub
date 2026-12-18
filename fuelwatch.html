@@ -135,6 +135,7 @@ background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 70%,
 .ghostb{width:100%;height:46px;border-radius:14px;color:var(--acc);font-weight:600;font-size:15px;margin-top:10px;background:var(--fill);display:flex;align-items:center;justify-content:center;gap:6px}
 .ush{min-height:min(640px,86vh)}.rseg button{transition:background .18s,color .18s}.rseg button.on,:root[data-th=dark] .rseg button.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 40%,transparent)}.rseg button:disabled{opacity:1}
 .hseg{margin:4px 0 6px}
+.lockn{display:flex;gap:6px;align-items:flex-start}.lockn svg{flex:none;margin-top:2px}
 .mwho{display:flex;align-items:center;gap:12px;margin:2px 0 4px}.mwho .dav{width:46px;height:46px;font-size:16px}.mwho b{display:block;font-size:17px}.mwho small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrole{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 12%,#fff);color:var(--acc);flex:none}
 .mgrp{background:var(--bg);border-radius:14px;overflow:hidden}.mit{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:left;font-size:16px;border-bottom:.5px solid var(--line)}.mit:last-child{border-bottom:0}.mit span{flex:1}.mit em{font-style:normal;color:var(--mut);font-size:15px}.mit svg:last-child{color:#C4C4C7}.mit:active,.mso:active{background:var(--fill)}
 .mso{width:100%;padding:13px;font-size:16px;font-weight:600;color:var(--red);text-align:center}
@@ -264,7 +265,7 @@ if(MODE==='demo'){
  var seed=function(){var H=function(){var o=[],dr=['Ali Rahman','Jay Patel','Chloe Grant','Ben Wood','Usman Ali','Kyle Moss','Dan Hughes','Lee Carter'],cs=[['DLS4',3],['DLS4',4],['DLS4',5],['DLS4',6],['HSA7',3],['HSA7',4],['JOYL',1],['JOYL',2],['JOYL',3]],k=0;for(var b=1;b<7;b++){var dd=new Date();dd.setDate(dd.getDate()-b);var ds=iso(dd);for(var j=0;j<3+(b%3);j++){var cp=cs[(b*3+j)%cs.length],ci=cp[0]+cp[1],hh=6+j,dv=dr[(b+j*2)%dr.length];o.push({id:'h'+(k++),cardId:ci,site:cp[0],driver:dv,date:ds,status:'returned',by:'Demo Lead',created:ds+'T'+pad(hh)+':'+(10+j*7)+':00',returnedAt:(17+(j%3))+':'+(12+j*9),returnedDate:ds,returnedBy:'Demo Lead'})}}return o};var t=today(),y=new Date();y.setDate(y.getDate()-2);var d2=iso(y),c=[],i;
   [['DLS4',6,'SHELL'],['HSA7',4,'SHELL'],['JOYL',3,'BP']].forEach(function(g){for(i=1;i<=g[1];i++)c.push({id:g[0]+i,site:g[0],no:String(i),number:String(4000+Math.floor(Math.random()*5000)),pin:String(1000+Math.floor(Math.random()*8999)),type:g[2]})});
   c.push({id:'MGR1',site:'DLS4',no:'',number:'7896432110084417',pin:'5521',type:'SHELL',manager:'Jordan Hale'});c.push({id:'MGR2',site:'HSA7',no:'',number:'7896432110092230',pin:'6604',type:'SHELL',manager:'Chris Doyle'});c[1].number='7896432110071208';
-  return {cards:c,users:[{email:'demo@warrior.test',name:'Demo Lead',role:'admin',sites:['DLS4','HSA7','JOYL'],active:true,pin:'1234',pinSet:true},{email:'manager@warrior.test',name:'Jordan Hale',role:'manager',sites:['DLS4','HSA7'],active:true,pin:'1357',pinSet:true,invitedBy:'Demo Lead',invitedAt:'2026-12-10',lastLogin:new Date(Date.now()-3*36e5).toISOString().slice(0,16)},{email:'zeeshan@warrior.test',name:'Zeeshan Latif',role:'lead',sites:['DLS4'],active:true,pin:'2468',pinSet:true,invitedBy:'Jordan Hale',invitedAt:'2026-12-12',lastLogin:'2026-12-17T06:58'},{email:'new.lead@warrior.test',name:'New Lead',role:'lead',sites:['HSA7'],active:true,pinSet:false,invitedBy:'Jordan Hale',invitedAt:'2026-12-17'}],
+  return {cards:c,users:[{email:'demo@warrior.test',name:'Demo Lead',role:'admin',sites:['DLS4','HSA7','JOYL'],active:true,pin:'1234',pinSet:true},{email:'owner@warrior.test',name:'Chris Bennett',role:'owner',sites:[],active:true,pin:'2580',pinSet:true,invitedBy:'Hub',invitedAt:'2026-12-01'},{email:'admin2@warrior.test',name:'Priya Shah',role:'admin',sites:[],active:true,pin:'1470',pinSet:true,invitedBy:'Demo Lead',invitedAt:'2026-12-05'},{email:'manager@warrior.test',name:'Jordan Hale',role:'manager',sites:['DLS4','HSA7'],active:true,pin:'1357',pinSet:true,invitedBy:'Demo Lead',invitedAt:'2026-12-10',lastLogin:new Date(Date.now()-3*36e5).toISOString().slice(0,16)},{email:'zeeshan@warrior.test',name:'Zeeshan Latif',role:'lead',sites:['DLS4'],active:true,pin:'2468',pinSet:true,invitedBy:'Jordan Hale',invitedAt:'2026-12-12',lastLogin:'2026-12-17T06:58'},{email:'new.lead@warrior.test',name:'New Lead',role:'lead',sites:['HSA7'],active:true,pinSet:false,invitedBy:'Jordan Hale',invitedAt:'2026-12-17'}],
    loans:[{id:'l1',cardId:'DLS41',site:'DLS4',driver:'Mark Ellis',date:t,status:'out',by:'Demo Lead',created:t+'T07:10:00'},{id:'l2',cardId:'DLS42',site:'DLS4',driver:'Sam Booth',date:d2,status:'out',by:'Demo Lead',created:d2+'T07:30:00'},{id:'l3',cardId:'HSA71',site:'HSA7',driver:'Priya Shah',date:t,status:'out',by:'Demo Lead',created:t+'T08:05:00'},{id:'l4',cardId:'HSA72',site:'HSA7',driver:'Tom Reid',date:t,status:'returned',by:'Demo Lead',created:t+'T06:50:00',returnedAt:'07:55',returnedDate:t,returnedBy:'Demo Lead'},{id:'l5',cardId:'DLS41',site:'DLS4',driver:'Ali Rahman',date:d2,status:'returned',by:'Demo Lead',created:d2+'T06:55:00',returnedAt:'18:42',returnedDate:d2,returnedBy:'Demo Lead'},{id:'l6',cardId:'DLS43',site:'DLS4',driver:'Jay Patel',date:d2,status:'returned',by:'Demo Lead',created:d2+'T07:20:00',returnedAt:'19:05',returnedDate:d2,returnedBy:'Demo Lead'}].concat(H())}};
  var mem=null,cur=null;
  var ld=function(){if(mem)return mem;try{var j=JSON.parse(localStorage.getItem(DK)||'null');if(j&&j.cards){j.sites=j.sites||[];j.types=j.types||[];j.requests=j.requests||[];return mem=j}}catch(e){}mem=seed();mem.sites=[];mem.types=[];mem.requests=[{email:'priya.shah@warrior.test',name:'Priya Shah',site:'DLS4',created:new Date(Date.now()-42*6e4).toISOString(),status:'pending'}];return mem};
@@ -314,7 +315,7 @@ if(MODE==='demo'){
  var profile=async function(){var u=auth.currentUser;if(!u||!u.email)return null;var e=normEmail(u.email);var s=await F.getDoc(F.doc(db,'fwusers',e));
   if(!s.exists()){if(e!==OWNER)return null;/* owner only: creates their own admin account */
    try{await F.setDoc(F.doc(db,'fwusers',e),{email:e,name:(u.displayName||e.split('@')[0]).replace(/[._]/g,' ').replace(/\b\w/g,function(x){return x.toUpperCase()}),role:'admin',sites:[],active:true,pinSet:false,uid:u.uid,invitedBy:'Hub',invitedAt:new Date().toISOString()});await F.setDoc(F.doc(db,'fwlookup',await lookupId(e)),{ok:true,ready:false});s=await F.getDoc(F.doc(db,'fwusers',e))}catch(x){return null}}
-  var d=s.data();if(d.active===false)return null;return {email:e,name:d.name,role:d.role==='admin'||d.role==='manager'?d.role:'lead',sites:d.sites||[],pinSet:!!d.pinSet}};
+  var d=s.data();if(d.active===false)return null;if(e===OWNER&&d.role!=='owner'){try{await F.updateDoc(F.doc(db,'fwusers',e),{role:'owner',sites:[]});d.role='owner'}catch(x){}}return {email:e,name:d.name,role:d.role==='owner'||d.role==='admin'||d.role==='manager'?d.role:'lead',sites:d.sites||[],pinSet:!!d.pinSet}};
  var mark=function(fields){var u=auth.currentUser;if(!u)return;F.updateDoc(F.doc(db,'fwusers',normEmail(u.email)),fields).catch(function(){})};
  var sAuth=null;
  var setupMail=async function(e){await init();e=normEmail(e);if(!sAuth){var sapp=A.initializeApp(CFG,'fwsetup');sAuth=Au.initializeAuth(sapp,{persistence:Au.inMemoryPersistence})}
@@ -355,7 +356,7 @@ if(MODE==='demo'){
   subscribe:function(lead,f){var cs={},ls={},un=[],day=today(),wk=last7();
    var fire=function(){f(Object.assign({},cs),Object.assign({},ls))},fail=function(e){if(e&&e.code==='permission-denied'){S.err='Your access has changed. Sign in again or ask your manager.';doLogout(true)}};
    var watch=function(key,q,into){var own={};un.push(F.onSnapshot(q,function(sn){Object.keys(own).forEach(function(k){delete into[k]});own={};sn.forEach(function(d){own[d.id]=d.data()});Object.assign(into,own);fire()},fail))};
-   var groups=lead.role==='admin'?[null]:lead.sites;
+   var groups=lead.role==='admin'||lead.role==='owner'?[null]:lead.sites;
    groups.forEach(function(s){
     var c=F.collection(db,'fuelcards'),l=F.collection(db,'fuelloans');
     watch('c'+s,s?F.query(c,F.where('site','==',s)):c,cs);
@@ -372,7 +373,7 @@ if(MODE==='demo'){
    if(s.exists())await F.updateDoc(ref,{name:u.name,role:u.role,sites:u.sites,active:u.active!==false});
    else await F.setDoc(ref,{email:e,name:u.name,role:u.role,sites:u.sites,active:true,pinSet:false,invitedBy:u.invitedBy||'',invitedAt:new Date().toISOString()});
    var lk=F.doc(db,'fwlookup',await lookupId(e));if(u.active===false)await F.deleteDoc(lk);else await F.setDoc(lk,s.exists()?{ok:true,ready:!!s.data().pinSet}:{ok:true,ready:false},{merge:true})},
-  removeUser:async function(e){e=normEmail(e);await F.deleteDoc(F.doc(db,'fwlookup',await lookupId(e)));await F.deleteDoc(F.doc(db,'fwusers',e))},
+  removeUser:async function(e){e=normEmail(e);await F.deleteDoc(F.doc(db,'fwusers',e));await F.deleteDoc(F.doc(db,'fwlookup',await lookupId(e)))},
   invite:async function(e){return setupMail(e)},
   saveCard:async function(c){await F.setDoc(F.doc(db,'fuelcards',c.id),JSON.parse(JSON.stringify(c)))},
   deleteCard:async function(id){await F.deleteDoc(F.doc(db,'fuelcards',id))},
@@ -414,9 +415,9 @@ function allCards(){return Object.keys(S.cards).map(function(k){return S.cards[k
 function allLoans(){return Object.keys(S.loans).map(function(k){return S.loans[k]})}
 function openLoan(c){return allLoans().filter(function(l){return l.cardId===c.id&&l.status==='out'}).sort(function(a,b){return a.date<b.date?1:-1})[0]||null}
 function stateOf(c){if(c&&c.manager)return{k:'mgr'};var l=openLoan(c);if(!l)return{k:'in'};return{k:l.date<today()?'over':'out',loan:l}}
-function isAdmin(){return S.lead&&S.lead.role==='admin'}function isStaff(){return S.lead&&(S.lead.role==='admin'||S.lead.role==='manager')}
-var ROLES={admin:'Admin',manager:'Manager',lead:'Lead driver'};
-function sites(){if(!S.lead)return [];if(S.lead.role!=='admin')return S.lead.sites;var o=[];['DLS4','HSA7','JOYL','JOYM'].concat(Object.keys(SITEX)).concat(allCards().map(function(c){return c.site})).forEach(function(x){if(x&&o.indexOf(x)<0&&allCards().some(function(c){return c.site===x}))o.push(x)});return o}
+function isAdmin(){return S.lead&&(S.lead.role==='admin'||S.lead.role==='owner')}function isOwner(){return S.lead&&S.lead.role==='owner'}function bigR(r){return r==='admin'||r==='owner'}function isStaff(){return S.lead&&(isAdmin()||S.lead.role==='manager')}
+var ROLES={owner:'Owner',admin:'Admin',manager:'Manager',lead:'Lead driver'};
+function sites(){if(!S.lead)return [];if(!isAdmin())return S.lead.sites;var o=[];['DLS4','HSA7','JOYL','JOYM'].concat(Object.keys(SITEX)).concat(allCards().map(function(c){return c.site})).forEach(function(x){if(x&&o.indexOf(x)<0&&allCards().some(function(c){return c.site===x}))o.push(x)});return o}
 function visCards(){var order=sites(),q=S.q.trim().toLowerCase();return allCards().filter(function(c){if(c.manager&&!isStaff())return false;if(order.indexOf(c.site)<0)return false;if(S.site!=='ALL'&&c.site!==S.site)return false;
  if(q){var l=stateOf(c).loan;var s=(c.site+' card '+c.no+' '+last4(c)+' '+(l?l.driver:'')+' '+(c.manager||'')+(c.manager?' manager':'')).toLowerCase();if(s.indexOf(q)<0)return false}return true}).sort(function(a,b){return (a.manager?1:0)-(b.manager?1:0)||order.indexOf(a.site)-order.indexOf(b.site)||(+a.no||0)-(+b.no||0)||String(a.manager||'').localeCompare(String(b.manager||''))})}
 function cardNo(c){if(c&&c.manager&&!c.no)return '••'+last4(c);var n=String(c.no||'');return n.length<2&&/^\d+$/.test(n)?'0'+n:n||'·'}
@@ -504,7 +505,7 @@ function menuView(){if(!S.menu)return '';var adm=isStaff();return '<div class="d
  +'<div class="lbl">ACCOUNT</div><div class="mgrp">'+mItem('mP','lock','Change PIN','')+'</div>'
  +'<div class="mgrp" style="margin-top:14px"><button class="mso" id="mO">Sign out</button></div>')+'</div>'}
 /* ---------- auth screens ---------- */
-var OWNER='tom@warriorlogistics.co.uk';
+var OWNER='andy@warriorlogistics.co.uk';
 var A0={step:'boot',email:'',pin:'',pin1:'',msg:'',bad:false,busy:false};
 function lastEmail(){try{return localStorage.getItem('fw_last_email')||''}catch(e){return ''}}
 function setLast(e){try{if(e)localStorage.setItem('fw_last_email',e);else localStorage.removeItem('fw_last_email')}catch(x){}}
@@ -589,15 +590,17 @@ function appearanceView(){var cur=curCol(),th=curTh(),c=allCards()[0]||{site:'DL
 var U={list:null,unsub:null,ed:null};
 function siteChoices(){return isAdmin()?allSiteCodes():sites().slice()}
 function allSiteCodes(){var o=['DLS4','HSA7','JOYL','JOYM'];Object.keys(SITEX).concat(allCards().map(function(c){return c.site})).forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o}
-function rOf(u){return u.role==='admin'||u.role==='manager'?u.role:'lead'}
-function canEdit(u){return isAdmin()||(isStaff()&&rOf(u)!=='admin')}
+function rOf(u){return u.role==='owner'||u.role==='admin'||u.role==='manager'?u.role:'lead'}
+function canEdit(u){if(rOf(u)==='owner')return isOwner();return isAdmin()||(isStaff()&&!bigR(rOf(u)))}
+/* only the owner can turn off, remove or change the role of an admin */
+function admLock(u){return !!u&&!isOwner()&&bigR(rOf(u))&&u.email!==S.lead.email}
 function uStatus(u){if(u.active===false)return ['Off','var(--mut)'];if(u.pinSet)return ['Active','var(--greent)'];return ['Invited','var(--ambert)']}
 function usersView(){var L=U.list,h='<div class="app" style="padding-bottom:60px"><button class="back" id="bk">'+ico('back',22,2.4)+'FUELWATCH</button><div class="big">Users<button class="add" id="uAdd">'+ico('plus',20,2.4)+'Add</button></div>';
  if(isAdmin()&&S.reqs&&S.reqs.length){h+='<div class="lbl rqh">ACCESS REQUESTS · '+S.reqs.length+'</div><div class="grp rqg">'+S.reqs.map(function(r){var dn=U.decl===r.email;return '<div class="rqr'+(dn?' dn':'')+'">'+avatar(r.name||r.email)+'<div class="mi"><b>'+esc(r.name||r.email)+'</b><small>'+esc(r.email)+'</small><small>'+esc(r.site||'No station')+' · asked '+agoTxt(r.created)+'</small></div>'+(dn?'<div class="rqb"><span class="rqq">Decline '+esc(String(r.name||'').split(' ')[0]||'them')+'? They can ask again.</span><button class="rqd" data-rdy="'+esc(r.email)+'">Decline</button><button class="rqn" data-rdn="1">Cancel</button></div>':'<div class="rqb"><button class="rqa" data-ra="'+esc(r.email)+'">Approve</button><button class="rqn" data-rd="'+esc(r.email)+'">Decline</button></div>')+'</div>'}).join('')+'</div>'}
  if(!L)h+='<div class="empty">Loading users…</div>';
- else{[['admin','ADMINS'],['manager','MANAGERS'],['lead','LEAD DRIVERS']].forEach(function(g){var a=L.filter(function(u){return rOf(u)===g[0]}).sort(function(x,y){return (x.name||'')<(y.name||'')?-1:1});
-  h+='<div class="lbl">'+g[1]+' · '+a.length+'</div><div class="grp">'+(a.length?a.map(function(u){var s=uStatus(u);return '<button class="urow" data-u="'+esc(u.email)+'">'+avatar(u.name||u.email)+'<div class="mi"><b>'+esc(u.name||u.email)+'</b><small>'+esc(u.email)+(g[0]!=='admin'?' · '+esc((u.sites||[]).join(', ')||'No sites'):'')+'</small></div><span class="tag" style="--c:'+s[1]+'">'+s[0]+'</span></button>'}).join(''):'<div class="empty" style="padding:18px">None yet</div>')+'</div>'});
-  h+='<p class="note2"><b>Admin</b>: everything, every site. <b>Manager</b>: add and remove users and cards on their sites. <b>Lead driver</b>: hand out and return cards on their sites only. New people get an email to create their own PIN.</p>'}
+ else{[['owner','OWNER'],['admin','ADMINS'],['manager','MANAGERS'],['lead','LEAD DRIVERS']].forEach(function(g){var a=L.filter(function(u){return rOf(u)===g[0]}).sort(function(x,y){return (x.name||'')<(y.name||'')?-1:1});if(g[0]==='owner'&&!a.length)return;
+  h+='<div class="lbl">'+g[1]+' · '+a.length+'</div><div class="grp">'+(a.length?a.map(function(u){var s=uStatus(u);return '<button class="urow" data-u="'+esc(u.email)+'">'+avatar(u.name||u.email)+'<div class="mi"><b>'+esc(u.name||u.email)+'</b><small>'+esc(u.email)+(!bigR(g[0])?' · '+esc((u.sites||[]).join(', ')||'No sites'):'')+'</small></div><span class="tag" style="--c:'+s[1]+'">'+s[0]+'</span></button>'}).join(''):'<div class="empty" style="padding:18px">None yet</div>')+'</div>'});
+  h+='<p class="note2"><b>Owner</b>: everything, and the only one who can turn off or remove an admin. <b>Admin</b>: everything, every site. <b>Manager</b>: add and remove users and cards on their sites. <b>Lead driver</b>: hand out and return cards on their sites only. New people get an email to create their own PIN.</p>'}
  return h+'</div>'+userSheet()}
 function siteCount(x){var c=allCards().filter(function(k){return k.site===x}),o=c.filter(function(k){return stKey(k)!=='in'}).length;return c.length+' card'+(c.length===1?'':'s')+' · '+(c.length?(o?o+' out':'all ready'):'none yet')}
 function agoTxt(t){if(!t)return '';var m=Math.round((Date.now()-new Date(t).getTime())/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');var d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
@@ -611,11 +614,12 @@ function userSheet(){var e=U.ed;if(!e)return '';var me=e.email===S.lead.email,is
  if(tab==='d'){
   h+='<label class="fld">'+ico('user',18)+'<input id="uN" autocapitalize="words" autocomplete="off" placeholder="Full name" value="'+esc(e.name||'')+'"></label>';
   h+='<label class="fld">'+ico('mail',18)+'<input id="uE" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Email address" value="'+esc(e.email||'')+'"'+(isNew?'':' disabled')+'></label>';
-  h+='<div class="lbl" style="margin-top:14px">ROLE</div><div class="seg rseg" style="margin-top:0">'+[['lead','Lead driver'],['manager','Manager']].concat(isAdmin()?[['admin','Admin']]:[]).map(function(r){return '<button data-role="'+r[0]+'" class="'+(e.role===r[0]?'on':'')+'"'+(me?' disabled':'')+'>'+r[1]+'</button>'}).join('')+'</div>';
-  h+='<p class="note2">'+({lead:'Lead drivers hand out and return cards on their stations.',manager:'Managers can add and remove users and cards on their stations.',admin:'Admins can do everything on every station.'})[e.role]+'</p>';
-  if(!isNew&&!me)h+='<div class="grp" style="margin-top:14px"><div class="srow"><b style="font-weight:500">Access</b><button class="sw2'+(e.active!==false?' on':'')+'" id="uAct" aria-label="Access"><i></i></button></div></div><p class="note2">Turn off to stop them signing in without removing them.</p>';
+  var lk=admLock(e.orig),ow=e.role==='owner';h+='<div class="lbl" style="margin-top:14px">ROLE</div><div class="seg rseg" style="margin-top:0">'+(ow?[['owner','Owner']]:[['lead','Lead driver'],['manager','Manager']].concat(isAdmin()?[['admin','Admin']]:[])).map(function(r){return '<button data-role="'+r[0]+'" class="'+(e.role===r[0]?'on':'')+'"'+(me||lk||ow?' disabled':'')+'>'+r[1]+'</button>'}).join('')+'</div>';
+  h+='<p class="note2">'+({owner:'The owner can do everything, and is the only one who can turn off or remove an admin.',lead:'Lead drivers hand out and return cards on their stations.',manager:'Managers can add and remove users and cards on their stations.',admin:'Admins can do everything on every station.'})[e.role]+'</p>';
+  if(!isNew&&!me&&lk)h+='<p class="note2 lockn" style="margin-top:14px">'+ico('lock',15)+' Only the owner can change this '+(ow?'account':'admin\'s role')+', turn off their access or remove them.</p>';
+  if(!isNew&&!me&&!lk)h+='<div class="grp" style="margin-top:14px"><div class="srow"><b style="font-weight:500">Access</b><button class="sw2'+(e.active!==false?' on':'')+'" id="uAct" aria-label="Access"><i></i></button></div></div><p class="note2">Turn off to stop them signing in without removing them.</p>';
  }else if(tab==='s'){
-  if(e.role==='admin')h+='<p class="note2" style="margin-top:16px">Admins see every station. Change their role on Details to pick stations.</p>';
+  if(bigR(e.role))h+='<p class="note2" style="margin-top:16px">'+(e.role==='owner'?'The owner sees':'Admins see')+' every station. Change their role on Details to pick stations.</p>';
   else{var ch=siteChoices(),n=e.sites.filter(function(x){return ch.indexOf(x)>=0}).length,all=n===ch.length&&ch.length;
    h+='<div class="sthd"><span>STATIONS</span><em>'+n+' of '+ch.length+' · <button id="uAll">'+(all?'Clear all':'Select all')+'</button></em></div>';
    h+='<div class="grp">'+(ch.length?ch.map(function(x){var on=e.sites.indexOf(x)>=0;return '<div class="srow"><div class="mi"><b>'+esc(x)+'</b><small>'+siteCount(x)+'</small></div><button class="sw2'+(on?' on':'')+'" data-us="'+esc(x)+'" aria-label="'+esc(x)+'"><i></i></button></div>'}).join(''):'<div class="empty" style="padding:18px">No stations yet</div>')+'</div>';
@@ -627,7 +631,7 @@ function userSheet(){var e=U.ed;if(!e)return '';var me=e.email===S.lead.email,is
   h+='<div class="lbl">ACTIONS</div>';
   if(e.active!==false)h+='<button class="ghostb" id="uInv" style="margin-top:0">'+ico('mail',17)+(o.pinSet?' Send PIN reset email':' Resend invite')+'</button><p class="note2">'+(o.pinSet?'They get an email link to choose a new 4-digit PIN.':'They get the setup email again.')+'</p>';
   else h+='<p class="note2">Access is off. Turn it on in Details to send emails.</p>';
-  if(!me)h+='<button class="redb" id="uDel" style="margin-top:14px">Remove user</button>';
+  if(!me&&!admLock(e.orig))h+='<button class="redb" id="uDel" style="margin-top:14px">Remove user</button>';
   return h+'<span class="hint" id="uX">Close</span></div>'}
  h+='<div class="usave"><button class="pb" id="uSave">'+(isNew?ico('send',18)+(e.req?'Approve and send invite':'Send invite'):'Save')+'</button><span class="hint" id="uX">Cancel</span></div>';
  return h+'</div>'}
@@ -638,7 +642,7 @@ function wireUsers(){
  document.querySelectorAll('[data-rdn]').forEach(function(b){b.onclick=function(){U.decl=null;render()}});
  document.querySelectorAll('[data-rdy]').forEach(function(b){b.onclick=function(){var em=b.dataset.rdy;U.decl=null;Store.removeRequest(em).then(function(){toast('Request declined')},function(){toast('Could not decline. Try again.')})}});
  on('uAdd',function(){U.ed={name:'',email:'',role:'lead',sites:S.site!=='ALL'?[S.site]:[],active:true};render();var n=$('#uN');if(n)n.focus()});
- document.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var u=(U.list||[]).filter(function(x){return x.email===b.dataset.u})[0];if(!u)return;if(!canEdit(u)){toast('Only an admin can change an admin');return}U.ed={orig:u,name:u.name,email:u.email,role:rOf(u),sites:(u.sites||[]).slice(),active:u.active!==false};render()}});
+ document.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var u=(U.list||[]).filter(function(x){return x.email===b.dataset.u})[0];if(!u)return;if(!canEdit(u)){toast(rOf(u)==='owner'?'Only the owner can change the owner':'Only an admin can change an admin');return}U.ed={orig:u,name:u.name,email:u.email,role:rOf(u),sites:(u.sites||[]).slice(),active:u.active!==false};render()}});
  if(!U.ed)return;var keep=function(){var n=$('#uN'),e=$('#uE');if(n)U.ed.name=n.value;if(e&&!e.disabled)U.ed.email=e.value};
  var close=function(){U.ed=null;NT=null;render()};on('uDim',close);on('uX',close);
  document.querySelectorAll('[data-ut]').forEach(function(b){b.onclick=function(){keep();U.ed.tab=b.dataset.ut;U.ed.newSt=false;render()}});
@@ -651,9 +655,9 @@ function wireUsers(){
   SITEX[v]={type:ty,color:'#475569'};Store.saveSite({id:'st_'+v,code:v,type:ty,color:'#475569',created:new Date().toISOString()}).catch(function(){toast('Could not save the station. Try again.')});if(U.ed.sites.indexOf(v)<0)U.ed.sites.push(v);U.ed.newSt=false;NT=null;render();toast('Station '+v+' added · '+tyName(ty)+' cards')});
  on('uSave',function(){keep();var e=U.ed,em=normEmail(e.email),nm=String(e.name||'').trim();
   if(!nm){toast('Enter their name');return}if(!okEmail(em)){toast('Enter a valid email address');return}
-  if(e.role!=='admin'&&!e.sites.length){toast('Pick at least one site');return}
+  if(!bigR(e.role)&&!e.sites.length){toast('Pick at least one site');return}
   if(!e.orig&&(U.list||[]).some(function(x){return x.email===em})){toast('That email is already a user');return}
-  var u={email:em,name:nm,role:e.role,sites:e.role==='admin'?[]:e.sites.slice(),active:e.active!==false,invitedBy:S.lead.name},isNew=!e.orig;
+  var u={email:em,name:nm,role:e.role,sites:bigR(e.role)?[]:e.sites.slice(),active:e.active!==false,invitedBy:S.lead.name},isNew=!e.orig;
   var b=$('#uSave');if(b){b.disabled=true;b.textContent=isNew?'Sending…':'Saving…'}
   var rq=e.req;Store.saveUser(u).then(function(){return isNew?Store.invite(em):null}).then(function(){if(rq)Store.removeRequest(rq).catch(function(){});U.ed=null;render();toast(rq?nm.split(' ')[0]+' approved. Invite sent to '+em:isNew?'Invite sent to '+em:'Saved')},function(x){if(b){b.disabled=false;b.textContent=isNew?'Send invite':'Save'}toast(x&&x.code==='permission-denied'?'You don\'t have permission to do that':isNew?'Saved, but the email didn\'t send. Try Resend invite.':'Could not save. Try again.')})});
  on('uInv',function(){var em=U.ed.email,b=$('#uInv');if(b)b.disabled=true;Store.invite(em).then(function(){toast('Email sent to '+em);U.ed=null;render()},function(){if(b)b.disabled=false;toast('Could not send the email. Try again.')})});
@@ -767,7 +771,7 @@ function ret(){var c=S.cards[S.selId],l=stateOf(c).loan;if(!l)return;S.exp=false
  Store.ret(l.id,{status:'returned',returnedAt:stamp(),returnedDate:today(),returnedBy:S.lead.name});render();
  toast('Card '+cardNo(c)+' returned',function(){Store.ret(l.id,{status:'out',returnedAt:null,returnedDate:null,returnedBy:null})})}
 var unsub=null;
-function start(lead){if(S.runsub){S.runsub();S.runsub=null}S.reqs=[];S.lead=lead;if(lead.role==='admin')S.runsub=Store.requests(function(a){S.reqs=(a||[]).filter(function(x){return x&&x.email}).sort(function(x,y){return (x.created||'')<(y.created||'')?1:-1});render()});S.site='ALL';S.selId=null;S.exp=false;S.page='home';S.menu=false;S.cards={};S.loans={};S.err='';if(unsub)unsub();unsub=Store.subscribe(lead,function(cs,ls){S.cards=cs;S.loans=ls;if(S.exp&&S.histFor){var c=S.cards[S.histFor];S.hist=null;S.histFor=null;if(c)loadHist()}render()});render()}
+function start(lead){if(S.runsub){S.runsub();S.runsub=null}S.reqs=[];S.lead=lead;if(lead.role==='admin'||lead.role==='owner')S.runsub=Store.requests(function(a){S.reqs=(a||[]).filter(function(x){return x&&x.email}).sort(function(x,y){return (x.created||'')<(y.created||'')?1:-1});render()});S.site='ALL';S.selId=null;S.exp=false;S.page='home';S.menu=false;S.cards={};S.loans={};S.err='';if(unsub)unsub();unsub=Store.subscribe(lead,function(cs,ls){S.cards=cs;S.loans=ls;if(S.exp&&S.histFor){var c=S.cards[S.histFor];S.hist=null;S.histFor=null;if(c)loadHist()}render()});render()}
 function doLogout(silent){if(S.runsub){S.runsub();S.runsub=null}S.reqs=[];if(unsub){unsub();unsub=null}if(U.unsub){U.unsub();U.unsub=null;U.list=null}U.ed=null;var em=S.lead&&S.lead.email;Store.logout();S.lead=null;S.cards={};S.loans={};S.selId=null;S.exp=false;S.menu=false;A0.email=em||lastEmail();A0.step=A0.email&&!silent?'pin':'email';A0.pin='';A0.msg=silent?(S.err||''):'';A0.bad=!!silent;render()}
 window.addEventListener('online',function(){S.online=true;render()});window.addEventListener('offline',function(){S.online=false;render()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.lead&&unsub&&MODE!=='demo'&&S.day&&S.day!==today()){S.day=today();start(S.lead)}else S.day=today()});
