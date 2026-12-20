@@ -3517,7 +3517,7 @@ var CALC=(function(){
    toast(p.n+' parcels sorted into '+Object.keys(rs).length+' lists')},function(e){console.error(e);toast(e.message==='xlsx'?'Could not load the Excel reader. Save the file as CSV and try again.':'Could not read that file')})}
  function msgOf(dt,k,ids){return 'Date: '+ukd(dt)+'\nType: DCR Exemption\nReason: '+tc(k)+'\n\n'+ids.join('\n')}
  var gWk=null;
- function gClosed(){try{return localStorage.getItem('wl_dcr_gbc')==='1'}catch(e){return false}}
+ var gbC=null;function gClosed(){if(gbC===null){try{gbC=localStorage.getItem('wl_dcr_gbc')==='1'}catch(e){gbC=false}}return gbC}
  function genView(){var host=$('gnWrap');if(!host)return;var sun=parseIso(cur),T=window.GT||1;
   if(gWk!==cur){gWk=cur;gSel=null;gDate=null}
   if(gSel===null){for(var j=6;j>=0;j--)if(W.gen[j]){gSel=j;break}}
@@ -3593,7 +3593,7 @@ var CALC=(function(){
   var wk=t.closest('[data-dcwk]');if(wk){go(wk.dataset.dcwk);return}
   var gp=t.closest('[data-gpick]');if(gp){gR=gp.dataset.gpick;genView();return}
   var ga=t.closest('[data-gacc]');if(ga){var kk=ga.dataset.gacc;gOpen[kk]=!gOpen[kk];genView();return}
-  if(t.closest('[data-gbtog]')){try{localStorage.setItem('wl_dcr_gbc',gClosed()?'0':'1')}catch(e){}genView();return}
+  if(t.closest('[data-gbtog]')){gbC=!gClosed();try{localStorage.setItem('wl_dcr_gbc',gbC?'1':'0')}catch(e){}genView();return}
   var gd=t.closest('[data-gday]');if(gd){gSel=+gd.dataset.gday;genView();return}
   var gc=t.closest('[data-gcp]');if(gc){var g=W.gen[gSel];copyTxt(msgOf(isoOf(plusDays(parseIso(cur),gSel)),gc.dataset.gcp,g.rs[gc.dataset.gcp].ids),gc);return}
   var gs=t.closest('[data-gsub]');if(gs){var r=W.gen[gSel].rs[gs.dataset.gsub],v=gs.dataset.v==='1';if(r.sub===v)return;r.sub=v;applyGen(gSel);save();var inp=document.querySelector('.dc-in[data-k="ex"][data-i="'+gSel+'"]');if(inp)inp.value=W.days[gSel].ex;calc();toast(v?r.ids.length+' parcels added to '+DAYS[gSel].toLowerCase().replace(/^./,function(c){return c.toUpperCase()})+'\'s exempt count':'Taken off the exempt count');return}
