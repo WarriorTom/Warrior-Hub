@@ -529,6 +529,24 @@ body svg[fill="currentColor"]:not([stroke]){fill:none!important;stroke:currentCo
 .fxu .bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 .fxu .warn{color:#B4232A;font-weight:700;font-size:12.5px}
 .fx-ubd{font-style:normal;margin-left:auto;background:#E5484D;color:#fff;border-radius:3px;padding:2px 7px;font-size:10px;font-weight:800}
+.fx-tb{border:0;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .12s ease-out,box-shadow .12s}
+.fx-tb:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.fx-tb.on{box-shadow:0 0 0 2px var(--k),0 6px 18px rgba(0,0,0,.08)}
+.fx-cs{margin-bottom:20px}
+.fx-csh{display:flex;align-items:center;gap:10px;margin:4px 2px 10px}
+.fx-csh i{width:10px;height:10px;border-radius:50%;flex:none}
+.fx-csh b{font-size:17px;font-weight:800;color:#000}
+.fx-csh small{color:#8A8A8E;font-size:13px}
+.fx-cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fx-ct{background:#fff;border-radius:18px;padding:12px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .12s ease-out,box-shadow .12s}
+.fx-ct:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.10)}
+.fx-ct:active{transform:scale(.98)}
+.fx-ct .fx-fc{width:100%!important;height:auto!important;aspect-ratio:1.586}
+.fx-ct.k-over{box-shadow:0 0 0 2px rgba(255,59,48,.5),0 1px 2px rgba(0,0,0,.05)}
+.fx-ctb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:0 2px}
+.fx-ctb b{display:block;font-size:15px;font-weight:750;color:#000}
+.fx-ctb small{display:block;font-size:12.5px;color:#8A8A8E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.fx-tb,.fx-ct{transition:none}}
 </style>
 </head>
 <body>
@@ -2998,7 +3016,7 @@ render();setInterval(function(){var d=today();if(d!==fcDay){fcDay=d;render()}},6
 
 /* ===== FUELWATCH views: Daily Log, History, Users (added Dec 2026) ===== */
 var FX={sel:null,pin:false,day:null,mo:0,rng:'month',alld:false};
-var FXI={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>',down:'<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>',chevl:'<path d="M15 6l-6 6 6 6"/>',chevr:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',power:'<path d="M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10"/>',plus:'<path d="M12 5v14M5 12h14"/>',users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',lock:'<rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>'};
+var FXI={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>',down:'<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>',chevl:'<path d="M15 6l-6 6 6 6"/>',chevr:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',power:'<path d="M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',lock:'<rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>'};
 function fxi(k,s,w){return '<svg viewBox="0 0 24 24" width="'+(s||18)+'" height="'+(s||18)+'" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+FXI[k]+'</svg>'}
 var FXST={in:['Ready','#34C759','#1F9E45'],out:['Out','#FF9500','#C77700'],over:['Missing','#FF3B30','#D70015'],back:['Back','#34C759','#1F9E45'],none:['Not out','#C7C7CC','#8A8A8E'],mgr:['Manager','#D4A017','#9A6F00']};
 function fxPill(k,t){var a=FXST[k]||FXST.none;return '<span class="fx-sp2" style="color:'+a[2]+'"><i style="background:'+a[1]+'"></i>'+esc(t||a[0])+'</span>'}
@@ -3093,6 +3111,8 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
  if(a==='mo'){FX.mo=Math.min(0,FX.mo+(+t.getAttribute('data-n')));render();return}
  if(a==='hday'){var d=t.getAttribute('data-d');FX.day=d&&d!==FX.day?d:null;render();return}
  if(a==='alld'){FX.alld=!FX.alld;render();return}
+ if(a==='stf'){stf=t.getAttribute('data-s')||'ALL';render();return}
+ if(a==='addc'){var ad=document.getElementById('fcAdd');if(ad)ad.click();return}
 });
 /* ---------- USERS (FUELWATCH accounts) ---------- */
 var FXU={list:null,req:[],ed:null,open:false,busy:false,decl:null,del:false};
@@ -3188,6 +3208,23 @@ if(!window.WL_DEMO&&window.wlFirebase){window.wlFirebase().then(function(f){if(!
  f.fs.onSnapshot(f.fs.collection(f.db,'fueltypes'),function(s){s.forEach(function(d){var x=d.data();if(x&&x.name)TY[x.id||d.id]={n:x.name,c:x.color||'#475569'}});render()},function(){});
  setTimeout(fxStartUsers,800)})}
 else setTimeout(fxStartUsers,300);
+
+/* ---- Cards view in the new app style ---- */
+function vCards(){if(typeof FXI==='undefined'||!FXI||typeof FXST==='undefined'||!FXST){setTimeout(render,0);return ''}var all=cards.filter(function(c){return inSite(c)&&matchQ(c)}),cnt={in:0,out:0,over:0,mgr:0};all.forEach(function(c){cnt[stateOf(c).k]++});
+ var l=all.filter(inSt),h='<div class="fx"><div class="fx-hd"><div><h1>Fuel cards</h1><small>'+all.length+' cards · '+(cnt.out+cnt.over)+' out · '+cnt.over+' missing</small></div><span class="fx-sp"></span>'+(stf!=='ALL'?'<button class="fx-bt gh sm" data-fx="stf" data-s="ALL">Show all cards</button>':'')+'<button class="fx-bt sm" data-fx="addc">'+fxi('plus',16,2.4)+'Add card</button></div>';
+ h+='<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px">';
+ [['in','Ready','#34C759','card'],['out','Out','#FF9500','clock'],['over','Missing','#FF3B30','warn'],['mgr','Manager cards','#D4A017','user']].forEach(function(x){h+='<button class="fx-tile fx-tb'+(stf===x[0]?' on':'')+'" data-fx="stf" data-s="'+(stf===x[0]?'ALL':x[0])+'" style="--k:'+x[2]+'"><span class="ti" style="background:'+x[2]+'">'+fxi(x[3],20,2.4)+'</span><div><b>'+cnt[x[0]]+'</b><small>'+x[1]+'</small></div></button>'});
+ h+='</div>';
+ if(!l.length)return h+'<div class="fx-pnl" style="padding:40px;text-align:center;color:#8A8A8E">'+(cards.length?'No cards match.':'No fuel cards yet. Press <b>Add card</b> to save your first one.')+'</div></div>';
+ l.sort(function(a,b){return (sIx(a)-sIx(b))||((+a.no||9999)-(+b.no||9999))||last4(a).localeCompare(last4(b))});
+ var groups=[],seen={};l.filter(function(c){return !c.manager}).forEach(function(c){if(!seen[c.site]){seen[c.site]=[];groups.push([c.site,seen[c.site],SC[c.site]||'#1a825d'])}seen[c.site].push(c)});
+ var mg=l.filter(function(c){return c.manager});if(mg.length)groups.push(['Manager cards',mg,'#D4A017']);
+ groups.forEach(function(g){var o=g[1].filter(function(c){var k=stateOf(c).k;return k==='out'||k==='over'}).length;
+  h+='<div class="fx-cs"><div class="fx-csh"><i style="background:'+g[2]+'"></i><b>'+esc(g[0])+'</b><small>'+g[1].length+(g[1].length===1?' card':' cards')+(o?' · '+o+' out':'')+'</small></div><div class="fx-cg">';
+  g[1].forEach(function(c){var st=stateOf(c),k=st.k,ln=st.loan,who=k==='mgr'?'Assigned to '+esc(c.manager)+(c.site?' · '+esc(c.site):''):ln?esc(ln.driver)+(k==='over'?' · since '+fxDayName(ln.date):' · out '+fxTime(ln)):'On the shelf';
+   h+='<div class="fx-ct k-'+k+'" data-act="card" data-id="'+c.id+'" role="button" tabindex="0">'+fxCard(c,250,k)+'<div class="fx-ctb"><div style="min-width:0"><b>'+(c.manager?esc(c.manager):'Card '+fxNo(c))+'</b><small>'+who+'</small></div>'+fxPill(k)+'</div></div>'});
+  h+='</div></div>'});
+ return h+'</div>'}
 
 window.__fc={cards:function(){return cards},loans:function(){return loans},render:render};
 })();
