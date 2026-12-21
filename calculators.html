@@ -3198,6 +3198,7 @@ body.side-wk .vb-cols{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 :root:root:root .dc-imp::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);z-index:2;pointer-events:none}
 :root:root:root .dc-imp:hover::after{left:130%;transition:left .55s ease-out}
 @media (prefers-reduced-motion:reduce){.dc-imp,.dc-imp .ia,.dc-imp::after{transition:none!important}}
+:root:root:root:root:root #stats .bt9.one>div{display:block!important}:root:root:root:root:root #stats .bt9.one span{display:flex!important;flex-direction:column;align-items:center;width:100%!important;box-sizing:border-box}
 </style>
 <script id="CALCJS">if(!window.CARD_OPT)window.CARD_OPT=2;if(!window.H2)window.H2=5;if(!window.BT)window.BT=9;if(!window.FT)window.FT=6;if(!window.EA)window.EA=20;if(!window.GT)window.GT=2;if(!window.GF)window.GF=1;
 /* ===== Warrior Hub · Calculators (DCR) — runs entirely in the page ===== */
@@ -3218,6 +3219,8 @@ var CALC=(function(){
  try{ALL=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){ALL={}}
  function num(v){if(v===null||v===undefined)return null;var s=String(v).replace(/[%,\s]/g,'');if(s==='')return null;var n=Number(s);return isFinite(n)?n:null}
  function f2(n){return n.toFixed(2)}
+ var POD_T=98.5;function pband(v){if(v===null)return null;var r=Math.round(v*100)/100;return r>=98.51?'FANTASTIC':r>=98.01?'GREAT':r>=97.01?'FAIR':'POOR'}
+ function ptot(){var A=[],O=0,M=0;W.days.forEach(function(d){var p=num(d.pp),o=num(d.po);if(p!==null){A.push(p);if(o!==null){O+=o;M+=Math.round(o*(1-p/100))}}});return {n:A.length,w:A.length?A.reduce(function(a,b){return a+b},0)/A.length:null,O:O,M:M}}
  function band(v){if(v===null)return null;var r=Math.round(v*100)/100;return r>=99.2?'FANTASTIC':r>=98.86?'GREAT':r>=98.61?'FAIR':'POOR'}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  var IC={calc:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h4"/>',
@@ -3228,7 +3231,7 @@ var CALC=(function(){
  function ico(k,s){return '<svg viewBox="0 0 24 24" width="'+(s||18)+'" height="'+(s||18)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'}
  function blank(){return {days:DAYS.map(function(){return {dsp:'',disp:'',ex:''}}),reasons:{}}}
  function load(){W=ALL[cur]?JSON.parse(JSON.stringify(ALL[cur])):blank();if(!W.reasons)W.reasons={};if(!W.gen)W.gen={}}
- function isEmpty(w){return w.days.every(function(d){return d.dsp===''&&d.disp===''&&d.ex===''})&&!Object.keys(w.reasons||{}).length&&!Object.keys(w.gen||{}).length}
+ function isEmpty(w){return w.days.every(function(d){return d.dsp===''&&d.disp===''&&d.ex===''&&!d.pp&&!d.po})&&!Object.keys(w.reasons||{}).length&&!Object.keys(w.gen||{}).length}
  var FB=null,pend={},tmr={};
  function save(){var k=cur,w=W;if(isEmpty(w))delete ALL[k];else ALL[k]=w;
   if(!FB){try{localStorage.setItem(SK,JSON.stringify(ALL))}catch(x){}return}
@@ -3268,11 +3271,14 @@ var CALC=(function(){
    '<div class="h4-bar"><div class="h4-track"><i></i>'+segs(0)+'</div><div class="h4-cap"><span>0 of 7 days</span><span>7 to go</span></div></div>'+
    '<div class="h4-shift"><div class="h4-tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="h4-tile dc-st"><small>AMAZON</small><b>—</b></div><div class="h4-tile dc-st"><small>GAP TO 99.20%</small><b>—</b></div></div></div>'+
    '<div class="h4-foot"><span class="h4-st"><span><small>SCORECARD</small><b>—</b></span></span><span class="h4-best">0 EXEMPT</span></div>';
-  var list=[['dcr','DCR CALCULATOR','calc','0/7',0],['pod','POD CALCULATOR','pod','SOON',0]];
+  var list=[['dcr','DCR CALCULATOR','calc','0/7',0],['pod','POD CALCULATOR','pod','',0]];
   (function(){var st=$('stats'),cb=$('calcBtns');if(st&&!cb){cb=document.createElement('div');cb.id='calcBtns';st.parentNode.insertBefore(cb,st)}if(cb)cb.innerHTML=list.map(function(x){return '<div class="cb-row'+(active===x[0]?' on':'')+'" role="button" tabindex="0" data-calc="'+x[0]+'"><i>'+ico(x[2],18)+'</i><b>'+x[1]+'</b>'+(x[3]==='SOON'?'<em>SOON</em>':'')+'</div>'}).join('')})();
   (function(){var bs=$('bySec'),st=$('stats');bs.style.display='';if(!$('wkHold')){bs.innerHTML='<div class="sb-h">Week overview</div><div class="sb-card wk-hold" id="wkHold"></div>'}
    if(!$('dcImp')){var ib=document.createElement('label');ib.className='dc-imp';ib.id='dcImp';ib.title='Import the Amazon delivery overview for this week';ib.innerHTML='<input type="file" id="dcImpF" accept=".csv,.xlsx,.xls,text/csv" hidden><span class="ii"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg></span><span class="it"><b>IMPORT DCR</b><small>Amazon delivery overview</small></span><span class="ia">›</span>';}if(st&&st.parentNode!==$('wkHold'))$('wkHold').appendChild(st);var wh=$('wkHold'),ib2=$('dcImp')||ib;if(wh&&ib2&&wh.lastElementChild!==ib2)wh.appendChild(ib2)})();
   $('week').innerHTML=weekStrip();fitWeeks();
+  if($('calcSub'))$('calcSub').textContent=active==='pod'?'POD CALCULATOR':'DCR CALCULATOR';
+  (function(){var ib=$('dcImp');if(ib){var b=ib.querySelector('.it b');if(b)b.textContent=active==='pod'?'IMPORT POD':'IMPORT DCR'}})();
+  if(active==='pod'){renderPod(sun,sat,wk);return}
   var fmt=function(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+' '+d.toLocaleDateString('en-GB',{month:'short'})};
   var h='<div class="col dc-col"><section class="sec open dc-sec dc-board"><div class="sec-h static"><span class="ic">'+ico('calc',20)+'</span><span class="nm">DCR CALCULATOR<small>Week '+wk+' · '+fmt(sun)+' to '+fmt(sat)+'</small></span><span class="cnt">WEEK '+wk+'</span></div><div class="sec-b vb">';
   h+='<div class="vb-cols"><div class="vb-col vb-wk"><div class="vb-dh">WEEK '+wk+'</div><div class="vb-bd"><div class="vb-lb">WITH EXEMPTIONS</div><div class="vb-big" id="wkBig">—</div><div class="vb-st" id="wkSt"></div>'+
@@ -3291,6 +3297,32 @@ var CALC=(function(){
   $('sections').innerHTML=h;hdrInline();
   calc();
  }
+ function renderPod(sun,sat,wk){var fmt=function(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+' '+d.toLocaleDateString('en-GB',{month:'short'})};
+  var h='<div class="col dc-col"><section class="sec open dc-sec dc-board pod-board"><div class="sec-h static"><span class="ic">'+ico('pod',20)+'</span><span class="nm">POD CALCULATOR<small>Week '+wk+' · '+fmt(sun)+' to '+fmt(sat)+'</small></span><span class="cnt">WEEK '+wk+'</span></div><div class="sec-b vb">';
+  h+='<div class="vb-cols"><div class="vb-col vb-wk"><div class="vb-dh">WEEK '+wk+'</div><div class="vb-bd"><div class="vb-lb">WEEKLY POD</div><div class="vb-big" id="pwBig">—</div><div class="vb-st" id="pwSt"></div>'+
+   '<div class="vb-rw"><span>Target</span><b>'+f2(POD_T)+'%</b></div><div class="vb-rw"><span>Gap to '+f2(POD_T)+'%</span><b id="pwG">—</b></div><div class="vb-rw"><span>Opportunities</span><b id="pwO">—</b></div><div class="vb-rw"><span>Missed PODs</span><b id="pwM">—</b></div></div></div>';
+  W.days.forEach(function(d,i){var dt=plusDays(sun,i);
+   h+='<div class="vb-col" id="pc'+i+'"><div class="vb-dh">'+DAYS[i].slice(0,3)+' '+dt.getDate()+'</div><div class="vb-bd"><div class="vb-lb">POD</div><div class="vb-big sm" id="pb'+i+'">—</div>'+
+    '<label class="vb-rw"><span>POD %</span><input class="dc-in" inputmode="decimal" data-i="'+i+'" data-k="pp" aria-label="'+DAYS[i]+' POD %" placeholder="—" value="'+esc(d.pp||'')+'"></label>'+
+    '<label class="vb-rw"><span>Opps</span><input class="dc-in" inputmode="numeric" data-i="'+i+'" data-k="po" aria-label="'+DAYS[i]+' POD opportunities" placeholder="—" value="'+esc(d.po||'')+'"></label>'+
+    '<div class="vb-tot"><div class="vb-tot-i"><span>MISSED</span><b id="pm'+i+'">—</b></div></div><div class="vb-st" id="ps'+i+'"></div></div></div>'});
+  h+='</div></div></section></div>';
+  $('sections').innerHTML=h;hdrInline();calcPod()}
+ function pBox(v,sub){var b=pband(v);return v===null?'<div class="vb-stb none"><b>NO FIGURES</b><small>'+(sub||'Enter the day')+'</small></div>':'<div class="vb-stb k-'+b+'"><b>'+b+'</b><small>'+sub+'</small></div>'}
+ function calcPod(){var T=ptot(),b=pband(T.w),sun=parseIso(cur),wk=amzWk(sun);
+  W.days.forEach(function(d,i){var p=num(d.pp),o=num(d.po),col=$('pc'+i);if(!col)return;col.classList.toggle('blank',p===null);
+   ['pp','po'].forEach(function(k){var el=col.querySelector('[data-k='+k+']'),v=d[k]||'',n=num(v);el.classList.toggle('bad',(v!==''&&n===null)||(k==='pp'&&n!==null&&(n<0||n>100)))});
+   $('pb'+i).textContent=p===null?'—':f2(p);$('pb'+i).className='vb-big sm'+(p===null?'':' t-'+pband(p));
+   $('pm'+i).textContent=p===null||o===null?'—':Math.round(o*(1-p/100)).toLocaleString('en-GB');
+   $('ps'+i).innerHTML=pBox(p,p===null?'':(p>=POD_T?'On target':'Below target'))});
+  $('pwBig').textContent=T.w===null?'—':f2(T.w)+'%';$('pwBig').className='vb-big'+(T.w===null?'':' t-'+b);$('pwSt').innerHTML=pBox(T.w,'Weekly POD');
+  var gv=T.w===null?null:Math.round((T.w-POD_T)*100)/100;$('pwG').textContent=gv===null?'—':(gv>=0?'+':'')+f2(gv);$('pwG').className=gv===null?'':gv>=0?'dc-up':'dc-dn';
+  $('pwO').textContent=T.O?T.O.toLocaleString('en-GB'):'—';$('pwM').textContent=T.O?T.M.toLocaleString('en-GB'):'—';
+  var st=$('stats');if(st){document.body.classList.add('side-wk');st.style.setProperty('padding','0','important');var dr=dm(sun)+' – '+dm(plusDays(sun,6)),kc='k-'+(b||'NONE'),gc=gv===null?'':gv>=0?'dc-up':'dc-dn';
+   st.innerHTML='<div class="wkc c2">'+hd2(wk,dr)+'<div class="c2-b"><div class="c2-x '+kc+'"><small>WEEKLY POD</small><b>'+(T.w===null?'—':f2(T.w)+'%')+'</b><em>'+(b||'—')+'</em></div>'+
+    '<div class="bt9 one"><small>GAP TO '+f2(POD_T)+'%</small><div><span class="'+gc+'"><em>'+T.n+' OF 7 DAYS IN</em><b>'+(gv===null?'—':(gv>=0?'+':'')+f2(gv))+'</b></span></div></div></div>'+
+    '<div class="bt3"><div><small>OPPORTUNITIES</small><b>'+(T.O?T.O.toLocaleString('en-GB'):'—')+'</b></div><div><small>MISSED</small><b>'+(T.O?T.M.toLocaleString('en-GB'):'—')+'</b></div><div><small>TARGET</small><b class="ye">'+f2(POD_T)+'%</b></div></div></div>'}
+  var we=document.querySelector('[data-dcwk="'+cur+'"]');if(we)we.classList.toggle('full',T.n>0)}
  function stBox(v,sub){var b=band(v);return v===null?'<div class="vb-stb none"><b>NO FIGURES</b><small>'+(sub||'Enter the day')+'</small></div>':'<div class="vb-stb k-'+b+'"><b>'+b+'</b><small>'+sub+'</small></div>'}
  function statsHtml(T){var o=window.STAT_OPT||2,gv=T.wx===null?null:Math.round((T.wx-PASS)*100)/100,gc=gv===null?'':gv>=0?'dc-up':'dc-dn',G=gapTxt(T.wx),
   E=T.E.toLocaleString('en-GB'),D=T.D?T.D.toLocaleString('en-GB'):'—',rate=T.D?(T.E/T.D*100):null,R=rate===null?'—':rate.toFixed(2)+'%',
@@ -3468,7 +3500,7 @@ var CALC=(function(){
  }
  function hdrInline(){document.querySelectorAll('.dc-sec .sec-h .nm').forEach(function(n){var S=function(e,k,v){e.style.setProperty(k,v,'important')};S(n,'display','flex');S(n,'flex-direction','row');S(n,'align-items','center');S(n,'flex-wrap','wrap');S(n,'justify-content','flex-start');S(n,'text-align','left');var s=n.querySelector('small');if(!s)return;
   [['display','inline-block'],['margin','0 0 0 14px'],['padding','0 0 0 14px'],['border-left','1px solid rgba(255,255,255,.3)'],['line-height','16px'],['font-size','11px'],['font-weight','500'],['letter-spacing','.06em'],['color','rgba(255,255,255,.75)'],['text-transform','none']].forEach(function(p){S(s,p[0],p[1])})})}
- function calc(){var T=totals(),b=band(T.wx),ba=band(T.wa),sun=parseIso(cur);
+ function calc(){if(active==='pod'){calcPod();return}var T=totals(),b=band(T.wx),ba=band(T.wa),sun=parseIso(cur);
   W.days.forEach(function(d,i){var adj=adjOf(d),dsp=num(d.dsp),col=$('dc'+i);if(!col)return;col.classList.toggle('blank',dsp===null);
    ['dsp','disp','ex'].forEach(function(k){var el=col.querySelector('[data-k='+k+']'),v=d[k],n=num(v);el.classList.toggle('bad',(v!==''&&n===null)||(k==='dsp'&&n!==null&&(n<0||n>100)))});
    $('db'+i).textContent=dsp===null?'—':f2(dsp);$('db'+i).className='vb-big sm'+(dsp===null?'':' t-'+band(dsp));
@@ -3521,11 +3553,11 @@ var CALC=(function(){
  function pNum(v,pct){if(v==null)return null;var t=String(v).replace(/[,\s]/g,'');if(!t||t==='-'||/n\/?a/i.test(t))return null;var hp=/%$/.test(t),n=parseFloat(t.replace('%',''));if(isNaN(n))return null;if(pct&&!hp&&n<=1)n*=100;return n}
  function fixAmb(ds){/* dd/mm vs mm/dd: pick the reading where the dates run one day apart */var am=ds.filter(function(d){return d&&d.amb});if(!am.length)return ds;
   var best=null;[0,1].forEach(function(k){var x=ds.map(function(d){return d&&d.amb?d.amb[k]:d}),v=x.filter(Boolean).map(function(d){return d.getTime()}).sort(),ok=0;for(var i=1;i<v.length;i++)if(Math.abs(v[i]-v[i-1]-86400000)<7200000)ok++;if(!best||ok>best.ok)best={ok:ok,x:x}});return best.x}
- var RX_DSP=/(delivery\s*success|dcr|delivery\s*completion).*(dsp)|(dsp).*(delivery\s*success|dcr)/i,RX_DSP2=/delivery\s*success|^dcr\b|delivery\s*completion/i,RX_DISP=/dispatch/i;
+ var RX_PODR=/pod\s*success\s*rate/i,RX_PODO=/pod\s*opportunit/i,RX_DSP=/(delivery\s*success|dcr|delivery\s*completion).*(dsp)|(dsp).*(delivery\s*success|dcr)/i,RX_DSP2=/delivery\s*success|^dcr\b|delivery\s*completion/i,RX_DISP=/dispatch/i;
  function overview(R){/* layout A: dates across a header row, metrics down column A */
   for(var h=0;h<Math.min(R.length,30);h++){var ds=fixAmb(R[h].map(pDate));if(ds.filter(function(d){return d instanceof Date}).length<2)continue;
-   var find=function(rx){for(var r=h+1;r<R.length;r++){var lab=R[r].slice(0,3).join(' ');if(rx.test(lab))return R[r]}return null},dr=find(RX_DSP)||find(RX_DSP2),pr=find(RX_DISP);if(!dr)continue;
-   return ds.map(function(d,c){return d instanceof Date?{d:d,dsp:pNum(dr[c],true),disp:pr?pNum(pr[c]):null}:null}).filter(Boolean)}
+   var find=function(rx){for(var r=h+1;r<R.length;r++){var lab=R[r].slice(0,3).join(' ');if(rx.test(lab))return R[r]}return null},dr=find(RX_DSP)||find(RX_DSP2),pr=find(RX_DISP),qr=find(RX_PODR),qo=find(RX_PODO);if(!dr&&!qr)continue;
+   return ds.map(function(d,c){return d instanceof Date?{d:d,dsp:dr?pNum(dr[c],true):null,disp:pr?pNum(pr[c]):null,pp:qr?pNum(qr[c],true):null,po:qo?pNum(qo[c]):null}:null}).filter(Boolean)}
   /* layout B: one row per day, metrics across the header */
   for(h=0;h<Math.min(R.length,30);h++){var hd=R[h].map(function(x){return String(x||'')}),dc=hd.findIndex(function(x){return /date|day/i.test(x)}),pc=hd.findIndex(function(x){return RX_DSP.test(x)});if(pc<0)pc=hd.findIndex(function(x){return RX_DSP2.test(x)});
    if(dc<0||pc<0)continue;var qc=hd.findIndex(function(x){return RX_DISP.test(x)}),rows=R.slice(h+1),dd=fixAmb(rows.map(function(r){return pDate(r[dc])}));
@@ -3535,7 +3567,11 @@ var CALC=(function(){
    if(!o||!o.length){toast('Could not find the dates and Delivery Success % in that file');return}
    var sun=parseIso(cur),used=[],skip=0,chg=0,pend2=[];
    o.forEach(function(x){var i=Math.round((new Date(x.d.getFullYear(),x.d.getMonth(),x.d.getDate())-sun)/86400000);if(i<0||i>6){skip++;return}
-    if(!x.disp||!x.dsp){pend2.push(DAYS[i].slice(0,3));return}var d=W.days[i],b=d.dsp+'|'+d.disp;if(x.dsp!=null)d.dsp=String(+x.dsp.toFixed(2));if(x.disp!=null)d.disp=String(Math.round(x.disp));if(x.dsp!=null||x.disp!=null){used.push(DAYS[i].slice(0,3));if(b!==d.dsp+'|'+d.disp)chg++}});
+    var d=W.days[i],b=[d.dsp,d.disp,d.pp,d.po].join('|'),okD=x.disp&&x.dsp,okP=x.po&&x.pp;
+    if(!okD&&!okP){pend2.push(DAYS[i].slice(0,3));return}
+    if(okD){d.dsp=String(+x.dsp.toFixed(2));d.disp=String(Math.round(x.disp))}
+    if(okP){d.pp=String(+x.pp.toFixed(2));d.po=String(Math.round(x.po))}
+    used.push(DAYS[i].slice(0,3));if(b!==[d.dsp,d.disp,d.pp,d.po].join('|'))chg++});
    if(!used.length){toast(pend2.length?'No finished days yet for this week · '+pend2.join(', ')+' still shows 0% in the file':'That file has no days from this week'+(skip?' ('+skip+' day'+(skip===1?'':'s')+' from other weeks skipped)':''));return}
    save();render();toast('Imported '+used.join(', ')+(chg?' · '+chg+' updated':' · no changes')+(pend2.length?' · '+pend2.join(', ')+' not finished yet':'')+(skip?' · '+skip+' day'+(skip===1?'':'s')+' from other weeks skipped':''))},
   function(e){console.error(e);toast('Could not read that file')})}
@@ -3637,7 +3673,7 @@ var CALC=(function(){
  document.addEventListener('click',function(e){var t=e.target.closest?e.target:null;if(!t)return;
   if(t.closest('#prev')){go(plusDays(parseIso(cur),-7));return}
   if(t.closest('#next')){go(plusDays(parseIso(cur),7));return}
-  if(t.closest('.pvmon .pvmc'))return;var n=t.closest('[data-calc]');if(n){if(n.dataset.calc==='pod')toast('POD calculator is coming soon');return}
+  if(t.closest('.pvmon .pvmc'))return;var n=t.closest('[data-calc]');if(n){if(n.dataset.calc!==active){active=n.dataset.calc;render()}return}
   var wk=t.closest('[data-dcwk]');if(wk){go(wk.dataset.dcwk);return}
   var gp=t.closest('[data-gpick]');if(gp){gR=gp.dataset.gpick;genView();return}
   var ga=t.closest('[data-gacc]');if(ga){var kk=ga.dataset.gacc;gOpen[kk]=!gOpen[kk];genView();return}
