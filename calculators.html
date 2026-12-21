@@ -3189,14 +3189,15 @@ body.side-wk .vb-cols{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 .dc-imp:focus-within{outline:2px solid var(--accent,#A855F7);outline-offset:2px}
 .dc-imp{position:relative;overflow:hidden}.dc-imp .ii{display:grid;place-items:center}.dc-imp .it{display:flex;flex-direction:column;align-items:center;position:relative}.dc-imp .it b{font:inherit;letter-spacing:inherit}.dc-imp .it small,.dc-imp .ia{display:none}
 .dc-imp>*{position:relative;z-index:1}
-/* Import button: style 7 (dashed drop zone) + hover 7 (arrow slides in) */
+/* Import button: style 7 (dashed drop zone) + hover 6 (shine) */
 :root:root:root .dc-imp{height:56px;background:rgba(0,0,0,.25);border:2px dashed rgba(255,255,255,.7);justify-content:center;padding:0 16px;gap:10px;transition:background-color .18s ease-out,border-color .18s ease-out}
 :root:root:root .dc-imp:hover{background:rgba(0,0,0,.25);color:#fff;border-color:rgba(255,255,255,.7)}
 :root:root:root .dc-imp .it{align-items:center;gap:2px}
 :root:root:root .dc-imp .it small{display:block;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.7);text-transform:none}
-:root:root:root .dc-imp .ia{display:block;position:absolute;right:16px;opacity:0;font-size:20px;color:#fff;transition:transform .2s ease-out,opacity .2s ease-out}
-:root:root:root .dc-imp:hover .ia{opacity:1;transform:translateX(5px)}
-@media (prefers-reduced-motion:reduce){.dc-imp,.dc-imp .ia{transition:none!important}}
+:root:root:root .dc-imp .ia{display:none}
+:root:root:root .dc-imp::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);z-index:2;pointer-events:none}
+:root:root:root .dc-imp:hover::after{left:130%;transition:left .55s ease-out}
+@media (prefers-reduced-motion:reduce){.dc-imp,.dc-imp .ia,.dc-imp::after{transition:none!important}}
 </style>
 <script id="CALCJS">if(!window.CARD_OPT)window.CARD_OPT=2;if(!window.H2)window.H2=5;if(!window.BT)window.BT=9;if(!window.FT)window.FT=6;if(!window.EA)window.EA=20;if(!window.GT)window.GT=2;if(!window.GF)window.GF=1;
 /* ===== Warrior Hub · Calculators (DCR) — runs entirely in the page ===== */
