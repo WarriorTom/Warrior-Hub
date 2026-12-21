@@ -968,8 +968,8 @@ const ord = n => n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13
 const fmtDay = s => { const d=parse(s); return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+ord(d.getDate())+' '+d.toLocaleDateString('en-GB',{month:'long'}); };
 /* Amazon weeks run Sunday to Saturday; week 1 is the week containing 1 January (so 27/09/2026 - 03/10/2026 is week 40) */
 function amzWeek(s){
-  const d=parse(s), sun=addDays(s,-d.getDay()), sat=addDays(sun,6), y=parse(sat).getFullYear();
-  const j1=new Date(y,0,1), w1=addDays(ymd(j1),-j1.getDay());
+  const d=parse(s), sun=addDays(s,-d.getDay()), sat=addDays(sun,6), y=parse(addDays(sun,4)).getFullYear();
+  const j1=new Date(y,0,3), w1=addDays(ymd(j1),-j1.getDay());
   const n=Math.round((parse(sun)-parse(w1))/604800000)+1;
   return {n,start:sun,end:sat,days:Array.from({length:7},(_,i)=>addDays(sun,i))};
 }
@@ -2095,7 +2095,7 @@ function start(){scan();mo.observe(document.body,{childList:true,subtree:true})}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();</script>
 <style id="wlWkPillCss">.wl-wkpill{position:absolute;top:8px;right:8px;z-index:3;background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7C3AED) 70%,#000),var(--accent,#7C3AED));color:#fff;border-radius:4px;padding:4.5px 8.1px;font:800 9px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 3px 8px -4px rgba(0,0,0,.45);pointer-events:none}.wp-top,.h4-head{position:relative}</style>
-<script id="wlWkPillJs">/*WL-WKPILL*/(function(){function wk(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),sun=new Date(t);sun.setDate(t.getDate()-t.getDay());var sat=new Date(sun);sat.setDate(sun.getDate()+6);var j=new Date(sat.getFullYear(),0,1),w1=new Date(j);w1.setDate(j.getDate()-j.getDay());return Math.round((sun-w1)/604800000)+1}
+<script id="wlWkPillJs">/*WL-WKPILL*/(function(){function wk(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),sun=new Date(t);sun.setDate(t.getDate()-t.getDay());var sat=new Date(sun);sat.setDate(sun.getDate()+4);var j=new Date(sat.getFullYear(),0,3),w1=new Date(j);w1.setDate(j.getDate()-j.getDay());return Math.round((sun-w1)/604800000)+1}
 function put(){var h=document.querySelector('.wp-hero,.hero4');if(!h)return;var t=h.querySelector('.wp-top,.h4-head')||h;if(t.querySelector('.wl-wkpill'))return;if(t===h&&getComputedStyle(h).position==='static')h.style.position='relative';var p=document.createElement('span');p.className='wl-wkpill';p.textContent='Week '+wk();t.appendChild(p)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();</script>
 <style id="wlToastCaps">.toast{text-transform:uppercase!important;letter-spacing:.03em}</style><script>/*WL-SHOT*/(function(){

@@ -909,7 +909,7 @@ new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data
 <style id="allday">.tmw{position:relative;display:block;min-width:0;width:100%}.tmw>input[type=time]{width:100%;box-sizing:border-box;padding-right:88px!important}.tmw.ad>input[type=time]{color:transparent}.tmw .adb{all:unset;box-sizing:border-box;position:absolute;right:36px;top:50%;transform:translateY(-50%);height:24px;padding:0 9px;border-radius:4px;border:1px solid var(--line,#CBD2DF);background:transparent;color:var(--mute,#64748B);font:700 9.5px/22px Inter,system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;white-space:nowrap}.tmw .adb:hover{border-color:var(--accent);color:var(--accent)}.tmw.ad .adb{background:var(--accent);border-color:var(--accent);color:#fff}.tmw.ad>input[type=time]::-webkit-datetime-edit{opacity:0}:root:root .cb2 .bk-r3{grid-template-columns:2.2fr 1fr 1fr}.tmw>input[type=time]{position:relative}.tmw>input[type=time]::-webkit-calendar-picker-indicator{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0;padding:0}</style>
 
 <style id="wlWkPillCss">.wl-wkpill{position:absolute;top:8px;right:8px;z-index:3;background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7C3AED) 70%,#000),var(--accent,#7C3AED));color:#fff;border-radius:4px;padding:4.5px 8.1px;font:800 9px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 3px 8px -4px rgba(0,0,0,.45);pointer-events:none}.wp-top,.h4-head{position:relative}</style>
-<script id="wlWkPillJs">/*WL-WKPILL*/(function(){function wk(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),sun=new Date(t);sun.setDate(t.getDate()-t.getDay());var sat=new Date(sun);sat.setDate(sun.getDate()+6);var j=new Date(sat.getFullYear(),0,1),w1=new Date(j);w1.setDate(j.getDate()-j.getDay());return Math.round((sun-w1)/604800000)+1}
+<script id="wlWkPillJs">/*WL-WKPILL*/(function(){function wk(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),sun=new Date(t);sun.setDate(t.getDate()-t.getDay());var sat=new Date(sun);sat.setDate(sun.getDate()+4);var j=new Date(sat.getFullYear(),0,3),w1=new Date(j);w1.setDate(j.getDate()-j.getDay());return Math.round((sun-w1)/604800000)+1}
 function put(){var h=document.querySelector('.wp-hero,.hero4');if(!h)return;var t=h.querySelector('.wp-top,.h4-head')||h;if(t.querySelector('.wl-wkpill'))return;if(t===h&&getComputedStyle(h).position==='static')h.style.position='relative';var p=document.createElement('span');p.className='wl-wkpill';p.textContent='Week '+wk();t.appendChild(p)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();</script>
 <style id="wlToastCaps">.toast{text-transform:uppercase!important;letter-spacing:.03em}</style><script>/*WL-SHOT*/(function(){
@@ -3184,6 +3184,20 @@ body.side-wk .vb-cols{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dc-gen>.sec-b:has(.gb-h:not(.op)){background:linear-gradient(rgb(220,223,229),rgb(220,223,229)) top/100% calc(100% - 40px) no-repeat,#1E2023!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dc-gen .gb-h:not(.op){background:#1E2023!important;border-radius:0!important}
 :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dc-gen .gb-h:not(.op):hover{background:#26282c!important}
+.dc-imp{box-sizing:border-box;width:100%;height:48px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;border:2px solid var(--accent,#A855F7);background:linear-gradient(160deg,#1e2023,#3d4047);color:#fff;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.12em;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.dc-imp:hover{background:#2a2c31;color:var(--accent,#A855F7)}.dc-imp:active{transform:scale(.98)}
+.dc-imp:focus-within{outline:2px solid var(--accent,#A855F7);outline-offset:2px}
+.dc-imp{position:relative;overflow:hidden}.dc-imp .ii{display:grid;place-items:center}.dc-imp .it{display:flex;flex-direction:column;align-items:center;position:relative}.dc-imp .it b{font:inherit;letter-spacing:inherit}.dc-imp .it small,.dc-imp .ia{display:none}
+.dc-imp>*{position:relative;z-index:1}
+/* Import button: style 6 (two lines) + hover 7 (arrow slides in) */
+:root:root:root .dc-imp{height:60px;background:#1e2023;border:0;justify-content:flex-start;padding:0 16px;gap:14px;transition:background-color .18s ease-out,color .18s ease-out}
+:root:root:root .dc-imp:hover{background:#1e2023;color:#fff}
+:root:root:root .dc-imp .it{align-items:flex-start;gap:3px}
+:root:root:root .dc-imp .it small{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:0;color:#9a9aa2;text-transform:none}
+:root:root:root .dc-imp .ii{width:40px;height:40px;border-radius:4px;border:2px solid var(--accent,#A855F7);color:var(--accent,#A855F7);box-sizing:border-box}
+:root:root:root .dc-imp .ia{display:block;position:absolute;right:16px;opacity:0;font-size:20px;color:var(--accent,#A855F7);transition:transform .2s ease-out,opacity .2s ease-out}
+:root:root:root .dc-imp:hover .ia{opacity:1;transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.dc-imp,.dc-imp .ia{transition:none!important}}
 </style>
 <script id="CALCJS">if(!window.CARD_OPT)window.CARD_OPT=2;if(!window.H2)window.H2=5;if(!window.BT)window.BT=9;if(!window.FT)window.FT=6;if(!window.EA)window.EA=20;if(!window.GT)window.GT=2;if(!window.GF)window.GF=1;
 /* ===== Warrior Hub · Calculators (DCR) — runs entirely in the page ===== */
@@ -3193,7 +3207,7 @@ function isoOf(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.get
 function parseIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function sunOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-x.getDay());return x}
 function plusDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
-function amzWk(sun){var sat=plusDays(sun,6),s1=sunOf(new Date(sat.getFullYear(),0,1));return Math.round((sun-s1)/604800000)+1}
+function amzWk(sun){var sat=plusDays(sun,4),s1=sunOf(new Date(sat.getFullYear(),0,3));return Math.round((sun-s1)/604800000)+1}
 /* `cur` and today() are shared with the Hub's "back to today" button */
 function today(){return isoOf(sunOf(new Date()))}
 var cur=today();
@@ -3256,7 +3270,8 @@ var CALC=(function(){
    '<div class="h4-foot"><span class="h4-st"><span><small>SCORECARD</small><b>—</b></span></span><span class="h4-best">0 EXEMPT</span></div>';
   var list=[['dcr','DCR CALCULATOR','calc','0/7',0],['pod','POD CALCULATOR','pod','SOON',0]];
   (function(){var st=$('stats'),cb=$('calcBtns');if(st&&!cb){cb=document.createElement('div');cb.id='calcBtns';st.parentNode.insertBefore(cb,st)}if(cb)cb.innerHTML=list.map(function(x){return '<div class="cb-row'+(active===x[0]?' on':'')+'" role="button" tabindex="0" data-calc="'+x[0]+'"><i>'+ico(x[2],18)+'</i><b>'+x[1]+'</b>'+(x[3]==='SOON'?'<em>SOON</em>':'')+'</div>'}).join('')})();
-  (function(){var bs=$('bySec'),st=$('stats');bs.style.display='';if(!$('wkHold')){bs.innerHTML='<div class="sb-h">Week overview</div><div class="sb-card wk-hold" id="wkHold"></div>'}if(st&&st.parentNode!==$('wkHold'))$('wkHold').appendChild(st)})();
+  (function(){var bs=$('bySec'),st=$('stats');bs.style.display='';if(!$('wkHold')){bs.innerHTML='<div class="sb-h">Week overview</div><div class="sb-card wk-hold" id="wkHold"></div>'}
+   if(!$('dcImp')){var ib=document.createElement('label');ib.className='dc-imp';ib.id='dcImp';ib.title='Import the Amazon delivery overview for this week';ib.innerHTML='<input type="file" id="dcImpF" accept=".csv,.xlsx,.xls,text/csv" hidden><span class="ii"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg></span><span class="it"><b>IMPORT DCR</b><small>Amazon delivery overview</small></span><span class="ia">›</span>';}if(st&&st.parentNode!==$('wkHold'))$('wkHold').appendChild(st);var wh=$('wkHold'),ib2=$('dcImp')||ib;if(wh&&ib2&&wh.lastElementChild!==ib2)wh.appendChild(ib2)})();
   $('week').innerHTML=weekStrip();fitWeeks();
   var fmt=function(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+' '+d.toLocaleDateString('en-GB',{month:'short'})};
   var h='<div class="col dc-col"><section class="sec open dc-sec dc-board"><div class="sec-h static"><span class="ic">'+ico('calc',20)+'</span><span class="nm">DCR CALCULATOR<small>Week '+wk+' · '+fmt(sun)+' to '+fmt(sat)+'</small></span><span class="cnt">WEEK '+wk+'</span></div><div class="sec-b vb">';
@@ -3492,6 +3507,39 @@ var CALC=(function(){
   var txt=$('dcEx').value;if(!dates.some(inWk)){cur=isoOf(sunOf(parseIso(dates[0])));load()}
   var s0=parseIso(cur),filled=0,total=0,skip=0;dates.forEach(function(k){if(!inWk(k)){skip+=res[k].n;return}var i=Math.round((parseIso(k)-s0)/86400000);W.days[i].ex=String(res[k].n);W.reasons[i]=res[k];filled++;total+=res[k].n});
   save();render();$('dcEx').value=txt;var m2=$('dcExMsg');m2.className='dc-msg ok';m2.textContent=total+' parcels across '+filled+(filled===1?' day':' days')+(skip?'. '+skip+' from another week left out.':'.');toast('Exempt parcels filled')}
+ /* ===== import Amazon delivery overview (this week only) ===== */
+ function pDate(v){if(v==null)return null;if(v instanceof Date&&!isNaN(v))return v;var t=String(v).trim();if(!t)return null;var m;
+  if(/^\d{5}(\.\d+)?$/.test(t)){var n=+t;if(n>40000&&n<60000)return new Date(Math.round((n-25569)*86400000)+new Date().getTimezoneOffset()*60000)}
+  if((m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return new Date(+m[1],m[2]-1,+m[3]);
+  if((m=t.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/))){var a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;return a>12?new Date(y,b-1,a):b>12?new Date(y,a-1,b):{amb:[new Date(y,b-1,a),new Date(y,a-1,b)]}}
+  var MO={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  var ny=function(mo,d,y){if(y)return new Date(+y,mo,+d);var ref=parseIso(cur),bst=null;[-1,0,1].forEach(function(k){var x=new Date(ref.getFullYear()+k,mo,+d);if(!bst||Math.abs(x-ref)<Math.abs(bst-ref))bst=x});return bst};
+  if((m=t.match(/(\d{1,2})(?:st|nd|rd|th)?[ \-]([A-Za-z]{3})[A-Za-z]*[ \-,]*(\d{4})?/))&&MO[m[2].toLowerCase()]!==undefined)return ny(MO[m[2].toLowerCase()],m[1],m[3]);
+  if((m=t.match(/([A-Za-z]{3,})[ \-](\d{1,2})(?:st|nd|rd|th)?,?[ \-]*(\d{4})?/))&&MO[m[1].slice(0,3).toLowerCase()]!==undefined)return ny(MO[m[1].slice(0,3).toLowerCase()],m[2],m[3]);
+  if((m=t.match(/[A-Za-z]+ ([A-Za-z]{3,})[ \-](\d{1,2})(?:st|nd|rd|th)?,?[ \-]*(\d{4})?/))&&MO[m[1].slice(0,3).toLowerCase()]!==undefined)return ny(MO[m[1].slice(0,3).toLowerCase()],m[2],m[3]);
+  return null}
+ function pNum(v,pct){if(v==null)return null;var t=String(v).replace(/[,\s]/g,'');if(!t||t==='-'||/n\/?a/i.test(t))return null;var hp=/%$/.test(t),n=parseFloat(t.replace('%',''));if(isNaN(n))return null;if(pct&&!hp&&n<=1)n*=100;return n}
+ function fixAmb(ds){/* dd/mm vs mm/dd: pick the reading where the dates run one day apart */var am=ds.filter(function(d){return d&&d.amb});if(!am.length)return ds;
+  var best=null;[0,1].forEach(function(k){var x=ds.map(function(d){return d&&d.amb?d.amb[k]:d}),v=x.filter(Boolean).map(function(d){return d.getTime()}).sort(),ok=0;for(var i=1;i<v.length;i++)if(Math.abs(v[i]-v[i-1]-86400000)<7200000)ok++;if(!best||ok>best.ok)best={ok:ok,x:x}});return best.x}
+ var RX_DSP=/(delivery\s*success|dcr|delivery\s*completion).*(dsp)|(dsp).*(delivery\s*success|dcr)/i,RX_DSP2=/delivery\s*success|^dcr\b|delivery\s*completion/i,RX_DISP=/dispatch/i;
+ function overview(R){/* layout A: dates across a header row, metrics down column A */
+  for(var h=0;h<Math.min(R.length,30);h++){var ds=fixAmb(R[h].map(pDate));if(ds.filter(function(d){return d instanceof Date}).length<2)continue;
+   var find=function(rx){for(var r=h+1;r<R.length;r++){var lab=R[r].slice(0,3).join(' ');if(rx.test(lab))return R[r]}return null},dr=find(RX_DSP)||find(RX_DSP2),pr=find(RX_DISP);if(!dr)continue;
+   return ds.map(function(d,c){return d instanceof Date?{d:d,dsp:pNum(dr[c],true),disp:pr?pNum(pr[c]):null}:null}).filter(Boolean)}
+  /* layout B: one row per day, metrics across the header */
+  for(h=0;h<Math.min(R.length,30);h++){var hd=R[h].map(function(x){return String(x||'')}),dc=hd.findIndex(function(x){return /date|day/i.test(x)}),pc=hd.findIndex(function(x){return RX_DSP.test(x)});if(pc<0)pc=hd.findIndex(function(x){return RX_DSP2.test(x)});
+   if(dc<0||pc<0)continue;var qc=hd.findIndex(function(x){return RX_DISP.test(x)}),rows=R.slice(h+1),dd=fixAmb(rows.map(function(r){return pDate(r[dc])}));
+   return rows.map(function(r,i){return dd[i] instanceof Date?{d:dd[i],dsp:pNum(r[pc],true),disp:qc>=0?pNum(r[qc]):null}:null}).filter(Boolean)}
+  return null}
+ function importOverview(file){readFile(file).then(function(R){var o=overview(R);
+   if(!o||!o.length){toast('Could not find the dates and Delivery Success % in that file');return}
+   var sun=parseIso(cur),used=[],skip=0,chg=0,pend2=[];
+   o.forEach(function(x){var i=Math.round((new Date(x.d.getFullYear(),x.d.getMonth(),x.d.getDate())-sun)/86400000);if(i<0||i>6){skip++;return}
+    if(!x.disp||!x.dsp){pend2.push(DAYS[i].slice(0,3));return}var d=W.days[i],b=d.dsp+'|'+d.disp;if(x.dsp!=null)d.dsp=String(+x.dsp.toFixed(2));if(x.disp!=null)d.disp=String(Math.round(x.disp));if(x.dsp!=null||x.disp!=null){used.push(DAYS[i].slice(0,3));if(b!==d.dsp+'|'+d.disp)chg++}});
+   if(!used.length){toast(pend2.length?'No finished days yet for this week · '+pend2.join(', ')+' still shows 0% in the file':'That file has no days from this week'+(skip?' ('+skip+' day'+(skip===1?'':'s')+' from other weeks skipped)':''));return}
+   save();render();toast('Imported '+used.join(', ')+(chg?' · '+chg+' updated':' · no changes')+(pend2.length?' · '+pend2.join(', ')+' not finished yet':'')+(skip?' · '+skip+' day'+(skip===1?'':'s')+' from other weeks skipped':''))},
+  function(e){console.error(e);toast('Could not read that file')})}
+ document.addEventListener('change',function(e){if(e.target.id==='dcImpF'&&e.target.files[0]){importOverview(e.target.files[0]);e.target.value=''}});
  /* ===== exemption generator ===== */
  var gSel=null,gDate=null,gR=null,gOpen={};
  function tc(r){r=String(r||'').trim();if(!r)return 'No reason code';var t=r.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()}).replace(/\bOtp\b/,'OTP').replace(/ (Due|To|Of|For|And|At|By|In|On)\b/g,function(m){return m.toLowerCase()});return t}

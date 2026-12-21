@@ -2320,7 +2320,7 @@ function go(sec,silent){
 
 /* ---------- weekly counter (Amazon weeks run Sunday to Saturday, week 1 holds 1 January) ---------- */
 const wz=v=>String(v).padStart(2,'0'),wYmd=d=>d.getFullYear()+'-'+wz(d.getMonth()+1)+'-'+wz(d.getDate()),wParse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])},wAdd=(s,n)=>{const d=wParse(s);d.setDate(d.getDate()+n);return wYmd(d)};
-function amzWeek(s){const d=wParse(s),sun=wAdd(s,-d.getDay()),sat=wAdd(sun,6),y=wParse(sat).getFullYear(),j1=new Date(y,0,1),w1=wAdd(wYmd(j1),-j1.getDay());return{n:Math.round((wParse(sun)-wParse(w1))/604800000)+1,start:sun,end:sat}}
+function amzWeek(s){const d=wParse(s),sun=wAdd(s,-d.getDay()),sat=wAdd(sun,6),y=wParse(wAdd(sun,4)).getFullYear(),j1=new Date(y,0,3),w1=wAdd(wYmd(j1),-j1.getDay());return{n:Math.round((wParse(sun)-wParse(w1))/604800000)+1,start:sun,end:sat}}
 const wDM=s=>wz(wParse(s).getDate())+'/'+wz(wParse(s).getMonth()+1);
 function wFromReport(ds){const m=String(ds||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(!m)return'';let y=+m[3];if(y<100)y+=2000;return y+'-'+wz(m[2])+'-'+wz(m[1])}
 const wLong=s=>{const d=wParse(s),n=d.getDate(),o=(n%10===1&&n!==11)?'st':(n%10===2&&n!==12)?'nd':(n%10===3&&n!==13)?'rd':'th';return d.toLocaleDateString('en-GB',{weekday:'long'})+' '+n+o+' '+d.toLocaleDateString('en-GB',{month:'long'})};
