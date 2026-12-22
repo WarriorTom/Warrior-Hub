@@ -209,6 +209,9 @@ background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 70%,
 /* toast */
 .toast{position:fixed;left:16px;right:16px;max-width:488px;margin:0 auto;top:calc(var(--top) + 10px);z-index:60;background:#1C1C1E;box-shadow:0 0 0 1px rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:14.5px;transform:translateY(-20px);opacity:0;pointer-events:none;transition:all .22s}.toast.on{transform:none;opacity:1;pointer-events:auto}.toast span{flex:1}.toast button{color:#B6F0C8;font-weight:800;letter-spacing:.04em;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lostb{width:100%;height:44px;border-radius:14px;margin-top:10px;background:var(--fill);color:var(--redt);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px}.lostb:active{transform:scale(.98)}
+.lostq{margin-top:10px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--alertbg);border:1px solid var(--alertbd)}.lostq span{flex:1;font-size:14px;font-weight:600;color:var(--redt)}.lostq button{height:36px;padding:0 12px;border-radius:10px;font-weight:700;font-size:14px;background:var(--fill)}.lostq #mLy{background:var(--red);color:#fff}
+.lostn{margin:12px 2px 0;font-size:14px;color:var(--sub,#8E8E93);text-align:center}
 </style></head>
 <body>
 <div id="app"></div><div class="toast" id="toast"></div>
@@ -434,7 +437,7 @@ function ico(n,s,w){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBo
 function allCards(){return Object.keys(S.cards).map(function(k){return S.cards[k]})}
 function allLoans(){return Object.keys(S.loans).map(function(k){return S.loans[k]})}
 function openLoan(c){return allLoans().filter(function(l){return l.cardId===c.id&&l.status==='out'}).sort(function(a,b){return a.date<b.date?1:-1})[0]||null}
-function stateOf(c){if(c&&c.manager)return{k:'mgr'};var l=openLoan(c);if(!l)return{k:'in'};return{k:l.date<today()?'over':'out',loan:l}}
+function stateOf(c){if(c&&c.manager)return{k:'mgr'};if(c&&c.lost)return{k:'lost',lost:c.lost};var l=openLoan(c);if(!l)return{k:'in'};return{k:l.date<today()?'over':'out',loan:l}}
 function isAdmin(){return S.lead&&(S.lead.role==='admin'||S.lead.role==='owner')}function isOwner(){return S.lead&&S.lead.role==='owner'}function bigR(r){return r==='admin'||r==='owner'}function isStaff(){return S.lead&&(isAdmin()||S.lead.role==='manager')}
 var ROLES={owner:'Owner',admin:'Admin',manager:'Manager',lead:'Lead driver'};
 function sites(){if(!S.lead)return [];if(!isAdmin())return S.lead.sites;var o=[];['DLS4','HSA7','JOYL','JOYM'].concat(Object.keys(SITEX)).concat(allCards().map(function(c){return c.site})).forEach(function(x){if(x&&o.indexOf(x)<0&&allCards().some(function(c){return c.site===x}))o.push(x)});return o}
@@ -445,9 +448,9 @@ function hhmm(l){return String(l.created||'').slice(11,16)}
 function daysSince(d){var a=new Date(d+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.max(1,Math.round((b-a)/864e5))}
 function since(l){var t=hhmm(l);if(!t)return '';var p=t.split(':'),d=new Date();var m=(d.getHours()*60+d.getMinutes())-(+p[0]*60+ +p[1]);if(m<0)m=0;return m<60?m+'m':Math.floor(m/60)+'h '+(m%60)+'m'}
 function stKey(c){return stateOf(c).k}
-function pill(k){var m={in:['Ready','var(--green)','var(--greent)'],out:['Out','var(--amber)','var(--ambert)'],over:['Missing','var(--red)','var(--redt)'],mgr:['Manager','#D4A017','#9A6F00']}[k];return '<span class="sp" style="color:'+m[2]+'"><i style="background:'+m[1]+'"></i>'+m[0]+'</span>'}
+function pill(k){var m={in:['Ready','var(--green)','var(--greent)'],out:['Out','var(--amber)','var(--ambert)'],over:['Missing','var(--red)','var(--redt)'],lost:['Missing','var(--red)','var(--redt)'],mgr:['Manager','#D4A017','#9A6F00']}[k];return '<span class="sp" style="color:'+m[2]+'"><i style="background:'+m[1]+'"></i>'+m[0]+'</span>'}
 function stPill(c){return pill(stKey(c))}
-function capPill(c){var k=stKey(c),m={in:['Ready','#34C759','#1F9E45'],out:['Out','#FF9500','#C77700'],over:['Missing','#FF3B30','#D70015'],mgr:[]}[k];if(k==='mgr')return '<span class="cap"><b>'+esc(c.site)+'</b></span>';return '<span class="cap"><b>'+esc(c.site)+'</b><u></u><em style="color:'+m[2]+'"><i style="background:'+m[1]+'"></i>'+esc(m[0])+'</em></span>'}
+function capPill(c){var k=stKey(c),m={in:['Ready','#34C759','#1F9E45'],out:['Out','#FF9500','#C77700'],over:['Missing','#FF3B30','#D70015'],lost:['Missing','#FF3B30','#D70015'],mgr:[]}[k];if(k==='mgr')return '<span class="cap"><b>'+esc(c.site)+'</b></span>';return '<span class="cap"><b>'+esc(c.site)+'</b><u></u><em style="color:'+m[2]+'"><i style="background:'+m[1]+'"></i>'+esc(m[0])+'</em></span>'}
 function peekPill(c){return pill(stKey(c))}
 function cardArt(c,peek){var t=typeOf(c);return '<div class="fc '+tyCls(t)+(peek?' pk':'')+'"'+tySty(t)+'><div class="fct">'+(peek===true&&!c.manager?'<span class="pno">'+esc(cardNo(c))+'</span>':'')+'<span class="wm"><b>'+esc(tyName(t).toUpperCase())+'</b><i>FUEL CARD</i></span><span class="fsp">'+(peek?capPill(c):'<span class="sitec">'+esc(c.site)+'</span>')+'</span></div><div class="chipg"></div><div class="fcb"><div>'+(c.manager?'<small>MANAGER</small><b class="mgn">'+esc(String(c.manager).split(' ')[0].toUpperCase())+'</b>':'<small>CARD</small><b>'+esc(cardNo(c))+'</b>')+'</div><div class="r"><small>WARRIOR LOGISTICS</small><b>•••• '+esc(last4(c))+'</b></div></div></div>'}
 var AVC=['#E0701A','#2D6CDF','#16A34A','#8E3FE0','#D63B3B','#0891B2','#CA8A04','#DB2777'];
@@ -470,17 +473,19 @@ function homeView(){var cs=visCards();if(S.selId&&!cs.some(function(c){return c.
  return h+'</div>'+sheetView()}
 function sheetView(){var c=S.cards[S.selId];if(!c)return '';var st=stateOf(c),l=st.loan,h='';if(st.k==='mgr')return mgrSheet(c);
  h+='<div class="dim'+(S.exp?' on':'')+'" id="dim"></div><div class="sheet" id="sh"><div class="grab" id="gr"></div>';
- h+='<div class="mrow"><div class="mth">'+cardArt(c)+'</div><div class="mi"><b>Card '+esc(cardNo(c))+'</b><small>'+(st.k==='in'?'On the shelf · '+esc(c.site):esc(l.driver)+' · '+(st.k==='over'?daysSince(l.date)+(daysSince(l.date)>1?' days':' day')+' since '+dmy(l.date):'out '+since(l)))+'</small>'+stPill(c)+'</div></div>';
+ h+='<div class="mrow"><div class="mth">'+cardArt(c)+'</div><div class="mi"><b>Card '+esc(cardNo(c))+'</b><small>'+(st.k==='lost'?'Marked missing · '+dmy(st.lost.date):st.k==='in'?'On the shelf · '+esc(c.site):esc(l.driver)+' · '+(st.k==='over'?daysSince(l.date)+(daysSince(l.date)>1?' days':' day')+' since '+dmy(l.date):'out '+since(l)))+'</small>'+stPill(c)+'</div></div>';
  if(st.k==='over')h+=S.exp?'<div class="alert">'+'<span style="color:var(--red)">'+ico('warn',22)+'</span><div><b>Not back for '+daysSince(l.date)+(daysSince(l.date)>1?' days':' day')+'</b><small>'+esc(l.driver)+' took it on '+dmy(l.date)+(hhmm(l)?' at '+hhmm(l):'')+'</small></div></div>':'';
- if(st.k==='in'){
+ if(st.k==='lost'){var ld=st.lost.date===today()?0:Math.round((new Date(today())-new Date(st.lost.date))/864e5);h+='<div class="alert"><span style="color:var(--red)">'+ico('warn',22)+'</span><div><b>Card '+esc(cardNo(c))+' is missing</b><small>Marked by '+esc(st.lost.by||'—')+' on '+dmy(st.lost.date)+(st.lost.at?' at '+esc(st.lost.at):'')+(ld>0?' · '+ld+(ld>1?' days':' day')+' ago':'')+'</small></div></div>';
+  h+=isStaff()?'<button class="pb" id="fB" style="background:var(--green)">'+ico('check',19,2.6)+'Found it – back on the shelf</button>':'<p class="lostn">Ask a manager to clear it when it turns up.</p>'}
+ else if(st.k==='in'){
   if(S.exp){var q=S.drv.trim().toLowerCase(),rs=recentDrivers(),sug=(q?rs.filter(function(x){return x.n.toLowerCase().indexOf(q)>=0}):rs).slice(0,q?3:4);
    h+='<label class="fld">'+ico('user',18)+'<input id="gD" autocomplete="off" autocapitalize="words" placeholder="Driver name" value="'+esc(S.drv)+'"></label>';
    if(sug.length)h+='<div class="sug">'+sug.map(function(x,i){var cc=S.cards[x.c];var last=x.t&&x.t.slice(0,10)===today()?'today':(x.t?dmy(x.t.slice(0,10)):'');return '<button data-d="'+esc(x.n)+'" class="'+(q&&i===0?'on':'')+'">'+avatar(x.n)+'<b>'+esc(x.n)+'</b>'+(cc?'<em>Card '+esc(cardNo(cc))+(last?' · '+last:'')+'</em>':'')+'</button>'}).join('')+'</div>';
    var nm=S.drv.trim();h+='<button class="pb" id="gB"'+(nm?'':' disabled')+'>'+ico('send',18)+'Hand out Card '+esc(cardNo(c))+'</button>'}
-  else h+='<button class="pb" id="gO">'+ico('send',18)+'Hand out Card '+esc(cardNo(c))+'</button>'}
+  else{h+='<button class="pb" id="gO">'+ico('send',18)+'Hand out Card '+esc(cardNo(c))+'</button>';if(isStaff())h+=S.lostAsk===c.id?'<div class="lostq"><span>Mark Card '+esc(cardNo(c))+' as missing?</span><button id="mLn">Cancel</button><button id="mLy">Yes, it\'s missing</button></div>':'<button class="lostb" id="mL">'+ico('warn',17)+'Mark as missing</button>'}}
  else h+='<button class="pb" id="rB">'+ico('check',19,2.6)+'Mark returned</button>';
  if(S.exp){h+='<div class="pinb"><div><small>PIN</small><b>'+(S.pin?esc(c.pin||'—'):'••••')+'</b></div><button class="pill2" id="pS">'+ico('eye',17)+(S.pin?'Hide':'Show')+'</button><button class="pill2" id="pC">'+ico('copy',17)+'Copy</button></div>';
-  if(st.k!=='in')h+='<div class="b2"><button id="rM">'+ico('bell',18)+'Send reminder</button></div>';
+  if(st.k!=='in'&&st.k!=='lost')h+='<div class="b2"><button id="rM">'+ico('bell',18)+'Send reminder</button></div>';
   h+='<div class="lbl" style="margin-bottom:0">HISTORY</div>'+histHtml(c);if(isStaff())h+='<div class="b2"><button id="cEd">'+ico('card',18)+'Edit card</button><button id="cDel" style="color:var(--red)">'+ico('x',18)+'Delete card</button></div>';h+='<span class="hint" id="cl">Close</span>'}
  else h+='<span class="hint" id="ex">Swipe up for PIN and history</span>';
  return h+'</div>'}
@@ -500,7 +505,7 @@ function histHtml(c){if(S.histFor!==c.id||!S.hist)return '<div class="hist" styl
 function last7(){var o=[],d=new Date();for(var i=0;i<7;i++){o.push(iso(d));d.setDate(d.getDate()-1)}return o}
 function dayLabel(d){var l=last7();if(d===l[0])return 'TODAY';if(d===l[1])return 'YESTERDAY';return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).toUpperCase()}
 function todayView(){var t=today(),ss=S.tsite==='ALL'?sites():[S.tsite],ev=[],out=0,ret=0,miss=[];
- allCards().forEach(function(c){if(ss.indexOf(c.site)<0||c.manager)return;var st=stateOf(c);if(st.k==='out')out++;if(st.k==='over')miss.push(c)});
+ allCards().forEach(function(c){if(ss.indexOf(c.site)<0||c.manager)return;var st=stateOf(c);if(st.k==='out')out++;if(st.k==='over'||st.k==='lost')miss.push(c)});
  var rng=S.hr||'t',days=last7().slice(0,rng==='t'?1:rng==='y'?2:7);if(rng==='y')days=days.slice(1);
  allLoans().forEach(function(l){if(ss.indexOf(l.site)<0)return;if(days.indexOf(l.date)>=0)ev.push({d:l.date,t:hhmm(l)||'--:--',k:'g',l:l});if(l.returnedAt&&days.indexOf(l.returnedDate)>=0)ev.push({d:l.returnedDate,t:l.returnedAt,k:'r',l:l});if(l.returnedDate===t&&l.returnedAt)ret++});
  ev.sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?1:-1});
@@ -515,7 +520,7 @@ function todayView(){var t=today(),ss=S.tsite==='ALL'?sites():[S.tsite],ev=[],ou
  dl.forEach(function(d){h+='<div class="lbl">'+dayLabel(d)+' · '+gd[d].length+'</div><div class="grp">'+gd[d].map(row).join('')+'</div>'});
  if(0)
  h+='<div class="grp">'+(ev.length?ev.map(function(e){var c=S.cards[e.l.cardId];return '<button class="tr" data-go="'+esc(e.l.cardId)+'"><div class="mth">'+(c?cardArt(c):'')+'</div><div class="mi"><b>'+(c?'Card '+esc(cardNo(c)):'Card')+'</b><small>'+(e.k==='g'?'Given to ':'Returned by ')+esc(e.l.driver)+'</small></div><span class="tt" style="color:'+(e.k==='g'?'var(--ambert)':'var(--greent)')+'">'+esc(e.t)+'</span></button>'}).join(''):'<div class="empty" style="padding:28px 10px">Nothing logged yet today</div>')+'</div>';
- miss.forEach(function(c){var l=stateOf(c).loan;h+='<button class="miss" data-go="'+esc(c.id)+'"><span style="color:var(--red)">'+ico('warn',22)+'</span><div><b>Card '+esc(cardNo(c))+' still missing</b><small>'+esc(l.driver)+' · '+daysSince(l.date)+(daysSince(l.date)>1?' days':' day')+' · '+esc(c.site)+'</small></div><span style="color:#C7C7CC">'+ico('chev',18)+'</span></button>'});
+ miss.forEach(function(c){var st2=stateOf(c),l=st2.loan,lo=st2.lost;h+='<button class="miss" data-go="'+esc(c.id)+'"><span style="color:var(--red)">'+ico('warn',22)+'</span><div><b>Card '+esc(cardNo(c))+(lo?' marked missing':' still missing')+'</b><small>'+(lo?'By '+esc(lo.by||'—')+' · '+dmy(lo.date):esc(l.driver)+' · '+daysSince(l.date)+(daysSince(l.date)>1?' days':' day'))+' · '+esc(c.site)+'</small></div><span style="color:#C7C7CC">'+ico('chev',18)+'</span></button>'});
  return h+'</div>'}
 function mItem(id,ic,t,v){return '<button class="mit" id="'+id+'">'+ico(ic,20)+'<span>'+t+'</span><em>'+esc(v)+'</em>'+ico('chev',15,2.4)+'</button>'}
 function menuView(){if(!S.menu)return '';var adm=isStaff();return '<div class="dim on" id="mdim"></div><div class="sheet" id="msh"><div class="grab"></div>'+(S.confirmOut?'<b style="display:block;font-size:20px;margin:2px 0 6px">Sign out?</b><p style="color:var(--mut);font-size:14.5px">You\'ll need your email and PIN to sign back in.</p><button class="pb" id="mOk" style="background:var(--red);box-shadow:none">Sign out</button><button class="hint" id="mNo" style="font-size:15px;color:var(--acc)">Cancel</button>':
@@ -711,7 +716,7 @@ function nextNo(x){var u={};allCards().forEach(function(c){if(c.site===x&&!c.man
 function kDup(){var e=CF;if(!e||!e.site||e.mgr)return '';var n=+digits(e.no);if(!n)return '';var d=allCards().some(function(c){return !c.manager&&c.site===e.site&&+c.no===n&&c.id!==e.id});return d?'Card '+pad(n)+' already exists at '+e.site+'. Next free is '+nextNo(e.site)+'.':''}
 function autoNo(){if(CF&&!CF.id&&CF.site&&(CF.noAuto||!digits(CF.no))){CF.no=String(nextNo(CF.site));CF.noAuto=true}}
 function kSum(){var e=CF;if(!e)return '';var no=digits(e.no),fake={manager:e.mgr?(String(e.manager||'').trim()||'Manager'):'',site:e.site||'',no:no||'0',number:digits(e.number)||'0000',type:e.type},nm='Card '+(no?pad(+no):'—');
- if(e.mgr)return '<div class="kth">'+cardArt(fake)+'</div><p>'+esc(tyName(e.type))+' manager card'+(e.site?' at '+esc(e.site):'')+'<br>kept by <b style="color:#9A6F00">'+esc(String(e.manager||'').trim()||'—')+'</b></p>';var st=e.id&&S.cards[e.id]?stKey(S.cards[e.id]):'in',lab={in:['Ready','var(--greent)'],out:['Out','var(--ambert)'],over:['Missing','var(--redt)'],mgr:['Manager','#9A6F00']}[st];
+ if(e.mgr)return '<div class="kth">'+cardArt(fake)+'</div><p>'+esc(tyName(e.type))+' manager card'+(e.site?' at '+esc(e.site):'')+'<br>kept by <b style="color:#9A6F00">'+esc(String(e.manager||'').trim()||'—')+'</b></p>';var st=e.id&&S.cards[e.id]?stKey(S.cards[e.id]):'in',lab={in:['Ready','var(--greent)'],out:['Out','var(--ambert)'],over:['Missing','var(--redt)'],lost:['Missing','var(--redt)'],mgr:['Manager','#9A6F00']}[st];
  return '<div class="kth">'+cardArt(fake)+'</div><p>'+esc(tyName(e.type))+' '+nm+(e.site?' at '+esc(e.site):'')+'<br>'+(e.id?'is currently':'will be added as')+' <b style="color:'+lab[1]+'">'+lab[0]+'</b></p>'}
 function openCard(c){S.menu=false;CF=c?{id:c.id,site:c.site,no:c.no||'',number:c.number||'',pin:c.pin||'',type:typeOf(c),mgr:!!c.manager,manager:c.manager||''}:{site:S.site!=='ALL'?S.site:(sites()[0]||''),no:'',number:'',pin:'',type:'SHELL'};if(!c&&CF.site)CF.type=siteType(CF.site);if(!c)autoNo();if(!CF.site)CF.open='s';NT=null;S.exp=false;render()}
 function wireCard(){if(!CF)return;var keep=function(){['kNo','kNum','kPin','kMgN'].forEach(function(id){var x=$('#'+id);if(x)CF[{kNo:'no',kNum:'number',kPin:'pin',kMgN:'manager'}[id]]=x.value})};
@@ -765,6 +770,9 @@ function wire(){
  on('gO',function(){S.mode='give';setExp(true)});
  var gd=$('#gD');if(gd){gd.oninput=function(){S.drv=gd.value;render()};gd.onkeydown=function(e){if(e.key==='Enter'){var s=document.querySelector('.sug button.on');if(s&&s.dataset.d.toLowerCase()!==S.drv.trim().toLowerCase()){S.drv=s.dataset.d;render();return}give()}}}
  on('gB',give);on('rB',ret);
+ on('mL',function(){S.lostAsk=S.selId;render()});on('mLn',function(){S.lostAsk=null;render()});
+ on('mLy',function(){var c=S.cards[S.selId];if(!c)return;if(stateOf(c).k!=='in'){toast('That card is out');S.lostAsk=null;render();return}var n=Object.assign({},c,{lost:{by:S.lead.name,date:today(),at:stamp()}});S.lostAsk=null;S.exp=false;S.mode=null;S.cards[c.id]=n;render();Store.saveCard(n).then(function(){toast('Card '+cardNo(c)+' marked missing')},function(e){console.error(e);S.cards[c.id]=c;render();toast('Could not save. Check your connection.')})});
+ on('fB',function(){var c=S.cards[S.selId];if(!c)return;var n=Object.assign({},c);delete n.lost;S.exp=false;S.mode=null;S.cards[c.id]=n;render();Store.saveCard(n).then(function(){toast('Card '+cardNo(c)+' is back on the shelf')},function(e){console.error(e);S.cards[c.id]=c;render();toast('Could not save. Check your connection.')})});
  on('pS',function(){S.pin=!S.pin;render()});
  on('pC',function(){var c=S.cards[S.selId],v=c&&c.pin||'';(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('PIN copied')},function(){S.pin=true;render();toast('Copy not available - PIN shown')})});
  on('rM',function(){var c=S.cards[S.selId],st=stateOf(c),l=st.loan;if(!l)return;var fn=String(l.driver||'').split(' ')[0],me=String(S.lead.name||'').split(' ')[0];
