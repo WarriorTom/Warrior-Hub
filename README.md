@@ -1,6 +1,6 @@
 # Warrior Hub
 
-Desktop web tools for the Warrior Logistics management team (DLS4 / HSA7 / DXFL / JOYL).
+Desktop web tools for the Warrior Logistics management team (DLS4 / HSA7 / JOYL / JOYM).
 
 | Page | File |
 |---|---|

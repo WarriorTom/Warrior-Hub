@@ -803,7 +803,7 @@ html,body{overflow-x:hidden!important}
           
           <div class="h4-tt"><small>WARRIOR LOGISTICS</small><h1>DAILY TASKS</h1></div>
         </div>
-        <div class="h4-sites">DLS4 · HSA7 · DXFL · JOYL</div>
+        <div class="h4-sites">DLS4 · HSA7 · JOYL · JOYM</div>
       </div>
       <div class="h4-body">
         <div class="sb-date">
@@ -855,7 +855,10 @@ html,body{overflow-x:hidden!important}
 // Leave apiKey empty and the page runs in "Local only" mode (this browser only).
 const FIREBASE_CONFIG = window.WL_FB_CONFIG;
 
-const SITES = ['DLS4','HSA7','DXFL','JOYL'];
+const SITES = ['DLS4','HSA7','JOYL','JOYM'];
+// JOYM (Joy Manchester) replaced DXFL on this day. Earlier days are scored without it, so past percentages and streaks stay right.
+const JOYM_FROM = '2026-12-30';
+const sitesOn = d => d<JOYM_FROM ? SITES.filter(x=>x!=='JOYM') : SITES.slice();
 // Team members shown in the "On duty" and "Signed in as" dropdowns. Add new names here.
 function dnm(n,o,slots){var p=n.split(' '),f=p[0];var d=slots.some(function(x){var v=o[x[0]];return v&&v!==n&&v.split(' ')[0]===f});return d&&p[1]?f+' '+p[1].charAt(0):f}
 const TEAM = ['Tom Jackson','Andy Hattersley','Jordan Arnold','Jordan Fullbrook','Samad Akram'];
@@ -880,8 +883,8 @@ const OLD = '2000-01-01';
 // 4th arg 'count' = the task asks for a number (e.g. how many done) instead of a simple tick
 const T = (id,label,sites=[],type) => ({id,label,sites,addedOn:OLD,...(type?{type}:{})});
 const ALL4 = SITES.slice();
-const DEFAULT_LAYOUT = { v:17, sections:[
-  { id:'morning', name:'DISPATCH', icon:'sun', sub:'Wave plans, routes and day -1 reports before drivers go out', groups:[
+const DEFAULT_LAYOUT = { v:18, sections:[
+  { id:'morning', name:'MORNING SHIFT', icon:'sun', sub:'Wave plans, routes and day -1 reports before drivers go out', groups:[
     { id:'g_morning', name:null, tasks:[
       T('send_wave','Send wave plan',ALL4),
       T('timeslots','Timeslots',['HSA7']),
@@ -892,7 +895,6 @@ const DEFAULT_LAYOUT = { v:17, sections:[
       T('hours_d1','Working hours day -1',['DLS4','HSA7']),
       T('kin_d1','Kinesis report day -1',ALL4),
       T('nd_d1','Netradyne report day -1',['DLS4']),
-      T('ev_charge','EV charge check',['DLS4']),
       T('van_walk','Van walk around',['DLS4','HSA7']),
       T('servicing','Servicing',['DLS4','HSA7']),
       T('esc_check','Escalation check',['DLS4','HSA7']),
@@ -901,15 +903,15 @@ const DEFAULT_LAYOUT = { v:17, sections:[
       T('sd_att','Same day attendance',['DLS4']),
       T('sd_att_closed','Same day attendance closed',['DLS4']),
       T('assign_hv','Assign high values',['DLS4']),
-      T('assign_coll','Assign collections',['DLS4']) ]} ]},
-  { id:'afternoon', name:'COMPLIANCE & ADMIN', icon:'truck', sub:'Driver checks, damages, holidays and next-day prep', groups:[
-    { id:'g_afternoon', name:null, tasks:[
+      T('assign_coll','Assign collections',['DLS4']),
       T('ndnr_clear',"Clear NDNR's",['DLS4']),
+      T('holidays','Input holidays',ALL4) ]} ]},
+  { id:'afternoon', name:'COMPLIANCE & ADMIN', icon:'truck', sub:'Driver checks, damages and next-day prep', groups:[
+    { id:'g_afternoon', name:null, tasks:[
       T('dnr_aft','DNR investigations',['DLS4','HSA7']),
       T('dvla','DVLA checks',ALL4),
       T('rtw','RTW checks',ALL4),
-      T('damages','Process damages',ALL4),
-      T('holidays','Input holidays',ALL4) ]} ]},
+      T('damages','Process damages',ALL4) ]} ]},
   { id:'deployment', name:'NEXT DAY DEPLOYMENT', icon:'truck', sub:'Van list and vehicle deployment for tomorrow', groups:[
     { id:'g_deploy', name:null, tasks:[
       T('next_day_aft','Next day plans',ALL4),
@@ -1048,12 +1050,12 @@ function extrasFor(date){
   return Object.values(extras).filter(e => e.date===date || (e.rollover && e.date<date && (!e.doneDate || date<=e.doneDate)))
     .sort((a,b)=>(a.created||'').localeCompare(b.created||''));
 }
-function effSites(s,t){ if(t.sites&&t.sites.length) return t.sites; return secAllTeam(s)?SITES.slice():[]; }
+function effSites(s,t,d){ const a=sitesOn(d||cur); if(t.sites&&t.sites.length) return t.sites.filter(x=>a.includes(x)); return secAllTeam(s)?a:[]; }
 function boxesFor(date){
   const out=[];
   layout.sections.forEach(s=>s.groups.forEach(g=>g.tasks.forEach(t=>{
     if(!secOn(s,date) || (t.addedOn||OLD)>date || !tOn(t,date)) return;
-    const es=effSites(s,t);
+    const es=effSites(s,t,date); if((t.sites||[]).length&&!es.length) return;
     if(es.length) es.forEach(site=>out.push({k:t.id+'__'+site,sec:s.id,grp:g.id,task:t,site}));
     else out.push({k:t.id,sec:s.id,grp:g.id,task:t,site:null});
   })));
@@ -1194,7 +1196,7 @@ function renderBookings(){
     : perm==='granted' ? `<span class="tag bk-alert bk-hb" title="You will get a pop-up 30 minutes before and at the booked time while this page is open">${icon('bell',15)}<span>ALERTS ON</span>`
     : `<span class="tag bk-alert bk-hb" title="Notifications are blocked in this browser — reminders still show on the page">${icon('bellOff',15)}<span>ALERTS OFF</span>`;
   const LIM=2, many=list.length>LIM, shown=many?list.slice(0,LIM):list;
-  const SCOL=({DLS4:'#7C3AED',HSA7:'#0891B2',DXFL:'#EA580C',JOYL:'#16A34A'});
+  const SCOL=({DLS4:'#7C3AED',HSA7:'#0891B2',JOYL:'#16A34A',JOYM:'#0F766E'});
   const rows=shown.map(b=>{
     const dn=(b.done||{})[cur], st=bookingState(b,cur), cc=SCOL[b.site]||'#64748B';
     return `<div class="dkr${dn?' done':''}${st?' '+st:''}" style="--c:${cc}"><button type="button" class="dkt${dn?' on':''}" data-bktick="${b.id}" title="${dn?(isTom()?esc((dn.by||'')+' · '+(hhmm(dn.t)||'')+' — click to undo'):'Click to undo'):'Mark as done'}">${dn?(isTom()?`<span class="tki">${esc(initials(dn.by)||'?')}</span><span class="tkt">${esc(hhmm(dn.t)||'')}</span>`:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'):''}</button><span class="dkm">${b.time?esc(b.time):'ALL DAY'}</span><span class="dkd"><b>${esc(b.title)}</b>${b.notes?`<small>${esc(b.notes)}</small>`:''}</span>${st==='over'?'<span class="dkg ov">OVERDUE</span>':st==='soon'?'<span class="dkg so">DUE SOON</span>':''}${b.site?`<span class="dkg st" style="--c:${cc}">${esc(b.site)}</span>`:''}${b.repeat==='weekly'?'<span class="dkg wk">↻ WEEKLY</span>':''}${dn?'':`<span class="dki" title="${esc(b.by||'')}">${esc(initials(b.by)||'?')}</span>`}<a class="dke" href="calendar.html?date=${cur}&edit=${b.id}" title="Edit booking"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a><button type="button" class="dkx" data-bkdel="${b.id}" title="Delete booking">${icon('x',14)}</button></div>`;
@@ -1240,7 +1242,7 @@ function renderCal(){
     }
   }
   const list=bookingsFor(calSel);
-  const rows=list.map(b=>{const dn=(b.done||{})[calSel],cc=({DLS4:'#7C3AED',HSA7:'#0891B2',DXFL:'#EA580C',JOYL:'#16A34A'})[b.site]||'#64748B';return `<div class="cl-row mini${dn?' done':''}" style="--c:${cc}"><button type="button" class="tick${dn?' on':''}" data-bktick="${b.id}" title="${dn?'Done - click to undo':'Mark as done'}">${dn?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button><span class="bk-time">${b.time?esc(b.time):'ALL DAY'}</span><span class="mdt"><b class="lbl">${esc(b.title)}</b>${b.notes?`<small class="bk-note">${esc(b.notes)}</small>`:''}</span>${b.site?`<span class="tag st" style="--c:${cc}">${esc(b.site)}</span>`:''}${b.repeat==='weekly'?'<span class="tag">↻ WEEKLY</span>':''}<a class="medit" href="calendar.html?date=${calSel}&edit=${b.id}" title="Edit booking"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a><button class="icon del" data-bkdel="${b.id}" title="Delete booking">${icon('x',14)}</button></div>`}).join('') || '<div class="empty">Nothing booked yet.</div>';
+  const rows=list.map(b=>{const dn=(b.done||{})[calSel],cc=({DLS4:'#7C3AED',HSA7:'#0891B2',JOYL:'#16A34A',JOYM:'#0F766E'})[b.site]||'#64748B';return `<div class="cl-row mini${dn?' done':''}" style="--c:${cc}"><button type="button" class="tick${dn?' on':''}" data-bktick="${b.id}" title="${dn?'Done - click to undo':'Mark as done'}">${dn?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button><span class="bk-time">${b.time?esc(b.time):'ALL DAY'}</span><span class="mdt"><b class="lbl">${esc(b.title)}</b>${b.notes?`<small class="bk-note">${esc(b.notes)}</small>`:''}</span>${b.site?`<span class="tag st" style="--c:${cc}">${esc(b.site)}</span>`:''}${b.repeat==='weekly'?'<span class="tag">↻ WEEKLY</span>':''}<a class="medit" href="calendar.html?date=${calSel}&edit=${b.id}" title="Edit booking"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a><button class="icon del" data-bkdel="${b.id}" title="Delete booking">${icon('x',14)}</button></div>`}).join('') || '<div class="empty">Nothing booked yet.</div>';
   const siteOpts='<option value="">All sites</option>'+SITES.map(x=>`<option ${bk.site===x?'selected':''}>${x}</option>`).join('');
   const sd=parse(calSel), wkS=amzWeek(calSel).n;
   host.innerHTML=`<div class="cal-back" data-calclose="1"></div><div class="cal-box cb2" role="dialog" aria-label="Calendar">
@@ -1449,7 +1451,7 @@ function render(){
   const secs=layout.sections.map(s=>[s.id==='groupchat'?'GROUP CHAT POSTS':s.name,stat(cur,x=>x.sec===s.id),SEC_ICON[s.id]||'list']); secs.push(['EXTRA TASKS',stat(cur,x=>x.sec==='extras'),'plus']);
   const prow=(name,st2,ic)=>`<div class="sp-row"><span class="sp-ic">${icon(ic,17)}</span><div class="sp-top"><span>${esc(String(name).toUpperCase())}</span><em>${st2.d}/${st2.t}</em></div><div class="bar ${barClass(st2.p)}"><i style="width:${st2.p}%"></i></div></div>`;
   $('#bySec').innerHTML='<div class="sb-h">Section progress</div><div class="sb-card sb-list">'+secs.filter(x=>x[1].t>0).map(x=>prow(x[0],x[1],x[2])).join('')+'</div>';
-  $('#bySite').innerHTML='<div class="sb-h">Site progress</div><div class="site-grid">'+SITES.map(x=>{ const s2=stat(cur,b=>b.site===x); return `<div class="site-card"><div class="sc-top"><span class="sp-ic">${icon('building',16)}</span><b>${x}</b><em>${s2.d}/${s2.t}</em></div><div class="bar ${barClass(s2.p)}"><i style="width:${s2.p}%"></i></div></div>`; }).join('')+'</div>';
+  $('#bySite').innerHTML='<div class="sb-h">Site progress</div><div class="site-grid">'+sitesOn(cur).map(x=>{ const s2=stat(cur,b=>b.site===x); return `<div class="site-card"><div class="sc-top"><span class="sp-ic">${icon('building',16)}</span><b>${x}</b><em>${s2.d}/${s2.t}</em></div><div class="bar ${barClass(s2.p)}"><i style="width:${s2.p}%"></i></div></div>`; }).join('')+'</div>';
   { // MANAGER PROGRESS - only visible to Tom
     const host=$('#byMgr'); if(host){ if(!isTom()){ host.innerHTML=''; host.style.display='none'; } else { host.style.display='';
       const m={}, secName={}; layout.sections.forEach(x=>secName[x.id]=x.id==='groupchat'?'GROUP CHAT':x.name); secName.extras='EXTRAS';
@@ -1713,7 +1715,7 @@ function drawReport(c,W,date,P0,look){
   const pct=total?Math.round(done/total*100):0, st=streaks(), o=ownersOf(date);
   const pc=p=>p>=100?P.ok:p>=75?P.warn:P.accent, col=pc(pct);
   const secs=layout.sections.filter(x=>secOn(x,date)).map(x=>Object.assign({name:x.name},stat(date,b=>b.sec===x.id))).concat([Object.assign({name:'EXTRA TASKS'},stat(date,b=>b.sec==='extras'))]).filter(x=>x.t>0);
-  const sites=SITES.map(x=>Object.assign({name:x},stat(date,b=>b.site===x)));
+  const sites=sitesOn(date).map(x=>Object.assign({name:x},stat(date,b=>b.site===x)));
   const duty=slotsFor(date).filter(x=>o[x[0]]).map(x=>x[1].replace(' shift','')+': '+o[x[0]]).join('     ');
   const sp=v=>{ if('letterSpacing' in c) c.letterSpacing=v; };
   const cardBox=(x,yy,w,h,r)=>{ c.save(); if(look!=='dark'){ c.shadowColor='rgba(15,23,42,.10)'; c.shadowBlur=24; c.shadowOffsetY=6; } rr(c,x,yy,w,h,r); c.fillStyle=P.card; c.fill(); c.restore(); rr(c,x,yy,w,h,r); c.strokeStyle=P.line; c.lineWidth=1.5; c.stroke(); };
@@ -1727,7 +1729,7 @@ function drawReport(c,W,date,P0,look){
   let y=96;
   const header=(title)=>{ c.fillStyle=P.accentText; c.font=`700 20px ${F}`; sp('3px'); c.fillText('WARRIOR LOGISTICS',M,y); sp('0px');
     y+=62; c.fillStyle=P.text; c.font=`800 60px ${F}`; sp('-1px'); c.fillText(title,M,y); sp('0px');
-    y+=44; c.fillStyle=P.mute; c.font=`600 22px ${F}`; c.fillText(SITES.join('   ·   '),M,y); c.textAlign='right'; c.fillStyle=P.text; c.fillText(fmtLong(date),W-M,y); c.textAlign='left';
+    y+=44; c.fillStyle=P.mute; c.font=`600 22px ${F}`; c.fillText(sitesOn(date).join('   ·   '),M,y); c.textAlign='right'; c.fillStyle=P.text; c.fillText(fmtLong(date),W-M,y); c.textAlign='left';
     if(duty){ y+=40; c.fillStyle=P.mute; c.font=`500 20px ${F}`; c.fillText('On duty    '+duty,M,y); }
     y+=44; };
   const footer=()=>{ const msg=pct>=100?'All tasks complete — perfect day':`${missed} task${missed===1?'':'s'} outstanding`;
@@ -1776,7 +1778,7 @@ function drawReport(c,W,date,P0,look){
     c.fillStyle='#fff'; c.font=`800 62px ${F}`; sp('-1px'); ['END OF','SHIFT','REPORT'].forEach((t,i)=>c.fillText(t,PX,166+i*64)); sp('0px');
     const dtxt=new Date(date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(/,/g,'').toUpperCase();
     c.font=`600 15px ui-monospace, "IBM Plex Mono", monospace`; sp('2px'); const dw=c.measureText(dtxt).width+28; rr(c,PX,350,dw,38,5); c.strokeStyle='rgba(255,255,255,.65)'; c.lineWidth=1.5; c.stroke(); c.fillStyle='#fff'; c.fillText(dtxt,PX+14,375); sp('0px');
-    c.fillStyle='rgba(255,255,255,.82)'; c.font=`600 15px ui-monospace, "IBM Plex Mono", monospace`; sp('1px'); c.fillText(SITES.join(' · '),PX,420); sp('0px');
+    c.fillStyle='rgba(255,255,255,.82)'; c.font=`600 15px ui-monospace, "IBM Plex Mono", monospace`; sp('1px'); c.fillText(sitesOn(date).join(' · '),PX,420); sp('0px');
     const cx=LW/2, cy=545; ring(cx,cy,86,22,pct,'#ffffff','rgba(255,255,255,.25)');
     c.textAlign='center'; c.fillStyle='#fff'; c.font=`800 46px ${F}`; c.fillText(pct+'%',cx,cy+14); c.font=`700 12px ${F}`; sp('2px'); c.fillStyle='rgba(255,255,255,.85)'; c.fillText('COMPLETE',cx,cy+40); sp('0px'); c.textAlign='left';
     [[done+'/'+total,'DONE'],[String(missed),'MISSED'],[(st.cur>0?'🔥 ':'')+st.cur,'STREAK']].forEach((t,i)=>{ const yy=670+i*86;
@@ -1946,6 +1948,26 @@ function sanitiseLayout(l){
     }
     l.v=17;
   }
+  if(l.v===17){
+    // v18: DXFL gone, JOYM added wherever JOYL is ticked; EV charge check removed; Clear NDNR's and Input holidays moved into the first section, now MORNING SHIFT
+    l.sections.forEach(x=>(x.groups||[]).forEach(g=>{ g.tasks=(g.tasks||[]).filter(t=>{
+      if(t.id==='ev_charge'||/^ev charg\w* check$/i.test(String(t.label||'').trim())) return false;
+      if(!Array.isArray(t.sites)||!t.sites.length) return true;
+      const st=t.sites.filter(k=>k!=='DXFL'&&k!=='JOYM'); if(st.includes('JOYL')) st.push('JOYM');
+      if(!st.length) return false;
+      t.sites=st; return true; }); }));
+    const mo=l.sections.find(x=>x.id==='morning');
+    if(mo){
+      if(mo.name==='DISPATCH') mo.name='MORNING SHIFT';
+      if(!mo.groups||!mo.groups.length) mo.groups=[{id:'g_morning',name:null,tasks:[]}];
+      [['ndnr_clear',/^clear nd?nr'?s$/i],['holidays',/^input holidays?$/i]].forEach(([id,re])=>{
+        let hit=null;
+        l.sections.forEach(x=>{ if(x!==mo) (x.groups||[]).forEach(g=>{ g.tasks=g.tasks.filter(t=>{ if(!hit&&(t.id===id||re.test(String(t.label||'').trim()))){ hit=t; return false; } return true; }); }); });
+        if(hit) mo.groups[mo.groups.length-1].tasks.push(hit);
+      });
+    }
+    l.v=18;
+  }
   DEFAULT_LAYOUT.sections.filter(d=>d.col==='right' && !l.sections.some(x=>x.id===d.id)).forEach(d=>{ const n=clone(d); l.sections.push(n); });
   l.sections.forEach(s=>{ s.groups=s.groups||[]; s.groups.forEach(g=>{ g.tasks=g.tasks||[]; g.tasks.forEach(t=>{ t.sites=Array.isArray(t.sites)?t.sites:[]; t.addedOn=t.addedOn||OLD; }); }); });
   return l;
@@ -1970,7 +1992,7 @@ renderRail(); initGroups(); render();
 store.init({
   days:o=>{ days=o; renderSafe(); },
   extras:o=>{ extras=o; renderSafe(); },
-  bookings:o=>{ bookings=o; renderSafe(); checkBookingAlerts(); },
+  bookings:o=>{ Object.values(o||{}).forEach(b=>{ if(b&&b.site==='DXFL') b.site=''; }); bookings=o; renderSafe(); checkBookingAlerts(); },
   team:t=>{ if(Array.isArray(t)&&t.length){ team=t.filter(m=>m&&m.n); renderSafe(); } },
   layout:l=>{ layout=sanitiseLayout(l); renderSafe(); }
 }).then(()=>{ initGroups(); render(); if(window.WL_DEMO) demoSeed(); });

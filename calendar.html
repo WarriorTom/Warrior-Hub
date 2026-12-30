@@ -900,8 +900,8 @@ const initials=n=>{ const p=String(n||'').trim().split(/\s+/).filter(Boolean); i
 const me=()=>window.WL_USER||lsGet('wl_name')||'';
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
 
-const SITES=['DLS4','HSA7','DXFL','JOYL'];
-const SITE_COL={DLS4:'#7C3AED',HSA7:'#0891B2',DXFL:'#EA580C',JOYL:'#16A34A','':'#64748B'};
+const SITES=['DLS4','HSA7','JOYL','JOYM'];
+const SITE_COL={DLS4:'#7C3AED',HSA7:'#0891B2',JOYL:'#16A34A',JOYM:'#0F766E','':'#64748B'};
 const colOf=b=>SITE_COL[b.site]||SITE_COL[''];
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const VIEWS=[['day','Day'],['week','Week'],['month','Month'],['agenda','Agenda']];
@@ -920,7 +920,7 @@ const store={
     if(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && !window.WL_DEMO){
       try{
         const {fs,db}=await window.wlFirebase(); this.fb={fs,db}; this.mode='firebase';
-        fs.onSnapshot(fs.collection(db,'bookings'),snap=>{ const o={}; snap.forEach(d=>{ o[d.id]=d.data(); }); bookings=o; renderAll(); },
+        fs.onSnapshot(fs.collection(db,'bookings'),snap=>{ const o={}; snap.forEach(d=>{ o[d.id]=d.data(); if(o[d.id].site==='DXFL') o[d.id].site=''; }); bookings=o; renderAll(); },
           e=>{ console.error(e); toast('Sync error – check Firestore rules'); });
         return;
       }catch(e){ console.error(e); toast('Firebase failed – using local mode'); }
@@ -945,9 +945,9 @@ function seedDemo(){
   if(lsGet(SK)) return;
   const t=today(), nm=['Tom Jackson','Andy Hattersley','Jordan Arnold'];
   const S=[['Van collection - Fleet team','09:30','DLS4',0,''],['Safety walk with Amazon','14:00','HSA7',1,''],['Weekly new starter induction','10:00','',2,'weekly'],
-   ['DVLA licence check batch','11:00','DLS4',3,''],['Halfords - collect vans','08:30','DXFL',4,''],['Driver 1-2-1s','13:30','JOYL',5,''],['MOT - VX21 ABC','09:00','DLS4',6,''],
+   ['DVLA licence check batch','11:00','DLS4',3,''],['Halfords - collect vans','08:30','JOYM',4,''],['Driver 1-2-1s','13:30','JOYL',5,''],['MOT - VX21 ABC','09:00','DLS4',6,''],
    ['Amazon station audit','10:30','HSA7',8,''],['Team briefing','07:45','DLS4',-1,'weekly'],['Fuel card review','15:00','',9,''],['Recruitment open day','10:00','JOYL',11,''],
-   ['Tyre change - 3 vans','08:00','DXFL',13,''],['Monthly safety meeting','14:30','',16,''],['Van inspection day','09:00','HSA7',-3,''],['New starter induction','09:30','DLS4',-5,'']];
+   ['Tyre change - 3 vans','08:00','JOYM',13,''],['Monthly safety meeting','14:30','',16,''],['Van inspection day','09:00','HSA7',-3,''],['New starter induction','09:30','DLS4',-5,'']];
   const NOTES={"Van collection - Fleet team": "Meet at the yard gate with both sets of van keys. The signed collection sheet must be photographed and posted in the managers chat before the van leaves site.", "Safety walk with Amazon": "Ask for the site manager on arrival. Hi-vis and safety boots required for everyone. Walk the full yard, the loading bays and the van wash area.", "Weekly new starter induction": "Welcome pack, handbook and uniform ready for each new starter. Cover the safety briefing first, then the app training and the ride-along schedule.", "DVLA licence check batch": "Batch of 12 drivers, licences must all be checked before Friday. Log every result on the tracker and flag any points or expiry dates within 60 days.", "Halfords - collect vans": "Collect three vans after servicing. Check the paperwork matches the invoice and walk round each van for damage before signing it out of the garage.", "Driver 1-2-1s": "Six drivers booked in, ten minutes each. Review last week scorecards, any concessions and safety events, and agree one focus point per driver.", "MOT - VX21 ABC": "Book in under VX21 ABC. Courtesy van arranged until 3pm, so remember to swap the fuel card and the keys back when the van is returned.", "Amazon station audit": "Audit starts at the main office. Have the fleet files, DVLA checks and training records printed and ready, plus the daily task reports for the last month.", "Team briefing": "Standing weekly briefing for the whole team. Cover last week results, the safety focus, rota changes and any new Amazon updates before the first wave.", "Fuel card review": "Check every fuel card balance and last month spend. Report any cards over budget or showing odd transactions to the finance team by end of day.", "Recruitment open day": "Open day for new driver applicants. Set up the interview room, print the application packs and have the induction dates ready to offer on the day.", "Tyre change - 3 vans": "Three vans booked in for new tyres. Drop them off before the first wave and arrange cover routes so no rounds are missed while they are out.", "Monthly safety meeting": "Review the month safety events, near misses and Netradyne data. Agree actions with owners and dates, and share the minutes in the managers chat.", "Van inspection day": "Full inspection of every van on site. Record tyres, lights, wipers and damage on the checklist, and report any defects straight to the fleet team.", "New starter induction": "Two new starters, first day on site. Shadow with an experienced driver, sign off the safety briefing and issue their uniform and handheld device."};
   S.forEach(([title,time,site,off,repeat],i)=>{ const id=uid('b'); bookings[id]={id,title,date:addDays(t,off),time,site,repeat,notes:NOTES[title]||'',by:nm[i%nm.length],created:new Date().toISOString(),done:off<0&&!repeat?{[addDays(t,off)]:{t:new Date().toISOString(),by:nm[0]}}:{}}; });
   store.persist(); lsSet(SK,'1');
@@ -1285,7 +1285,7 @@ new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data
 
 <script>/*note-clamp*/document.addEventListener('click',function(e){var n=e.target.closest('.bk-note,.drow .nt');if(n)n.classList.toggle('open')});</script><script>
 (function(){
-  var SC={DLS4:'#7C3AED',HSA7:'#0891B2',DXFL:'#EA580C',JOYL:'#16A34A'};
+  var SC={DLS4:'#7C3AED',HSA7:'#0891B2',JOYL:'#16A34A',JOYM:'#0F766E'};
   var sel=document.getElementById('hfSite');sel.innerHTML='<option value="">No site</option>'+SITES.map(function(x){return '<option>'+x+'</option>'}).join('');
   var dt=document.getElementById('hfDate'),dirty=false;dt.value=cursor;dt.oninput=function(){dirty=true};
   var rb=renderBar;
